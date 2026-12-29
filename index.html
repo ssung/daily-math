@@ -882,18 +882,181 @@ body {
 .passage-box p { margin: 0 0 8px; }
 .passage-box p:last-child { margin-bottom: 0; }
 body.layout-english .passage-box { font-family: Georgia, "Times New Roman", serif; }
+
+/* ── 로그인 게이트 · 동기화 배지 · 로그아웃 ───────────────────────── */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sync-badge[data-state="saving"] { color: #9A6A00; border-color: rgba(216, 138, 0, 0.45); }
+.sync-badge[data-state="offline"] { color: var(--no); border-color: rgba(208, 62, 46, 0.45); background: var(--no-bg); }
+@media (prefers-color-scheme: dark) {
+  .sync-badge[data-state="saving"] { color: #F3C56E; }
+}
+
+.logout-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.logout-btn:active { transform: scale(0.97); }
+
+.login-screen {
+  min-height: calc(100vh - 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0 calc(28px + env(safe-area-inset-bottom));
+}
+.login-screen[hidden] { display: none; }
+
+.login-card {
+  width: min(430px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 30px 24px 22px;
+  text-align: center;
+}
+
+.login-mark {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.login-title {
+  margin: 10px 0 4px;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.login-sub {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin-top: 20px;
+}
+
+.login-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 10px 2px 6px;
+}
+
+.login-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 17px;
+}
+.login-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.login-msg {
+  min-height: 22px;
+  margin: 10px 2px 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--no);
+}
+.login-msg.info { color: var(--muted); }
+
+.login-btn {
+  min-height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.login-btn:active { transform: scale(0.99); }
+.login-btn:disabled { opacity: 0.6; }
+
+.login-help {
+  margin: 16px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
 </style>
 </head>
 <body>
-<div class="app">
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-mark" aria-hidden="true">📐</div>
+    <h1 class="login-title">초등 매일 학습장</h1>
+    <p class="login-sub">부모님이 만들어 준 내 계정으로 로그인해 주세요.</p>
+    <form class="login-form" id="loginForm" novalidate>
+      <label class="login-label" for="loginEmail">아이디(이메일)</label>
+      <input class="login-input" id="loginEmail" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="예: kid@study.local">
+      <label class="login-label" for="loginPassword">비밀번호</label>
+      <input class="login-input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="비밀번호">
+      <div class="login-msg" id="loginMsg" role="alert" aria-live="polite"></div>
+      <button type="submit" class="login-btn" id="loginBtn">로그인</button>
+    </form>
+    <p class="login-help">계정이 없으면 부모님께 만들어 달라고 말해 주세요.</p>
+  </div>
+</section>
+
+<div class="app" id="appRoot" hidden>
   <header class="topbar">
     <div class="brand">
       <h1>초등 매일 학습장</h1>
       <span class="sub">과목·단원 자동 확장</span>
     </div>
-    <div class="overall-pill" id="overallPill" aria-live="polite">
-      <span id="overallText">0 / 50 작성</span>
-      <div class="overall-bar"><span id="overallBar" style="width:0%"></span></div>
+    <div class="topbar-right">
+      <span class="sync-badge" id="syncBadge" data-state="saved" hidden>☁️ 저장됨</span>
+      <div class="overall-pill" id="overallPill" aria-live="polite">
+        <span id="overallText">0 / 50 작성</span>
+        <div class="overall-bar"><span id="overallBar" style="width:0%"></span></div>
+      </div>
+      <button type="button" class="logout-btn" id="logoutBtn" hidden>로그아웃</button>
     </div>
   </header>
 
@@ -969,12 +1132,13 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
         <button type="button" class="copy-btn" id="copySummaryBtn">내 답안 복사하기</button>
         <button type="button" class="copy-btn submit-btn" id="submitBtn" hidden>제출하기</button>
       </div>
-      <p class="footer-note" id="parentGuide"><strong>안내:</strong> 입력한 답안과 모눈 연습장은 이 아이패드의 같은 사파리(브라우저)에 저장돼요. DAY마다 ‘내 답안 복사하기’를 누르면 아이가 적은 답안 목록이 문자·카톡에 붙여넣을 수 있게 복사돼요.</p>
+      <p class="footer-note" id="parentGuide"><strong>안내:</strong> 입력한 답안과 모눈 연습장은 로그인한 계정에 자동 저장돼요. 그래서 다른 태블릿이나 사파리에서 로그인해도 풀던 곳부터 이어서 풀 수 있어요. ‘제출하기’를 누르면 부모님 채점실로 바로 전송돼요.</p>
       <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
     </footer>
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="./data/manifest.js"></script>
 <script>
 (function () {
@@ -988,6 +1152,26 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     const reg = window.STUDY_PACKS || {};
     return Array.isArray(reg[key]) ? reg[key] : null;
   }
+
+  // ── Supabase 설정 (공개 안전 값: URL + publishable key) ──────────────
+  // 로그인 계정(Supabase Auth)으로만 이 화면을 열고, 답안·연습장·제출은 Supabase DB에 저장한다.
+  // 여기에는 절대 관리자 키를 두지 않는다 (공개 저장소 파일).
+  const SUPABASE_URL = 'https://bqiprgcjpzfuxtthwjse.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_uiUq1rtHteXoV7dAitIg-g_2ZIrOxyi';
+  const SYNC_ANSWERS_DEBOUNCE_MS = 600;
+  const SYNC_PAD_DEBOUNCE_MS = 1200;
+  const MAX_PAD_STROKES = 200;
+
+  let sb = null;
+  try {
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    }
+  } catch (e) { sb = null; }
+
+  let authUser = null;
+  let appliedUserKey = '__init__';
+  let loginBusy = false;
 
   // --- Safe storage helpers -------------------------------------------------------
   // Key names are FIXED (never include a version or query string) so work saved on an
@@ -1129,28 +1313,394 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
   const copyStatus = document.getElementById('copyStatus');
   const footerMsgEl = document.getElementById('footerMsg');
   const parentGuideEl = document.getElementById('parentGuide');
+  const appRootEl = document.getElementById('appRoot');
+  const loginScreenEl = document.getElementById('loginScreen');
+  const loginFormEl = document.getElementById('loginForm');
+  const loginEmailEl = document.getElementById('loginEmail');
+  const loginPasswordEl = document.getElementById('loginPassword');
+  const loginBtnEl = document.getElementById('loginBtn');
+  const loginMsgEl = document.getElementById('loginMsg');
+  const logoutBtnEl = document.getElementById('logoutBtn');
+  const syncBadgeEl = document.getElementById('syncBadge');
 
-  // Page configuration. Leave submitUrl empty to keep this page fully offline (no network).
-  // When the parent-side sheet hook is ready, paste its web app URL here.
-  // Only then does the [제출하기] button appear and send the child's answers.
+  // Page configuration — Supabase Auth + Postgres(RLS). 공개 저장소에 올라가는 값은 URL과 publishable key 뿐.
   const WORKBOOK_CONFIG = {
-    submitUrl: 'https://script.google.com/macros/s/AKfycbw7jn_AozZ1ZBlVcVfWZJ4IN0cBAtER5O6sQhqfEHnZAwBzemxI5PX7BSFcO7H3ftss/exec'
+    provider: 'supabase',
+    supabaseUrl: SUPABASE_URL,
+    supabasePublishableKey: SUPABASE_PUBLISHABLE_KEY,
+    draftsTable: 'student_drafts',
+    submissionsTable: 'submissions'
   };
 
-  // Footer text follows whichever way of sending is available.
-  if (WORKBOOK_CONFIG.submitUrl) {
-    footerMsgEl.textContent = '문제를 풀고 답을 입력하면 자동 저장돼요. 다 풀면 ‘제출하기’ 버튼을 눌러 주세요.';
-    parentGuideEl.appendChild(document.createTextNode(' ‘제출하기’ 버튼을 누르면 부모님 채점실로 자동 전송돼요.'));
-  } else {
-    footerMsgEl.textContent = '문제를 풀고 답을 입력하면 자동 저장돼요. 다 풀면 ‘내 답안 복사하기’로 부모님께 보내 주세요.';
-  }
+  footerMsgEl.textContent = '문제를 풀고 답을 입력하면 자동 저장되고, 다른 기기에서 로그인해도 이어서 풀 수 있어요. 다 풀면 ‘제출하기’ 버튼을 눌러 주세요.';
 
   const ctx = padCanvas.getContext('2d');
 
   // Key-by-key storage helpers (answers + scratchpad only; keys are fixed, never versioned)
-  function ansKey(d, q) { return 'study_' + curSubject + '_' + curWeek + '_d' + d + '_q' + q; }
-  function padKey(d, q) { return 'study_pad_' + curSubject + '_' + curWeek + '_d' + d + '_q' + q; }
+  function ansKeyFor(subject, week, d, q) { return 'study_' + subject + '_' + week + '_d' + d + '_q' + q; }
+  function padKeyFor(subject, week, d, q) { return 'study_pad_' + subject + '_' + week + '_d' + d + '_q' + q; }
+  function ansKey(d, q) { return ansKeyFor(curSubject, curWeek, d, q); }
+  function padKey(d, q) { return padKeyFor(curSubject, curWeek, d, q); }
   function mirrorKey(d, q) { return 'd' + d + '_q' + q; }
+
+  // ── Supabase 동기화 (student_drafts) ──────────────────────────────────
+  // 서버 행: PK (user_id, subject, week) — answers jsonb {"d1_q1":"..."}, pads jsonb {"d1_q1":[획...]},
+  // last_day, last_q, updated_at. 로컬 저장 키/모양은 그대로 두고 서버에 같은 모양으로 미러링한다.
+  const STORE_KEY_SYNC_META = 'study_sync_meta';
+
+  let syncState = 'saved';
+  let pendingAnswerTimer = null;
+  let pendingPadTimer = null;
+  let pendingAnswerScope = null;
+  let pendingPadScope = null;
+  let syncInFlightScope = '';
+  let lastScopeSyncAt = 0;
+
+  function scopeKeyOf(subject, week) { return subject + '/' + week; }
+
+  function setSyncBadge(state) {
+    syncState = state;
+    if (!syncBadgeEl) return;
+    syncBadgeEl.hidden = !authUser;
+    syncBadgeEl.setAttribute('data-state', state);
+    if (state === 'saving') syncBadgeEl.textContent = '저장 중...';
+    else if (state === 'offline') syncBadgeEl.textContent = '오프라인(기기 임시저장)';
+    else syncBadgeEl.textContent = '☁️ 저장됨';
+  }
+
+  function readSyncMeta() {
+    return parseJsonObject(lsGet(STORE_KEY_SYNC_META)) || {};
+  }
+  function writeSyncMeta(scope, stamp) {
+    const meta = readSyncMeta();
+    meta[scope] = stamp || '';
+    lsSet(STORE_KEY_SYNC_META, JSON.stringify(meta));
+  }
+  function touchLocalSyncStamp() {
+    if (!curSubject || !curWeek) return;
+    writeSyncMeta(scopeKeyOf(curSubject, curWeek), new Date().toISOString());
+  }
+
+  function readMirrorFor(subject, week) {
+    const o = parseJsonObject(lsGet('study_' + subject + '_' + week + '_answers')) || {};
+    const out = {};
+    Object.keys(o).forEach(function (k) {
+      const v = String(o[k] == null ? '' : o[k]);
+      if (v.trim() !== '') out[k] = v;
+    });
+    return out;
+  }
+
+  function collectPads(subject, week) {
+    const out = {};
+    if (!DAYS.length) return out;
+    DAYS.forEach(function (d) {
+      (d.qs || []).forEach(function (q) {
+        const key = padKeyFor(subject, week, d.n, q.no);
+        const list = getStrokes(key);
+        if (!Array.isArray(list) || !list.length) return;
+        const slim = list.length > MAX_PAD_STROKES ? list.slice(-MAX_PAD_STROKES) : list;
+        out[mirrorKey(d.n, q.no)] = slim;
+      });
+    });
+    return out;
+  }
+
+  function draftRowFor(subject, week) {
+    return {
+      user_id: authUser.id,
+      subject: subject,
+      week: week,
+      answers: readMirrorFor(subject, week),
+      pads: collectPads(subject, week),
+      last_day: curDay,
+      last_q: curQ,
+      updated_at: new Date().toISOString()
+    };
+  }
+
+  function pushDraftNow(subject, week) {
+    if (!sb || !authUser || !subject || !week) return Promise.resolve(false);
+    if (subject !== curSubject || week !== curWeek) return Promise.resolve(false);
+    const scope = scopeKeyOf(subject, week);
+    const row = draftRowFor(subject, week);
+    setSyncBadge('saving');
+    let req;
+    try {
+      req = sb.from(WORKBOOK_CONFIG.draftsTable).upsert(row, { onConflict: 'user_id,subject,week' });
+    } catch (e) {
+      setSyncBadge('offline');
+      return Promise.resolve(false);
+    }
+    return Promise.resolve(req).then(function (res) {
+      if (res && res.error) {
+        setSyncBadge('offline');
+        return false;
+      }
+      writeSyncMeta(scope, row.updated_at);
+      if (!pendingAnswerTimer && !pendingPadTimer) setSyncBadge('saved');
+      return true;
+    }).catch(function () {
+      setSyncBadge('offline');
+      return false;
+    });
+  }
+
+  function scheduleAnswerSync() {
+    if (!authUser || !curSubject || !curWeek) return;
+    pendingAnswerScope = { subject: curSubject, week: curWeek };
+    if (pendingAnswerTimer) clearTimeout(pendingAnswerTimer);
+    setSyncBadge('saving');
+    pendingAnswerTimer = setTimeout(function () {
+      pendingAnswerTimer = null;
+      const sc = pendingAnswerScope;
+      pendingAnswerScope = null;
+      if (sc) pushDraftNow(sc.subject, sc.week);
+    }, SYNC_ANSWERS_DEBOUNCE_MS);
+  }
+
+  function schedulePadSync() {
+    if (!authUser || !curSubject || !curWeek) return;
+    pendingPadScope = { subject: curSubject, week: curWeek };
+    if (pendingPadTimer) clearTimeout(pendingPadTimer);
+    setSyncBadge('saving');
+    pendingPadTimer = setTimeout(function () {
+      pendingPadTimer = null;
+      const sc = pendingPadScope;
+      pendingPadScope = null;
+      if (sc) pushDraftNow(sc.subject, sc.week);
+    }, SYNC_PAD_DEBOUNCE_MS);
+  }
+
+  // 지금 대기 중인 디바운스 저장을 바로 보낸다 (과목·주차 전환, 로그아웃 직전).
+  function flushPendingSync() {
+    let sent = false;
+    if (pendingAnswerTimer) {
+      clearTimeout(pendingAnswerTimer);
+      pendingAnswerTimer = null;
+      const sc = pendingAnswerScope;
+      pendingAnswerScope = null;
+      if (sc) { pushDraftNow(sc.subject, sc.week); sent = true; }
+    }
+    if (pendingPadTimer) {
+      clearTimeout(pendingPadTimer);
+      pendingPadTimer = null;
+      const sc2 = pendingPadScope;
+      pendingPadScope = null;
+      if (sc2 && !sent) { pushDraftNow(sc2.subject, sc2.week); sent = true; }
+    }
+    return sent;
+  }
+
+  // 서버 행을 이 기기의 저장소에 통째로 적용한다 (서버가 최신일 때).
+  function applyServerDraft(subject, week, row) {
+    if (subject !== curSubject || week !== curWeek) return;
+    const scope = scopeKeyOf(subject, week);
+    const srvAnswers = (row && row.answers && typeof row.answers === 'object' && !Array.isArray(row.answers)) ? row.answers : {};
+    const srvPads = (row && row.pads && typeof row.pads === 'object' && !Array.isArray(row.pads)) ? row.pads : {};
+
+    const newMirror = {};
+    DAYS.forEach(function (d) {
+      (d.qs || []).forEach(function (q) {
+        const mk = mirrorKey(d.n, q.no);
+        const key = ansKeyFor(subject, week, d.n, q.no);
+        if (storageOk) { try { localStorage.removeItem(key); } catch (e) {} }
+        delete memAns[key];
+        const v = srvAnswers[mk];
+        if (v != null && String(v).trim() !== '') {
+          const sv = String(v);
+          lsSet(key, sv);
+          memAns[key] = sv;
+          newMirror[mk] = sv;
+        }
+        const pk = padKeyFor(subject, week, d.n, q.no);
+        if (storageOk) { try { localStorage.removeItem(pk); } catch (e) {} }
+        delete strokesByKey[pk];
+        const sp = srvPads[mk];
+        if (Array.isArray(sp) && sp.length) {
+          const slim = sp.length > MAX_PAD_STROKES ? sp.slice(-MAX_PAD_STROKES) : sp;
+          lsSet(pk, JSON.stringify(slim));
+          strokesByKey[pk] = slim;
+        }
+      });
+    });
+
+    const mirrorStoreKey = 'study_' + subject + '_' + week + '_answers';
+    if (storageOk) lsSet(mirrorStoreKey, JSON.stringify(newMirror));
+    if (mirrorStoreKey === mirrorStorageKey()) resetMirrorCache();
+
+    const sd = Number(row.last_day);
+    const sq = Number(row.last_q);
+    if (sd >= 1 && sd <= DAYS.length) {
+      curDay = sd;
+      const len = DAYS[curDay - 1].qs.length;
+      curQ = (sq >= 1 && sq <= len) ? sq : 1;
+    }
+    saveLastPos();
+
+    writeSyncMeta(scope, row.updated_at || '');
+    if (!studyAreaEl.hidden) renderAll();
+    else loadPadForCurrent();
+    if (!pendingAnswerTimer && !pendingPadTimer) setSyncBadge('saved');
+  }
+
+  // 로그인 직후 / 과목·주차가 활성화될 때 그 범위를 서버와 맞춘다.
+  function syncScope(subject, week) {
+    if (!sb || !authUser || !subject || !week) return Promise.resolve();
+    const scope = scopeKeyOf(subject, week);
+    if (syncInFlightScope === scope) return Promise.resolve();
+    syncInFlightScope = scope;
+    lastScopeSyncAt = Date.now();
+    setSyncBadge('saving');
+    const done = function () { if (syncInFlightScope === scope) syncInFlightScope = ''; };
+    let req;
+    try {
+      req = sb.from(WORKBOOK_CONFIG.draftsTable)
+        .select('answers,pads,last_day,last_q,updated_at')
+        .eq('user_id', authUser.id)
+        .eq('subject', subject)
+        .eq('week', week)
+        .maybeSingle();
+    } catch (e) {
+      done();
+      setSyncBadge('offline');
+      return Promise.resolve();
+    }
+    return Promise.resolve(req).then(function (res) {
+      done();
+      if (res && res.error) { setSyncBadge('offline'); return; }
+      if (subject !== curSubject || week !== curWeek) return;
+      const row = res ? res.data : null;
+      const srvAnswers = (row && row.answers && typeof row.answers === 'object' && !Array.isArray(row.answers)) ? row.answers : {};
+      const srvPads = (row && row.pads && typeof row.pads === 'object' && !Array.isArray(row.pads)) ? row.pads : {};
+      const serverHas = !!row && (Object.keys(srvAnswers).length > 0 || Object.keys(srvPads).length > 0);
+      const localHas = Object.keys(readMirrorFor(subject, week)).length > 0 || Object.keys(collectPads(subject, week)).length > 0;
+      const meta = readSyncMeta();
+      const localStamp = meta[scope] || '';
+      const serverStamp = row && row.updated_at ? String(row.updated_at) : '';
+      const localNewer = !!localStamp && (!serverStamp || (Date.parse(localStamp) > Date.parse(serverStamp)));
+
+      if (!serverHas && localHas) {
+        // 서버가 비어 있으면 이 기기에 있던 답안을 그대로 올려 유실을 막는다.
+        pushDraftNow(subject, week);
+        return;
+      }
+      if (serverHas && localHas && localNewer) {
+        pushDraftNow(subject, week);
+        return;
+      }
+      if (serverHas) {
+        applyServerDraft(subject, week, row);
+        return;
+      }
+      if (!pendingAnswerTimer && !pendingPadTimer) setSyncBadge('saved');
+    }).catch(function () {
+      done();
+      setSyncBadge('offline');
+    });
+  }
+
+  // ── 로그인 게이트 (Supabase Auth · 이메일/비밀번호) ────────────────────
+  function setLoginMsg(text, kind) {
+    loginMsgEl.textContent = text || '';
+    loginMsgEl.className = 'login-msg' + (kind ? ' ' + kind : '');
+  }
+
+  function loginErrorText(err) {
+    const msg = String((err && (err.message || err.error_description || err.msg)) || '');
+    const status = err && (err.status || err.code);
+    if (/email not confirmed/i.test(msg)) return '부모님이 아직 이 계정을 확인하지 않았어요. 부모님께 말해 주세요.';
+    if (/rate limit|too many/i.test(msg) || status === 429) return '너무 여러 번 시도했어요. 잠시 후 다시 해 주세요.';
+    if (/invalid login credentials/i.test(msg) || status === 400) return '아이디 또는 비밀번호가 맞지 않아요.';
+    return '로그인하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+  }
+
+  function applySignedIn() {
+    appRootEl.hidden = false;
+    loginScreenEl.hidden = true;
+    logoutBtnEl.hidden = false;
+    syncBadgeEl.hidden = false;
+    setLoginMsg('');
+    if (!studyAreaEl.hidden) overallPillEl.hidden = false;
+    setSyncBadge('saved');
+    if (DAYS.length && curWeek) syncScope(curSubject, curWeek);
+  }
+
+  function applySignedOut() {
+    appRootEl.hidden = true;
+    loginScreenEl.hidden = false;
+    logoutBtnEl.hidden = true;
+    syncBadgeEl.hidden = true;
+    loginPasswordEl.value = '';
+    if (!sb) setLoginMsg('로그인 서버에 연결하지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.');
+  }
+
+  function handleSession(user) {
+    const key = user ? (user.id || user.email || 'user') : null;
+    if (key === appliedUserKey) { authUser = user; return; }
+    appliedUserKey = key;
+    authUser = user;
+    if (user) applySignedIn(); else applySignedOut();
+  }
+
+  function authBoot() {
+    if (!sb) { applySignedOut(); return; }
+    try {
+      if (typeof sb.auth.onAuthStateChange === 'function') {
+        sb.auth.onAuthStateChange(function (event, session) {
+          const user = session && session.user ? session.user : null;
+          handleSession(user);
+        });
+      }
+    } catch (e) {}
+    try {
+      Promise.resolve(sb.auth.getSession())
+        .then(function (res) {
+          const session = res && res.data ? res.data.session : null;
+          handleSession(session && session.user ? session.user : null);
+        })
+        .catch(function () { applySignedOut(); });
+    } catch (e) { applySignedOut(); }
+  }
+
+  loginFormEl.addEventListener('submit', function (ev) {
+    if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+    if (loginBusy) return;
+    const email = String(loginEmailEl.value || '').trim();
+    const pw = String(loginPasswordEl.value || '');
+    if (!email) { setLoginMsg('아이디(이메일)를 입력해 주세요.'); return; }
+    if (email.indexOf('@') < 0) { setLoginMsg('아이디는 이메일 형식이에요. 예: kid@study.local'); return; }
+    if (!pw) { setLoginMsg('비밀번호를 입력해 주세요.'); return; }
+    if (!sb) { setLoginMsg('로그인 서버에 연결하지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'); return; }
+    loginBusy = true;
+    loginBtnEl.disabled = true;
+    setLoginMsg('로그인 중...', 'info');
+    Promise.resolve(sb.auth.signInWithPassword({ email: email, password: pw }))
+      .then(function (res) {
+        loginBusy = false;
+        loginBtnEl.disabled = false;
+        if (res && res.error) { setLoginMsg(loginErrorText(res.error)); return; }
+        const session = res && res.data ? res.data.session : null;
+        const user = session && session.user ? session.user : null;
+        if (!user) { setLoginMsg('아이디와 비밀번호를 확인해 주세요.'); return; }
+        loginPasswordEl.value = '';
+        setLoginMsg('');
+        handleSession(user);
+      })
+      .catch(function () {
+        loginBusy = false;
+        loginBtnEl.disabled = false;
+        setLoginMsg('인터넷 연결을 확인하고 다시 시도해 주세요.');
+      });
+  });
+
+  logoutBtnEl.addEventListener('click', function () {
+    flushPendingSync();
+    if (sb && sb.auth && typeof sb.auth.signOut === 'function') {
+      try { Promise.resolve(sb.auth.signOut()).catch(function () {}); } catch (e) {}
+    }
+    handleSession(null);
+  });
 
   function getSavedAns(d, q) {
     const key = ansKey(d, q);
@@ -1177,6 +1727,8 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     const mirror = loadMirror();
     mirror[mirrorKey(d, q)] = v;
     saveMirror();
+    touchLocalSyncStamp();
+    scheduleAnswerSync();
   }
 
   // First run in a scope: copy answers already saved under per-question keys into the mirror.
@@ -1389,6 +1941,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
         curQ = 1;
         saveLastPos();
         renderAll();
+        scheduleAnswerSync();
       });
       dayTabsEl.appendChild(btn);
     });
@@ -1412,6 +1965,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
         renderQuestion();
         renderDots();
         loadPadForCurrent();
+        scheduleAnswerSync();
       });
       qDotsEl.appendChild(b);
     });
@@ -1621,6 +2175,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     else if (curDay > 1) { curDay--; curQ = currentDayObj().qs.length; }
     saveLastPos();
     renderAll();
+    scheduleAnswerSync();
   });
 
   nextBtn.addEventListener('click', function () {
@@ -1628,6 +2183,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     else if (curDay < DAYS.length) { curDay++; curQ = 1; }
     saveLastPos();
     renderAll();
+    scheduleAnswerSync();
   });
 
   // --- Scratchpad (Apple Pencil / Touch Canvas) ---
@@ -1657,14 +2213,20 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     const data = strokesByKey[key] || [];
     memPad[key] = data;
     const json = JSON.stringify(data);
-    if (lsSet(key, json)) return;
+    if (lsSet(key, json)) {
+      touchLocalSyncStamp();
+      schedulePadSync();
+      return;
+    }
     // Storage full or blocked: keep the most recent strokes so new drawing still saves.
-    if (data.length > 200) {
-      const slim = data.slice(-200);
+    if (data.length > MAX_PAD_STROKES) {
+      const slim = data.slice(-MAX_PAD_STROKES);
       strokesByKey[key] = slim;
       memPad[key] = slim;
       lsSet(key, JSON.stringify(slim));
     }
+    touchLocalSyncStamp();
+    schedulePadSync();
   }
 
   function resizeCanvas() {
@@ -1865,12 +2427,9 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
 
   copySummaryBtn.addEventListener('click', copySummary);
 
-  // --- Optional send hook (parent-side sheet via Google Apps Script) ---
-  // The JSON posted as text/plain (no CORS preflight needed) — answers only, nothing judged:
-  //   { workbook, subject, week, submittedAt, days: [{ day, dayTitle: "[subject|week] 제목",
-  //     answeredCount, total, todoNos, answers: [{ no, answer }] }] }
-  // The [subject|week] tag in dayTitle lets the parent grading room split sheets by subject/week
-  // without changing the deployed Apps Script (rows without a tag fall back to math/sample).
+  // --- 제출 (Supabase submissions 테이블로 5개 DAY 행 insert) ---
+  // 페이로드: { workbook, subject, week, submittedAt, days: [{ day, dayTitle: "[subject|week] 제목",
+  //   answeredCount, total, todoNos, answers: [{ no, answer }] }] } — 답안만 담고 채점 정보는 없다.
   const submitHandlers = [];
 
   function collectResults() {
@@ -1925,6 +2484,25 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     };
   }
 
+  function buildSubmissionRows(payload) {
+    const user = authUser || {};
+    return payload.days.map(function (d) {
+      return {
+        user_id: user.id,
+        student_email: user.email || '',
+        subject: payload.subject,
+        week: payload.week,
+        day: d.day,
+        day_title: d.dayTitle,
+        answered_count: d.answeredCount,
+        total: d.total,
+        todo_nos: d.todoNos.join(','),
+        answers: d.answers,
+        submitted_at: payload.submittedAt
+      };
+    });
+  }
+
   async function submitPayload() {
     const payload = collectSubmissionPayload();
     try {
@@ -1933,15 +2511,14 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     submitHandlers.forEach(function (fn) {
       try { fn(payload); } catch (e) {}
     });
-    if (!WORKBOOK_CONFIG.submitUrl) return { sent: false, payload: payload };
+    if (!sb || !authUser) return { sent: false, needsLogin: true, payload: payload };
+    const rows = buildSubmissionRows(payload);
     try {
-      await fetch(WORKBOOK_CONFIG.submitUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return { sent: true, payload: payload };
+      const res = await Promise.resolve(sb.from(WORKBOOK_CONFIG.submissionsTable).insert(rows));
+      if (res && res.error) {
+        return { sent: false, error: String(res.error.message || res.error), payload: payload };
+      }
+      return { sent: true, payload: payload, rows: rows };
     } catch (e) {
       return { sent: false, error: String(e), payload: payload };
     }
@@ -1961,17 +2538,16 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     submit: submitPayload
   };
 
-  if (WORKBOOK_CONFIG.submitUrl) {
-    submitBtn.hidden = false;
-    submitBtn.addEventListener('click', async function () {
-      if (!DAYS.length) return;
-      submitBtn.disabled = true;
-      const result = await submitPayload();
-      submitBtn.disabled = false;
-      if (result.sent) showCopyStatus('제출했어요! 부모님이 내 답안을 받았어요.', false);
-      else showCopyStatus('제출이 안 됐어요. 잠시 후 다시 눌러 주세요.', true);
-    });
-  }
+  submitBtn.hidden = false;
+  submitBtn.addEventListener('click', async function () {
+    if (!DAYS.length) return;
+    submitBtn.disabled = true;
+    const result = await submitPayload();
+    submitBtn.disabled = false;
+    if (result.sent) showCopyStatus('제출했어요! 부모님 채점실로 바로 전송됐어요.', false);
+    else if (result.needsLogin) showCopyStatus('로그인한 뒤에 제출할 수 있어요.', true);
+    else showCopyStatus('제출이 안 됐어요. 잠시 후 다시 눌러 주세요.', true);
+  });
 
   // If this browser cannot keep localStorage (e.g. Safari private browsing or '모든 쿠키 차단'),
   // answers only last until the page is closed — say so plainly so nobody is surprised.
@@ -2104,12 +2680,14 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     applyLayoutClass(subject);
     renderAll();
     if (!opts.initial) saveLastPos();
+    if (authUser) syncScope(subject.id, weekId);
   }
 
   async function selectSubject(subjectId, opts) {
     opts = opts || {};
     const subject = SUBJECTS.find(function (s) { return s.id === subjectId; });
     if (!subject) return;
+    flushPendingSync();
     const isSame = subject.id === curSubject;
     curSubject = subject.id;
     if (!opts.initial && !isSame) { curDay = 1; curQ = 1; }
@@ -2132,6 +2710,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
   }
 
   function selectPack(subject, packId) {
+    flushPendingSync();
     const seq = ++loadSeq;
     curDay = 1;
     curQ = 1;
@@ -2158,9 +2737,25 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     }
   });
 
+  // 네트워크가 다시 붙으면 오프라인 상태에서 못 올린 내용을 다시 올린다.
+  window.addEventListener('online', function () {
+    if (!authUser || !curWeek) return;
+    if (pendingAnswerTimer || pendingPadTimer) { flushPendingSync(); return; }
+    if (syncState === 'offline') pushDraftNow(curSubject, curWeek);
+  });
+
+  // 다른 기기에서 풀다가 돌아오면(탭이 다시 보일 때) 서버와 한 번 더 맞춘다.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    if (!authUser || !curWeek || !DAYS.length) return;
+    if (Date.now() - lastScopeSyncAt < 15000) return;
+    syncScope(curSubject, curWeek);
+  });
+
   renderSubjectTabs();
   syncPadToggle();
   selectSubject(curSubject, { initial: true, week: curWeek });
+  authBoot();
 })();
 </script>
 </body>
