@@ -840,11 +840,11 @@ body {
 
   <footer class="footer-cta">
     <div class="footer-main">
-      <span id="footerMsg">문제를 풀고 답을 입력하면 자동 저장돼요. 다 풀면 ‘내 답안 복사하기’로 부모님께 보내 주세요.</span>
+      <span id="footerMsg">문제를 풀고 답을 입력하면 자동 저장돼요. 다 풀면 ‘제출하기’ 버튼을 눌러 주세요.</span>
       <button type="button" class="copy-btn" id="copySummaryBtn">내 답안 복사하기</button>
-      <button type="button" class="copy-btn submit-btn" id="submitBtn" hidden>보내기</button>
+      <button type="button" class="copy-btn submit-btn" id="submitBtn" hidden>제출하기</button>
     </div>
-    <p class="footer-note" id="parentGuide"><strong>안내:</strong> 입력한 답안은 이 아이패드에만 저장돼요. DAY마다 ‘내 답안 복사하기’를 누르면 아이가 적은 답안 목록이 문자·카톡에 붙여넣을 수 있게 복사돼요.</p>
+    <p class="footer-note" id="parentGuide"><strong>안내:</strong> 입력한 답안과 모눈 연습장은 이 아이패드의 같은 사파리(브라우저)에 저장돼요. DAY마다 ‘내 답안 복사하기’를 누르면 아이가 적은 답안 목록이 문자·카톡에 붙여넣을 수 있게 복사돼요.</p>
     <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
   </footer>
 </div>
@@ -853,12 +853,78 @@ body {
 <script>
 (function () {
   const DAYS = window.WORKBOOK_DATA || [];
-  let curDay = Number(sessionStorage.getItem('curDay') || 1);
-  let curQ = Number(sessionStorage.getItem('curQ') || 1);
-  if (curDay < 1 || curDay > DAYS.length) curDay = 1;
-  if (curQ < 1 || curQ > 10) curQ = 1;
 
-  // Scratchpad state (kept in sessionStorage so canvas stays smooth and quota-safe)
+  // --- Safe storage helpers -------------------------------------------------------
+  // Key names are FIXED (never include a version or query string) so work saved on an
+  // earlier release keeps loading after every update.
+  //   answers : localStorage  ans_d{DAY}_q{NO}  (string: typed text, option index "1".."5", chip "㉠", or JSON array for multi)
+  //   mirror  : localStorage  daily-math-week1-answers  (JSON map {"d1_q1":"1 1/2", ...}) — backup under one fixed key;
+  //             if a per-question key is ever missing, the answer is restored from here
+  //   pad     : localStorage  pad_d{DAY}_q{NO}  (vector strokes of the scratchpad; was sessionStorage before, so drawings vanished)
+  //   position: localStorage  daily-math-week1-last  (JSON {"day":1,"q":1}) — last question the child was on
+  const STORE_PREFIX_ANS = 'ans_d';
+  const STORE_PREFIX_PAD = 'pad_d';
+  const STORE_KEY_MIRROR = 'daily-math-week1-answers';
+  const STORE_KEY_LAST = 'daily-math-week1-last';
+
+  const storageOk = (function () {
+    try {
+      const k = '__dm_storage_test__';
+      localStorage.setItem(k, '1');
+      localStorage.removeItem(k);
+      return true;
+    } catch (e) { return false; }
+  })();
+  function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function lsSet(key, value) { try { localStorage.setItem(key, value); return true; } catch (e) { return false; } }
+  function ssGet(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
+  function ssSet(key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
+
+  // In-memory fallback for the current page if localStorage is blocked (e.g. Safari '모든 쿠키 차단').
+  const memAns = {};
+  const memPad = {};
+
+  let answerMirror = null;
+  function loadMirror() {
+    if (answerMirror) return answerMirror;
+    let obj = null;
+    try { obj = JSON.parse(lsGet(STORE_KEY_MIRROR) || 'null'); } catch (e) { obj = null; }
+    answerMirror = (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+    return answerMirror;
+  }
+  function saveMirror() {
+    if (!answerMirror) return;
+    lsSet(STORE_KEY_MIRROR, JSON.stringify(answerMirror));
+  }
+
+  function readLastPos() {
+    let pos = null;
+    try { pos = JSON.parse(lsGet(STORE_KEY_LAST) || 'null'); } catch (e) { pos = null; }
+    if (pos && typeof pos === 'object') return pos;
+    // one-time fallback: earlier releases kept the position in sessionStorage only
+    const d = Number(ssGet('curDay') || 0);
+    const q = Number(ssGet('curQ') || 0);
+    if (d > 0 && q > 0) return { day: d, q: q };
+    return null;
+  }
+
+  let curDay = 1;
+  let curQ = 1;
+  {
+    const pos = readLastPos();
+    curDay = Number((pos && pos.day) || 1);
+    curQ = Number((pos && pos.q) || 1);
+    if (!(curDay >= 1 && curDay <= DAYS.length)) curDay = 1;
+    if (!(curQ >= 1 && curQ <= 10)) curQ = 1;
+  }
+
+  function saveLastPos() {
+    lsSet(STORE_KEY_LAST, JSON.stringify({ day: curDay, q: curQ }));
+    ssSet('curDay', curDay);
+    ssSet('curQ', curQ);
+  }
+
+  // Scratchpad state (strokes are saved to localStorage so drawings stay after closing Safari)
   const strokesByKey = {};
   let penColor = '#1E293B';
   let isEraser = false;
@@ -892,25 +958,73 @@ body {
   const copySummaryBtn = document.getElementById('copySummaryBtn');
   const submitBtn = document.getElementById('submitBtn');
   const copyStatus = document.getElementById('copyStatus');
+  const footerMsgEl = document.getElementById('footerMsg');
+  const parentGuideEl = document.getElementById('parentGuide');
 
   // Page configuration. Leave submitUrl empty to keep this page fully offline (no network).
-  // When a parent-side sheet hook is ready, paste its web app URL here:
+  // When the parent-side sheet hook is ready, paste its web app URL here:
   //   submitUrl: 'https://script.google.com/macros/s/XXXX/exec'
-  // Only then does the [보내기] button appear and send the child's answers.
+  // Only then does the [제출하기] button appear and send the child's answers.
   const WORKBOOK_CONFIG = {
     submitUrl: ''
   };
+
+  // Footer text follows whichever way of sending is available.
+  if (WORKBOOK_CONFIG.submitUrl) {
+    footerMsgEl.textContent = '문제를 풀고 답을 입력하면 자동 저장돼요. 다 풀면 ‘제출하기’ 버튼을 눌러 주세요.';
+    parentGuideEl.appendChild(document.createTextNode(' ‘제출하기’ 버튼을 누르면 부모님 채점실로 자동 전송돼요.'));
+  } else {
+    footerMsgEl.textContent = '문제를 풀고 답을 입력하면 자동 저장돼요. 다 풀면 ‘내 답안 복사하기’로 부모님께 보내 주세요.';
+  }
+
   const ctx = padCanvas.getContext('2d');
 
-  // Key-by-key localStorage helpers (answers + scratchpad only)
-  function ansKey(d, q) { return `ans_d${d}_q${q}`; }
-  function padKey(d, q) { return `pad_d${d}_q${q}`; }
+  // Key-by-key localStorage helpers (answers + scratchpad only; keys are fixed, never versioned)
+  function ansKey(d, q) { return `${STORE_PREFIX_ANS}${d}_q${q}`; }
+  function padKey(d, q) { return `${STORE_PREFIX_PAD}${d}_q${q}`; }
+  function mirrorKey(d, q) { return `d${d}_q${q}`; }
 
   function getSavedAns(d, q) {
-    try { return localStorage.getItem(ansKey(d, q)); } catch (e) { return null; }
+    const key = ansKey(d, q);
+    if (storageOk) {
+      const raw = lsGet(key);
+      if (raw != null) return raw;
+    }
+    if (Object.prototype.hasOwnProperty.call(memAns, key)) return memAns[key];
+    // Per-question key missing -> restore from the fixed mirror key and heal the key.
+    const mirror = loadMirror();
+    const mk = mirrorKey(d, q);
+    if (Object.prototype.hasOwnProperty.call(mirror, mk)) {
+      const raw = String(mirror[mk]);
+      if (storageOk) lsSet(key, raw);
+      return raw;
+    }
+    return null;
   }
   function setSavedAns(d, q, value) {
-    try { localStorage.setItem(ansKey(d, q), value); } catch (e) {}
+    const key = ansKey(d, q);
+    const v = String(value == null ? '' : value);
+    memAns[key] = v;
+    lsSet(key, v);
+    const mirror = loadMirror();
+    mirror[mirrorKey(d, q)] = v;
+    saveMirror();
+  }
+
+  // First run after this update: copy answers already saved under per-question keys into the mirror.
+  function seedMirrorFromKeys() {
+    if (!storageOk) return;
+    const mirror = loadMirror();
+    let changed = false;
+    DAYS.forEach(function (d) {
+      d.qs.forEach(function (q) {
+        const mk = mirrorKey(d, q);
+        if (Object.prototype.hasOwnProperty.call(mirror, mk)) return;
+        const raw = lsGet(ansKey(d, q));
+        if (raw != null) { mirror[mk] = raw; changed = true; }
+      });
+    });
+    if (changed) saveMirror();
   }
 
   function escapeHtml(s) {
@@ -1065,8 +1179,7 @@ body {
       btn.addEventListener('click', function () {
         curDay = d.n;
         curQ = 1;
-        sessionStorage.setItem('curDay', curDay);
-        sessionStorage.setItem('curQ', curQ);
+        saveLastPos();
         renderAll();
       });
       dayTabsEl.appendChild(btn);
@@ -1087,7 +1200,7 @@ body {
       b.setAttribute('aria-label', `${q.no}번 문제` + (done ? ' (입력됨)' : ' (미작성)'));
       b.addEventListener('click', function () {
         curQ = q.no;
-        sessionStorage.setItem('curQ', curQ);
+        saveLastPos();
         renderQuestion();
         renderDots();
         loadPadForCurrent();
@@ -1210,11 +1323,14 @@ body {
         inp.className = 'ans-input';
         inp.placeholder = m.placeholder || '답 입력';
         inp.value = vals[i];
-        inp.addEventListener('input', function () {
+        const saveMulti = function () {
           vals[i] = inp.value;
           setSavedAns(d.n, q.no, JSON.stringify(vals));
           refreshProgress();
-        });
+        };
+        inp.addEventListener('input', saveMulti);
+        inp.addEventListener('change', saveMulti);
+        inp.addEventListener('blur', saveMulti);
         r.appendChild(lbl);
         r.appendChild(inp);
         if (m.unit) {
@@ -1235,10 +1351,13 @@ body {
       inp.id = 'singleAnsInput';
       inp.placeholder = kind === 'fraction' ? '예: 1 1/2 또는 3/2' : '답 입력';
       inp.value = savedRaw || '';
-      inp.addEventListener('input', function () {
+      const saveSingle = function () {
         setSavedAns(d.n, q.no, inp.value);
         refreshProgress();
-      });
+      };
+      inp.addEventListener('input', saveSingle);
+      inp.addEventListener('change', saveSingle);
+      inp.addEventListener('blur', saveSingle);
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') inp.blur(); });
       box.appendChild(inp);
       if (q.unit) {
@@ -1272,36 +1391,53 @@ body {
   prevBtn.addEventListener('click', function () {
     if (curQ > 1) curQ--;
     else if (curDay > 1) { curDay--; curQ = 10; }
-    sessionStorage.setItem('curDay', curDay);
-    sessionStorage.setItem('curQ', curQ);
+    saveLastPos();
     renderAll();
   });
 
   nextBtn.addEventListener('click', function () {
     if (curQ < 10) curQ++;
     else if (curDay < DAYS.length) { curDay++; curQ = 1; }
-    sessionStorage.setItem('curDay', curDay);
-    sessionStorage.setItem('curQ', curQ);
+    saveLastPos();
     renderAll();
   });
 
   // --- Scratchpad (Apple Pencil / Touch Canvas) ---
+  // Strokes now live in localStorage (were sessionStorage, so they were lost when the tab closed).
   function getStrokes(key) {
     if (!strokesByKey[key]) {
-      try {
-        const s = sessionStorage.getItem(key);
-        strokesByKey[key] = s ? JSON.parse(s) : [];
-      } catch (e) {
-        strokesByKey[key] = [];
+      let list = null;
+      if (storageOk) {
+        try { const s = lsGet(key); list = s ? JSON.parse(s) : null; } catch (e) { list = null; }
       }
+      if (!Array.isArray(list)) {
+        // one-time move of drawings written to sessionStorage before this update (same tab after reload)
+        try {
+          const old = ssGet(key);
+          if (old) {
+            const parsed = JSON.parse(old);
+            if (Array.isArray(parsed)) { list = parsed; lsSet(key, old); }
+          }
+        } catch (e) {}
+      }
+      if (!Array.isArray(list)) list = memPad[key] || [];
+      strokesByKey[key] = list;
     }
     return strokesByKey[key];
   }
 
   function saveStrokes(key) {
-    try {
-      sessionStorage.setItem(key, JSON.stringify(strokesByKey[key] || []));
-    } catch (e) {}
+    const data = strokesByKey[key] || [];
+    memPad[key] = data;
+    const json = JSON.stringify(data);
+    if (lsSet(key, json)) return;
+    // Storage full or blocked: keep the most recent strokes so new drawing still saves.
+    if (data.length > 200) {
+      const slim = data.slice(-200);
+      strokesByKey[key] = slim;
+      memPad[key] = slim;
+      lsSet(key, JSON.stringify(slim));
+    }
   }
 
   function resizeCanvas() {
@@ -1498,7 +1634,7 @@ body {
 
   // --- Optional send hook (parent-side sheet via Google Apps Script) ---
   // With WORKBOOK_CONFIG.submitUrl empty (default) this page makes NO network requests.
-  // Once a web app URL is entered above, [보내기] appears and sendPayload() POSTs the
+  // Once a web app URL is entered above, [제출하기] appears and sendPayload() POSTs the
   // JSON below as text/plain (no CORS preflight needed) — answers only, no grading:
   //   { workbook, week, submittedAt, days: [{ day, dayTitle, answeredCount, total,
   //     todoNos, answers: [{ no, answer }] }] }
@@ -1592,11 +1728,37 @@ body {
       submitBtn.disabled = true;
       const result = await submitPayload();
       submitBtn.disabled = false;
-      if (result.sent) showCopyStatus('보냈어요! 부모님이 내 답안을 받았어요.', false);
-      else showCopyStatus('보내기가 안 됐어요. 잠시 후 다시 눌러 주세요.', true);
+      if (result.sent) showCopyStatus('제출했어요! 부모님이 내 답안을 받았어요.', false);
+      else showCopyStatus('제출이 안 됐어요. 잠시 후 다시 눌러 주세요.', true);
     });
   }
 
+  // If this browser cannot keep localStorage (e.g. Safari private browsing or '모든 쿠키 차단'),
+  // answers only last until the page is closed — say so plainly so nobody is surprised.
+  if (!storageOk) {
+    copyStatus.textContent = '이 브라우저에서는 답안 저장이 막혀 있어요. 사파리 일반 탭(개인정보 보호 브라우징 아님)으로 다시 열어 주세요.';
+    copyStatus.className = 'copy-status show err';
+  }
+
+  // Back/forward cache on iOS Safari: re-read saved work when the page is shown again.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) renderAll();
+  });
+
+  // Another tab/window changed a saved answer: refresh this one too.
+  window.addEventListener('storage', function (e) {
+    const k = e && e.key;
+    if (!k) return;
+    if (k === STORE_KEY_MIRROR) {
+      answerMirror = null;
+      renderAll();
+    } else if (k.indexOf(STORE_PREFIX_ANS) === 0 || k.indexOf(STORE_PREFIX_PAD) === 0) {
+      if (k.indexOf(STORE_PREFIX_PAD) === 0) delete strokesByKey[k];
+      renderAll();
+    }
+  });
+
+  seedMirrorFromKeys();
   syncPadToggle();
   renderAll();
 })();
