@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="초등 5학년 매일 수학 1주차 (DAY 1~5, 50문제) 풀이장">
+<meta name="theme-color" content="#F3EFE6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="초5 매일 수학">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E0582F'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%C3%B7%3C/text%3E%3C/svg%3E">
+<title>초5 매일 수학 · 1주차</title>
+<style>
+/*
+  Design concept: Three possibilities for a 5th-grader's iPad math workbook:
+  1) Warm classroom chalkboard with dusty green surface and chalk trays
+  2) Sunny wooden study desk with a cream graph-paper math notebook and color-coded DAY tabs
+  3) Bright sticker-reward vinyl binder with glossy tabs
+  Chosen: #2 — Sunny study desk with a crisp cream graph-paper notebook and friendly color-coded
+  DAY tabs (#E0582F coral, #D88A00 amber, #128C7E teal, #2F5FD0 cobalt, #7448C2 violet).
+  Ground: warm desk linen #F3EFE6 (dark mode: quiet night desk #16191D).
+  Layout: iPad/wide gets a side-by-side split (problem & answer card on the left, live Apple Pencil
+  graph-paper scratchpad on the right); phone stacks cleanly with a toggleable scratchpad.
+*/
+
+:root {
+  --bg: #F3EFE6;
+  --surface: #FFFDF8;
+  --surface-2: #F7F3EA;
+  --ink: #22201C;
+  --muted: #665F53;
+  --line: #E2DACB;
+  --grid-line: rgba(47, 95, 208, 0.11);
+  --grid-major: rgba(47, 95, 208, 0.21);
+  --ok: #0F8A65;
+  --ok-bg: #E5F6EF;
+  --no: #D03E2E;
+  --no-bg: #FDECE9;
+  --accent: #E0582F;
+  --accent-soft: rgba(224, 88, 47, 0.12);
+  --shadow: 0 8px 24px rgba(48, 38, 22, 0.08);
+  --radius: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181C;
+    --surface: #1E2228;
+    --surface-2: #252A32;
+    --ink: #F2EFE9;
+    --muted: #ACA498;
+    --line: #343A44;
+    --grid-line: rgba(140, 175, 255, 0.08);
+    --grid-major: rgba(140, 175, 255, 0.16);
+    --ok: #42C79A;
+    --ok-bg: rgba(66, 199, 154, 0.16);
+    --no: #F47A6A;
+    --no-bg: rgba(244, 122, 106, 0.16);
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  padding: 14px 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+.app {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.brand .sub {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.overall-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.overall-bar {
+  width: 96px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.overall-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* DAY tabs */
+.day-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.day-tabs::-webkit-scrollbar { display: none; }
+
+.day-tab {
+  flex: 1 0 132px;
+  min-height: 54px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 9px 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+}
+
+.day-tab:active { transform: scale(0.98); }
+
+.day-tab.active {
+  border-color: var(--tab-color, var(--accent));
+  background: var(--tab-color, var(--accent));
+  color: #FFFFFF;
+}
+
+.day-tab .dt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 16px;
+}
+
+.day-tab .dt-count {
+  font-family: Pretendard, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.day-tab .dt-title {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.86;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Question strip */
+.day-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.day-meta-left {
+  min-width: 0;
+}
+
+.day-meta-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 19px;
+  color: var(--accent);
+}
+
+.day-meta-tip {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.q-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.q-dot {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, background 0.15s ease;
+  font-family: inherit;
+}
+
+.q-dot:active { transform: scale(0.94); }
+.q-dot.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.q-dot.no { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+.q-dot.current {
+  border-width: 2.5px;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+/* Main split workspace */
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (min-width: 780px) {
+  .workspace {
+    grid-template-columns: minmax(340px, 1.02fr) minmax(360px, 1.15fr);
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+/* Left: problem panel */
+.q-panel {
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.q-badge {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 18px;
+  color: #FFFFFF;
+  background: var(--accent);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.q-status {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.q-status.ok { background: var(--ok-bg); color: var(--ok); }
+.q-status.no { background: var(--no-bg); color: var(--no); }
+
+.q-body {
+  font-size: 18px;
+  line-height: 1.72;
+  word-break: keep-all;
+}
+
+.q-body p { margin: 0 0 8px; }
+.q-body p.muted { color: var(--muted); font-size: 16px; font-weight: 600; }
+.q-body p.expr {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin: 14px 0 18px;
+  padding: 16px 12px;
+  background: var(--surface-2);
+  border-radius: 16px;
+  border: 1px dashed var(--line);
+  line-height: 1.9;
+}
+
+/* Fraction rendering */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.05;
+  font-size: 0.84em;
+  font-weight: 700;
+}
+.frac .num {
+  padding: 0 4px 2px;
+  border-bottom: 2px solid currentColor;
+}
+.frac .den {
+  padding: 2px 4px 0;
+}
+.mixed {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  vertical-align: middle;
+}
+.mixed .whole { font-weight: 700; }
+
+/* Diagrams */
+.diagram-box {
+  margin: 12px 0;
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.diagram-box svg {
+  max-width: 100%;
+  height: auto;
+}
+.read-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.read-table th, .read-table td {
+  padding: 10px 8px;
+  text-align: center;
+  border: 1px solid var(--line);
+}
+.read-table th {
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Sub-items */
+.sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 4px;
+  font-size: 16.5px;
+}
+
+/* Answer inputs */
+.ans-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opt-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+  word-break: keep-all;
+}
+.opt-btn:active { transform: scale(0.99); }
+.opt-btn .mk {
+  flex: 0 0 28px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.opt-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.opt-btn.selected .mk { color: var(--accent); }
+.opt-btn.correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+.opt-btn.wrong {
+  border-color: var(--no);
+  background: var(--no-bg);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip-btn {
+  min-width: 56px;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chip-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ans-input {
+  flex: 1 1 140px;
+  min-height: 52px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  padding: 8px 14px;
+  font-family: inherit;
+  outline: none;
+}
+.ans-input:focus { border-color: var(--accent); }
+
+.ans-unit {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.input-hint {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.multi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.multi-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.multi-label {
+  min-width: 90px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Action buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.08s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary {
+  flex: 1 1 150px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.btn.ghost {
+  background: var(--surface);
+}
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+/* Feedback & solution */
+.feedback {
+  padding: 14px 16px;
+  border-radius: 16px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  display: none;
+}
+.feedback.show { display: block; animation: pop 0.18s ease; }
+.feedback.ok { background: var(--ok-bg); border: 1.5px solid var(--ok); }
+.feedback.no { background: var(--no-bg); border: 1.5px solid var(--no); }
+.feedback.info { background: var(--surface-2); border: 1.5px solid var(--line); }
+
+@keyframes pop {
+  from { transform: scale(0.97); opacity: 0.5; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.fb-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.feedback.ok .fb-title { color: var(--ok); }
+.feedback.no .fb-title { color: var(--no); }
+
+.sol-lines {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 15px;
+}
+.sol-lines p { margin: 4px 0; }
+
+/* Nav footer */
+.q-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* Right: Scratchpad panel */
+.pad-panel {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pad-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.pad-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pad-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tool-btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.tool-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,0.2);
+  display: inline-block;
+}
+
+.pad-wrap {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  touch-action: none;
+}
+
+@media (min-width: 780px) {
+  .pad-wrap { height: 540px; }
+}
+
+.pad-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.pad-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  opacity: 0.55;
+  text-align: center;
+  padding: 20px;
+}
+
+.pad-hint.hidden { display: none; }
+
+/* Mobile toggle */
+.pad-toggle {
+  display: flex;
+  width: 100%;
+}
+@media (min-width: 780px) {
+  .pad-toggle { display: none; }
+}
+@media (max-width: 779px) {
+  .pad-panel.collapsed .pad-wrap,
+  .pad-panel.collapsed .pad-head-tools {
+    display: none;
+  }
+}
+
+/* Footer: result summary copy + parent guide */
+.footer-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.footer-main > span {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+.copy-btn:active { transform: scale(0.97); }
+
+.footer-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+}
+.footer-note strong { color: var(--ink); }
+
+.copy-status {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ok);
+  white-space: pre-line;
+  display: none;
+}
+.copy-status.show { display: block; }
+.copy-status.err { color: var(--no); white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>초5 매일 수학 · 1주차</h1>
+      <span class="sub">아이패드 풀이장</span>
+    </div>
+    <div class="overall-pill" aria-live="polite">
+      <span id="overallText">0 / 50 정답</span>
+      <div class="overall-bar"><span id="overallBar" style="width:0%"></span></div>
+    </div>
+  </header>
+
+  <nav class="day-tabs" id="dayTabs" aria-label="일자 선택"></nav>
+
+  <section class="day-meta">
+    <div class="day-meta-left">
+      <div class="day-meta-title" id="dayTitle"></div>
+      <div class="day-meta-tip" id="dayTip"></div>
+    </div>
+    <div class="q-dots" id="qDots" aria-label="문항 선택"></div>
+  </section>
+
+  <main class="workspace">
+    <section class="panel q-panel" aria-live="polite">
+      <div class="q-head">
+        <span class="q-badge" id="qBadge">1번</span>
+        <span class="q-status" id="qStatus">아직 안 풂</span>
+      </div>
+
+      <div class="q-body" id="qBody"></div>
+      <div class="ans-area" id="ansArea"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="checkBtn">채점하기</button>
+        <button type="button" class="btn ghost" id="solBtn">풀이 보기</button>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="q-nav">
+        <button type="button" class="btn" id="prevBtn">← 이전 문제</button>
+        <button type="button" class="btn" id="nextBtn">다음 문제 →</button>
+      </div>
+    </section>
+
+    <section class="panel pad-panel" id="padPanel">
+      <div class="pad-head">
+        <div class="pad-title">
+          <span>모눈 연습장</span>
+        </div>
+        <div class="pad-tools pad-head-tools">
+          <button type="button" class="tool-btn active" data-color="#1E293B" aria-label="검정 펜"><span class="swatch" style="background:#1E293B"></span></button>
+          <button type="button" class="tool-btn" data-color="#D03E2E" aria-label="빨강 펜"><span class="swatch" style="background:#D03E2E"></span></button>
+          <button type="button" class="tool-btn" data-color="#2F5FD0" aria-label="파랑 펜"><span class="swatch" style="background:#2F5FD0"></span></button>
+          <button type="button" class="tool-btn" id="eraserBtn">지우개</button>
+          <button type="button" class="tool-btn" id="undoBtn">되돌리기</button>
+          <button type="button" class="tool-btn" id="clearBtn">전체 지움</button>
+        </div>
+      </div>
+      <div class="pad-wrap" id="padWrap">
+        <canvas id="padCanvas"></canvas>
+        <div class="pad-hint" id="padHint">애플펜슬이나 손가락으로 식을 자유롭게 적어 보세요</div>
+      </div>
+      <button type="button" class="btn pad-toggle" id="padToggle" style="border-radius:0;border:0;border-top:1px solid var(--line);">연습장 접기/열기</button>
+    </section>
+  </main>
+
+  <footer class="footer-cta">
+    <div class="footer-main">
+      <span id="footerMsg">오늘 푼 문제를 다 풀었으면 결과 요약을 복사해서 부모님께 문자나 카톡으로 보내 보세요.</span>
+      <button type="button" class="copy-btn" id="copySummaryBtn">결과 요약 복사하기</button>
+    </div>
+    <p class="footer-note" id="parentGuide"><strong>부모님 채점용 안내:</strong> 문제마다 있는 <b>풀이 보기</b> 버튼을 누르면 정답과 풀이가 함께 보여요. 아이가 보낸 결과 요약에 적힌 오답 번호를 확인해 주세요.</p>
+    <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+  </footer>
+</div>
+
+<script src="./data.js"></script>
+<script>
+(function () {
+  const DAYS = window.WORKBOOK_DATA || [];
+  let curDay = Number(sessionStorage.getItem('curDay') || 1);
+  let curQ = Number(sessionStorage.getItem('curQ') || 1);
+  if (curDay < 1 || curDay > DAYS.length) curDay = 1;
+  if (curQ < 1 || curQ > 10) curQ = 1;
+
+  // Scratchpad state (kept in sessionStorage so canvas stays smooth and quota-safe)
+  const strokesByKey = {};
+  let penColor = '#1E293B';
+  let isEraser = false;
+  let drawing = false;
+  let curStroke = null;
+  let padCollapsed = window.innerWidth < 780;
+
+  // DOM refs
+  const dayTabsEl = document.getElementById('dayTabs');
+  const dayTitleEl = document.getElementById('dayTitle');
+  const dayTipEl = document.getElementById('dayTip');
+  const qDotsEl = document.getElementById('qDots');
+  const qBadgeEl = document.getElementById('qBadge');
+  const qStatusEl = document.getElementById('qStatus');
+  const qBodyEl = document.getElementById('qBody');
+  const ansAreaEl = document.getElementById('ansArea');
+  const checkBtn = document.getElementById('checkBtn');
+  const solBtn = document.getElementById('solBtn');
+  const feedbackEl = document.getElementById('feedback');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const overallTextEl = document.getElementById('overallText');
+  const overallBarEl = document.getElementById('overallBar');
+  const padPanel = document.getElementById('padPanel');
+  const padWrap = document.getElementById('padWrap');
+  const padCanvas = document.getElementById('padCanvas');
+  const padHint = document.getElementById('padHint');
+  const padToggle = document.getElementById('padToggle');
+  const eraserBtn = document.getElementById('eraserBtn');
+  const undoBtn = document.getElementById('undoBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const copySummaryBtn = document.getElementById('copySummaryBtn');
+  const copyStatus = document.getElementById('copyStatus');
+  const ctx = padCanvas.getContext('2d');
+
+  // Key-by-key localStorage helpers
+  function ansKey(d, q) { return `ans_d${d}_q${q}`; }
+  function resKey(d, q) { return `res_d${d}_q${q}`; }
+  function padKey(d, q) { return `pad_d${d}_q${q}`; }
+
+  function getSavedAns(d, q) {
+    try { return localStorage.getItem(ansKey(d, q)); } catch (e) { return null; }
+  }
+  function setSavedAns(d, q, val) {
+    try { localStorage.setItem(ansKey(d, q), val); } catch (e) {}
+  }
+  function getSavedRes(d, q) {
+    try { return localStorage.getItem(resKey(d, q)); } catch (e) { return null; }
+  }
+  function setSavedRes(d, q, val) {
+    try { localStorage.setItem(resKey(d, q), val); } catch (e) {}
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Render [3/8] and [1 3/4] as stacked fractions
+  function formatMath(text) {
+    const escaped = escapeHtml(text);
+    return escaped.replace(/\[(\d+)\s+(\d+)\/(\d+)\]|\[(\d+)\/(\d+)\]/g, function (m, w, mn, md, n, d) {
+      if (w !== undefined) {
+        return `<span class="mixed"><span class="whole">${w}</span><span class="frac"><span class="num">${mn}</span><span class="den">${md}</span></span></span>`;
+      }
+      return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    });
+  }
+
+  function renderDiagram(name) {
+    if (name === 'cuboid_plain') {
+      return `
+        <svg viewBox="0 0 260 155" width="240" aria-label="직육면체 겨냥도">
+          <g stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round">
+            <line x1="78" y1="24" x2="78" y2="94" stroke-dasharray="5 4" opacity="0.55"/>
+            <line x1="78" y1="94" x2="36" y2="128" stroke-dasharray="5 4" opacity="0.55"/>
+            <line x1="78" y1="94" x2="218" y2="94" stroke-dasharray="5 4" opacity="0.55"/>
+            <polygon points="36,58 176,58 218,24 78,24" fill="rgba(47,95,208,0.08)"/>
+            <polygon points="36,58 176,58 176,128 36,128" fill="rgba(47,95,208,0.04)"/>
+            <polygon points="176,58 218,24 218,94 176,128" fill="rgba(47,95,208,0.13)"/>
+          </g>
+        </svg>`;
+    }
+    if (name === 'cuboid_dims') {
+      return `
+        <svg viewBox="0 0 290 175" width="270" aria-label="꼭짓점이 표시된 직육면체 겨냥도">
+          <g stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round">
+            <line x1="88" y1="30" x2="88" y2="104" stroke-dasharray="5 4" opacity="0.55"/>
+            <line x1="88" y1="104" x2="46" y2="138" stroke-dasharray="5 4" opacity="0.55"/>
+            <line x1="88" y1="104" x2="228" y2="104" stroke-dasharray="5 4" opacity="0.55"/>
+            <polygon points="46,64 186,64 228,30 88,30" fill="rgba(47,95,208,0.08)"/>
+            <polygon points="46,64 186,64 186,138 46,138" fill="rgba(47,95,208,0.04)"/>
+            <polygon points="186,64 228,30 228,104 186,138" fill="rgba(47,95,208,0.13)"/>
+            <line x1="46" y1="138" x2="186" y2="138" stroke="#2F5FD0" stroke-width="3.4"/>
+          </g>
+          <g fill="currentColor" font-size="14" font-weight="700" font-family="Pretendard, sans-serif">
+            <text x="72" y="24">ㄱ</text>
+            <text x="232" y="28">ㄴ</text>
+            <text x="178" y="57">ㄷ</text>
+            <text x="26" y="64">ㄹ</text>
+            <text x="26" y="148" fill="#2F5FD0">ㅁ</text>
+            <text x="184" y="156" fill="#2F5FD0">ㅂ</text>
+            <text x="234" y="112">ㅅ</text>
+            <text x="94" y="99" opacity="0.7">ㅇ</text>
+          </g>
+        </svg>`;
+    }
+    if (name === 'cube_net') {
+      const cells = [
+        ['㉠', 1, 0], ['㉡', 0, 1], ['㉢', 1, 1], ['㉣', 2, 1], ['㉤', 3, 1], ['㉥', 1, 2]
+      ];
+      const s = 48;
+      let svg = `<svg viewBox="0 0 ${s*4+20} ${s*3+20}" width="212" aria-label="정육면체 전개도">`;
+      cells.forEach(([label, col, row]) => {
+        const x = 10 + col * s;
+        const y = 10 + row * s;
+        const hi = label === '㉠' ? 'fill="rgba(47,95,208,0.18)"' : 'fill="rgba(47,95,208,0.05)"';
+        svg += `<rect x="${x}" y="${y}" width="${s}" height="${s}" ${hi} stroke="currentColor" stroke-width="2"/>`;
+        svg += `<text x="${x+s/2}" y="${y+s/2+6}" text-anchor="middle" font-size="18" font-weight="700" fill="${label==='㉠'?'#2F5FD0':'currentColor'}">${label}</text>`;
+      });
+      svg += `</svg>`;
+      return svg;
+    }
+    if (name === 'reading_table') {
+      return `
+        <table class="read-table">
+          <thead><tr><th>요일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th></tr></thead>
+          <tbody><tr><td><strong>시간</strong></td><td>25분</td><td>35분</td><td>40분</td><td>30분</td><td>50분</td></tr></tbody>
+        </table>`;
+    }
+    return '';
+  }
+
+  // Math parsing helpers
+  function parseFraction(raw) {
+    if (raw == null) return null;
+    let s = String(raw).trim()
+      .replace(/과|와/g, ' ')
+      .replace(/(m|kg|L|l|cm|개|대|쌍|분|점|시간|가지)$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!s) return null;
+
+    // Mixed: "1 1/2"
+    let m = s.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+    if (m) {
+      const w = Number(m[1]), n = Number(m[2]), d = Number(m[3]);
+      if (d === 0) return null;
+      return { n: w * d + n, d: d };
+    }
+    // Simple fraction: "3/2"
+    m = s.match(/^(\d+)\s*\/\s*(\d+)$/);
+    if (m) {
+      const n = Number(m[1]), d = Number(m[2]);
+      if (d === 0) return null;
+      return { n: n, d: d };
+    }
+    // Integer or decimal
+    if (/^\d+(\.\d+)?$/.test(s)) {
+      const parts = s.split('.');
+      if (parts.length === 1) return { n: Number(parts[0]), d: 1 };
+      const d = Math.pow(10, parts[1].length);
+      return { n: Number(parts[0]) * d + Number(parts[1]), d: d };
+    }
+    return null;
+  }
+
+  function parseDecimal(raw) {
+    if (raw == null) return null;
+    const s = String(raw).trim()
+      .replace(/(m|kg|L|l|cm|개|대|쌍|분|점|시간|가지)$/g, '')
+      .trim();
+    if (!/^\d+(\.\d+)?$/.test(s)) return null;
+    return Number(s);
+  }
+
+  function getMultiMeta(d, q) {
+    if (d === 3 && q === 7) return [
+      { label: '(1) 올림', unit: '' },
+      { label: '(2) 버림', unit: '' },
+      { label: '(3) 반올림', unit: '' },
+    ];
+    if (d === 4 && (q === 1 || q === 2)) return [
+      { label: '면', unit: '개' },
+      { label: '모서리', unit: '개' },
+      { label: '꼭짓점', unit: '개' },
+    ];
+    if (d === 5 && q === 6) return [
+      { label: '가장 큰 색', unit: '' },
+      { label: '가장 작은 색', unit: '' },
+    ];
+    return [];
+  }
+
+  function getUnit(qObj) {
+    const m = qObj.ans.match(/(m|kg|L|cm|개|대|쌍|분|점|시간|가지)$/);
+    return m ? m[1] : '';
+  }
+
+  function currentDayObj() { return DAYS[curDay - 1]; }
+  function currentQObj() { return currentDayObj().qs[curQ - 1]; }
+
+  function updateAccent() {
+    const c = currentDayObj().color;
+    document.documentElement.style.setProperty('--accent', c);
+    document.documentElement.style.setProperty('--accent-soft', c + '1F');
+  }
+
+  function renderHeaderProgress() {
+    let totalOk = 0;
+    DAYS.forEach(d => {
+      d.qs.forEach(q => {
+        if (getSavedRes(d.n, q.no) === 'ok') totalOk++;
+      });
+    });
+    overallTextEl.textContent = `${totalOk} / 50 정답`;
+    overallBarEl.style.width = `${(totalOk / 50) * 100}%`;
+  }
+
+  function renderDayTabs() {
+    dayTabsEl.innerHTML = '';
+    DAYS.forEach(d => {
+      let ok = 0;
+      d.qs.forEach(q => { if (getSavedRes(d.n, q.no) === 'ok') ok++; });
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-tab' + (d.n === curDay ? ' active' : '');
+      btn.style.setProperty('--tab-color', d.color);
+      btn.innerHTML = `
+        <div class="dt-top"><span>DAY ${d.n}</span><span class="dt-count">${ok === 10 ? '완료!' : ok + '/10'}</span></div>
+        <div class="dt-title">${escapeHtml(d.title)}</div>`;
+      btn.addEventListener('click', () => {
+        curDay = d.n;
+        curQ = 1;
+        sessionStorage.setItem('curDay', curDay);
+        sessionStorage.setItem('curQ', curQ);
+        renderAll();
+      });
+      dayTabsEl.appendChild(btn);
+    });
+  }
+
+  function renderDots() {
+    const d = currentDayObj();
+    dayTitleEl.textContent = `DAY ${d.n} · ${d.title}`;
+    dayTipEl.textContent = `${d.unit_tag} — ${d.tip}`;
+    qDotsEl.innerHTML = '';
+    d.qs.forEach(q => {
+      const r = getSavedRes(d.n, q.no);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'q-dot' + (r === 'ok' ? ' ok' : r === 'no' ? ' no' : '') + (q.no === curQ ? ' current' : '');
+      b.textContent = String(q.no);
+      b.setAttribute('aria-label', `${q.no}번 문제`);
+      b.addEventListener('click', () => {
+        curQ = q.no;
+        sessionStorage.setItem('curQ', curQ);
+        renderQuestion();
+        renderDots();
+        loadPadForCurrent();
+      });
+      qDotsEl.appendChild(b);
+    });
+  }
+
+  function renderQuestion() {
+    const d = currentDayObj();
+    const q = currentQObj();
+    qBadgeEl.textContent = `DAY ${d.n} · ${q.no}번`;
+
+    const res = getSavedRes(d.n, q.no);
+    qStatusEl.className = 'q-status' + (res === 'ok' ? ' ok' : res === 'no' ? ' no' : '');
+    qStatusEl.textContent = res === 'ok' ? '정답!' : res === 'no' ? '다시 도전' : '아직 안 풂';
+
+    // Body
+    let html = '';
+    const opts = [];
+    const subs = [];
+    q.blocks.forEach(b => {
+      if (b.kind === 'p') {
+        if (b.align === 'center') html += `<p class="expr">${formatMath(b.text)}</p>`;
+        else html += `<p class="${b.color === 'muted' ? 'muted' : ''}">${formatMath(b.text)}</p>`;
+      } else if (b.kind === 'diagram') {
+        html += `<div class="diagram-box">${renderDiagram(b.name)}</div>`;
+      } else if (b.kind === 'opt') {
+        if (b.marker.startsWith('(')) subs.push(b);
+        else opts.push(b);
+      }
+    });
+    if (subs.length) {
+      html += `<div class="sub-list">` + subs.map(s => `<div><strong>${escapeHtml(s.marker)}</strong> ${formatMath(s.text)}</div>`).join('') + `</div>`;
+    }
+    qBodyEl.innerHTML = html;
+
+    // Answer input area
+    ansAreaEl.innerHTML = '';
+    const savedRaw = getSavedAns(d.n, q.no);
+
+    if (q.vkind === 'opt') {
+      const grid = document.createElement('div');
+      grid.className = 'opt-grid';
+      opts.forEach((o, idx) => {
+        const num = String(idx + 1);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn' + (savedRaw === num ? ' selected' : '');
+        if (res === 'ok' && num === String(q.val)) btn.classList.add('correct');
+        if (res === 'no' && savedRaw === num) btn.classList.add('wrong');
+        btn.innerHTML = `<span class="mk">${escapeHtml(o.marker)}</span><span>${formatMath(o.text)}</span>`;
+        btn.addEventListener('click', () => {
+          setSavedAns(d.n, q.no, num);
+          grid.querySelectorAll('.opt-btn').forEach(el => el.classList.remove('selected', 'wrong'));
+          btn.classList.add('selected');
+        });
+        grid.appendChild(btn);
+      });
+      ansAreaEl.appendChild(grid);
+    } else if (q.vkind === 'text' && q.val === '㉥') {
+      const row = document.createElement('div');
+      row.className = 'chip-row';
+      ['㉠','㉡','㉢','㉣','㉤','㉥'].forEach(ch => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip-btn' + (savedRaw === ch ? ' selected' : '');
+        btn.textContent = ch;
+        btn.addEventListener('click', () => {
+          setSavedAns(d.n, q.no, ch);
+          row.querySelectorAll('.chip-btn').forEach(el => el.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+        row.appendChild(btn);
+      });
+      ansAreaEl.appendChild(row);
+    } else if (q.vkind === 'multi') {
+      const meta = getMultiMeta(d.n, q.no);
+      let vals = meta.map(() => '');
+      try {
+        const parsed = JSON.parse(savedRaw || '[]');
+        if (Array.isArray(parsed)) vals = meta.map((_, i) => parsed[i] || '');
+      } catch (e) {}
+      const wrap = document.createElement('div');
+      wrap.className = 'multi-grid';
+      meta.forEach((m, i) => {
+        const r = document.createElement('div');
+        r.className = 'multi-row';
+        const lbl = document.createElement('span');
+        lbl.className = 'multi-label';
+        lbl.textContent = m.label;
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'ans-input';
+        inp.placeholder = d.n === 5 && q.no === 6 ? '예: 노란 공' : '정답 입력';
+        inp.value = vals[i];
+        inp.addEventListener('input', () => {
+          vals[i] = inp.value;
+          setSavedAns(d.n, q.no, JSON.stringify(vals));
+        });
+        r.appendChild(lbl);
+        r.appendChild(inp);
+        if (m.unit) {
+          const u = document.createElement('span');
+          u.className = 'ans-unit';
+          u.textContent = m.unit;
+          r.appendChild(u);
+        }
+        wrap.appendChild(r);
+      });
+      ansAreaEl.appendChild(wrap);
+    } else {
+      const box = document.createElement('div');
+      box.className = 'input-box';
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'ans-input';
+      inp.id = 'singleAnsInput';
+      inp.placeholder = q.vkind === 'num' ? '예: 1 1/2 또는 3/2' : '정답 입력';
+      inp.value = savedRaw || '';
+      inp.addEventListener('input', () => setSavedAns(d.n, q.no, inp.value));
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkAnswer(); });
+      box.appendChild(inp);
+      const unit = getUnit(q);
+      if (unit) {
+        const u = document.createElement('span');
+        u.className = 'ans-unit';
+        u.textContent = unit;
+        box.appendChild(u);
+      }
+      ansAreaEl.appendChild(box);
+      if (q.vkind === 'num') {
+        const h = document.createElement('div');
+        h.className = 'input-hint';
+        h.textContent = '대분수는 "1 1/2"처럼 띄어 쓰고, 가분수 "3/2"로 써도 맞아요.';
+        ansAreaEl.appendChild(h);
+      }
+    }
+
+    // Feedback area reset/restore
+    if (res === 'ok') {
+      showFeedback('ok', '정답이에요!', q, true);
+    } else if (res === 'no') {
+      showFeedback('no', '아쉬워요, 다시 한 번 풀어 보세요!', q, false);
+    } else {
+      feedbackEl.className = 'feedback';
+      feedbackEl.innerHTML = '';
+    }
+
+    prevBtn.disabled = curQ <= 1 && curDay <= 1;
+    nextBtn.disabled = curQ >= 10 && curDay >= DAYS.length;
+  }
+
+  function showFeedback(type, title, q, includeSol) {
+    feedbackEl.className = `feedback show ${type}`;
+    let html = `<div class="fb-title">${escapeHtml(title)}</div>`;
+    if (includeSol) {
+      html += `<div><strong>정답:</strong> ${formatMath(q.ans)}</div>`;
+      html += `<div class="sol-lines">` + q.sol.map(line => `<p>${formatMath(line)}</p>`).join('') + `</div>`;
+    }
+    feedbackEl.innerHTML = html;
+  }
+
+  function checkAnswer() {
+    const d = currentDayObj();
+    const q = currentQObj();
+    const raw = getSavedAns(d.n, q.no);
+    let ok = false;
+
+    if (q.vkind === 'opt') {
+      if (!raw) { showFeedback('info', '보기를 먼저 하나 골라 주세요.', q, false); return; }
+      ok = String(raw).trim() === String(q.val);
+    } else if (q.vkind === 'text') {
+      if (!raw) { showFeedback('info', '답을 먼저 선택해 주세요.', q, false); return; }
+      ok = String(raw).trim() === String(q.val).trim();
+    } else if (q.vkind === 'num') {
+      const userF = parseFraction(raw);
+      if (!userF) { showFeedback('info', '분수나 숫자로 입력해 주세요. (예: 1 1/2)', q, false); return; }
+      const [tn, td] = String(q.val).split('/').map(Number);
+      ok = userF.n * td === tn * userF.d;
+    } else if (q.vkind === 'dec') {
+      const u = parseDecimal(raw);
+      if (u === null) { showFeedback('info', '소수나 숫자로 입력해 주세요.', q, false); return; }
+      ok = Math.abs(u - Number(q.val)) < 1e-9;
+    } else if (q.vkind === 'count') {
+      const u = parseDecimal(raw);
+      if (u === null) { showFeedback('info', '숫자로 입력해 주세요.', q, false); return; }
+      ok = Math.abs(u - Number(q.val)) < 1e-9;
+    } else if (q.vkind === 'multi') {
+      let arr = [];
+      try { arr = JSON.parse(raw || '[]'); } catch (e) {}
+      if (!arr.length || arr.some(v => !String(v || '').trim())) {
+        showFeedback('info', '빈칸을 모두 채운 뒤 채점해 주세요.', q, false);
+        return;
+      }
+      ok = q.val.every((target, i) => {
+        const u = String(arr[i] || '').trim().replace(/\s+/g, '');
+        const t = String(target).trim().replace(/\s+/g, '');
+        if (/^\d+(\.\d+)?$/.test(t)) {
+          const uv = parseDecimal(u);
+          return uv !== null && Math.abs(uv - Number(t)) < 1e-9;
+        }
+        return u === t || (t.endsWith('공') && u === t.replace('공', ''));
+      });
+    }
+
+    setSavedRes(d.n, q.no, ok ? 'ok' : 'no');
+    if (ok) showFeedback('ok', '정답이에요! 잘했어요', q, true);
+    else showFeedback('no', '조금 달라요! 연습장에서 다시 확인해 볼까요?', q, false);
+    renderDots();
+    renderDayTabs();
+    renderHeaderProgress();
+    const res = ok ? 'ok' : 'no';
+    qStatusEl.className = 'q-status ' + res;
+    qStatusEl.textContent = ok ? '정답!' : '다시 도전';
+  }
+
+  checkBtn.addEventListener('click', checkAnswer);
+  solBtn.addEventListener('click', () => {
+    const q = currentQObj();
+    showFeedback('info', '풀이 확인', q, true);
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (curQ > 1) curQ--;
+    else if (curDay > 1) { curDay--; curQ = 10; }
+    sessionStorage.setItem('curDay', curDay);
+    sessionStorage.setItem('curQ', curQ);
+    renderAll();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (curQ < 10) curQ++;
+    else if (curDay < DAYS.length) { curDay++; curQ = 1; }
+    sessionStorage.setItem('curDay', curDay);
+    sessionStorage.setItem('curQ', curQ);
+    renderAll();
+  });
+
+  // --- Scratchpad (Apple Pencil / Touch Canvas) ---
+  function getStrokes(key) {
+    if (!strokesByKey[key]) {
+      try {
+        const s = sessionStorage.getItem(key);
+        strokesByKey[key] = s ? JSON.parse(s) : [];
+      } catch (e) {
+        strokesByKey[key] = [];
+      }
+    }
+    return strokesByKey[key];
+  }
+
+  function saveStrokes(key) {
+    try {
+      sessionStorage.setItem(key, JSON.stringify(strokesByKey[key] || []));
+    } catch (e) {}
+  }
+
+  function resizeCanvas() {
+    const rect = padWrap.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    padCanvas.width = Math.round(rect.width * dpr);
+    padCanvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redrawPad();
+  }
+
+  function redrawPad() {
+    const rect = padWrap.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    const list = getStrokes(padKey(curDay, curQ));
+    padHint.classList.toggle('hidden', list.length > 0);
+    list.forEach(st => {
+      if (!st.pts.length) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (st.erase) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = '#000';
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = 2.6;
+      }
+      ctx.beginPath();
+      ctx.moveTo(st.pts[0][0], st.pts[0][1]);
+      for (let i = 1; i < st.pts.length; i++) {
+        ctx.lineTo(st.pts[i][0], st.pts[i][1]);
+      }
+      if (st.pts.length === 1) ctx.lineTo(st.pts[0][0] + 0.1, st.pts[0][1]);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  function loadPadForCurrent() {
+    resizeCanvas();
+    redrawPad();
+  }
+
+  function canvasPoint(e) {
+    const rect = padCanvas.getBoundingClientRect();
+    return [Math.round((e.clientX - rect.left) * 10) / 10, Math.round((e.clientY - rect.top) * 10) / 10];
+  }
+
+  padCanvas.addEventListener('pointerdown', (e) => {
+    padCanvas.setPointerCapture(e.pointerId);
+    drawing = true;
+    const pt = canvasPoint(e);
+    curStroke = { color: penColor, erase: isEraser, pts: [pt] };
+    const list = getStrokes(padKey(curDay, curQ));
+    list.push(curStroke);
+    padHint.classList.add('hidden');
+    redrawPad();
+  });
+
+  padCanvas.addEventListener('pointermove', (e) => {
+    if (!drawing || !curStroke) return;
+    curStroke.pts.push(canvasPoint(e));
+    redrawPad();
+  });
+
+  function endDraw() {
+    if (!drawing) return;
+    drawing = false;
+    curStroke = null;
+    saveStrokes(padKey(curDay, curQ));
+  }
+  padCanvas.addEventListener('pointerup', endDraw);
+  padCanvas.addEventListener('pointercancel', endDraw);
+
+  document.querySelectorAll('.tool-btn[data-color]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      isEraser = false;
+      penColor = btn.dataset.color;
+      eraserBtn.classList.remove('active');
+      document.querySelectorAll('.tool-btn[data-color]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  eraserBtn.addEventListener('click', () => {
+    isEraser = !isEraser;
+    eraserBtn.classList.toggle('active', isEraser);
+    if (isEraser) document.querySelectorAll('.tool-btn[data-color]').forEach(b => b.classList.remove('active'));
+  });
+
+  undoBtn.addEventListener('click', () => {
+    const key = padKey(curDay, curQ);
+    const list = getStrokes(key);
+    list.pop();
+    saveStrokes(key);
+    redrawPad();
+  });
+
+  clearBtn.addEventListener('click', () => {
+    const key = padKey(curDay, curQ);
+    strokesByKey[key] = [];
+    saveStrokes(key);
+    redrawPad();
+  });
+
+  function syncPadToggle() {
+    padPanel.classList.toggle('collapsed', padCollapsed && window.innerWidth < 780);
+    padToggle.textContent = padCollapsed ? '모눈 연습장 열기' : '모눈 연습장 접기';
+    setTimeout(resizeCanvas, 30);
+  }
+  padToggle.addEventListener('click', () => {
+    padCollapsed = !padCollapsed;
+    syncPadToggle();
+  });
+
+  window.addEventListener('resize', () => {
+    syncPadToggle();
+    resizeCanvas();
+  });
+
+  function renderAll() {
+    updateAccent();
+    renderHeaderProgress();
+    renderDayTabs();
+    renderDots();
+    renderQuestion();
+    loadPadForCurrent();
+  }
+
+  // --- Result summary for sharing with a parent (text / KakaoTalk) ---
+  function dayStats(dayObj) {
+    const ok = [], no = [], todo = [];
+    dayObj.qs.forEach(q => {
+      const r = getSavedRes(dayObj.n, q.no);
+      if (r === 'ok') ok.push(q.no);
+      else if (r === 'no') no.push(q.no);
+      else todo.push(q.no);
+    });
+    return { ok: ok, no: no, todo: todo, total: dayObj.qs.length };
+  }
+
+  function buildDaySummary(dayObj) {
+    const s = dayStats(dayObj);
+    const lines = [
+      `[초5 매일 수학 · 1주차] DAY ${dayObj.n} ${dayObj.title}`,
+      `맞힌 개수: ${s.ok.length}/${s.total}` + (s.ok.length ? ` (맞은 번호: ${s.ok.join(', ')})` : ''),
+      s.no.length ? `오답 번호: ${s.no.join(', ')}` : '오답 번호: 없음',
+    ];
+    if (s.todo.length) lines.push(`아직 안 푼 번호: ${s.todo.join(', ')}`);
+    return lines.join('\n');
+  }
+
+  function showCopyStatus(text, isError) {
+    copyStatus.textContent = text;
+    copyStatus.className = 'copy-status show' + (isError ? ' err' : '');
+    clearTimeout(showCopyStatus._t);
+    showCopyStatus._t = setTimeout(() => {
+      copyStatus.className = 'copy-status';
+      copyStatus.textContent = '';
+    }, isError ? 12000 : 5000);
+  }
+
+  function copyTextFallback(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  async function copySummary() {
+    const dayObj = currentDayObj();
+    const text = buildDaySummary(dayObj);
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) ok = copyTextFallback(text);
+    if (ok) {
+      showCopyStatus(`DAY ${dayObj.n} 결과 요약을 복사했어요. 문자나 카톡에 붙여넣어 보내세요.`, false);
+    } else {
+      showCopyStatus(`복사가 안 돼요. 아래 내용을 길게 눌러 직접 복사해 주세요.\n${text}`, true);
+    }
+  }
+
+  copySummaryBtn.addEventListener('click', copySummary);
+
+  // --- Submission hook (reserved for a future Google Sheets / Drive integration) ---
+  // This page makes no network requests. When Google Sheets is connected later, a
+  // handler can be attached without touching the rest of the page:
+  //   MathWorkbook.onSubmit(function (payload) { /* POST payload to the sheet endpoint */ });
+  // The window event 'math-workbook:submit' fires with detail.payload at the same time.
+  const submitHandlers = [];
+
+  function collectResults() {
+    return {
+      workbook: '초5 매일 수학 · 1주차',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      days: DAYS.map(d => ({
+        day: d.n,
+        title: d.title,
+        questions: d.qs.map(q => ({
+          no: q.no,
+          status: getSavedRes(d.n, q.no) || 'todo',
+          answer: getSavedAns(d.n, q.no) || ''
+        }))
+      }))
+    };
+  }
+
+  window.MathWorkbook = {
+    version: 1,
+    getResults: collectResults,
+    onSubmit: function (fn) {
+      if (typeof fn !== 'function') return function () {};
+      submitHandlers.push(fn);
+      return function () {
+        const i = submitHandlers.indexOf(fn);
+        if (i >= 0) submitHandlers.splice(i, 1);
+      };
+    },
+    submit: function () {
+      const payload = collectResults();
+      try {
+        window.dispatchEvent(new CustomEvent('math-workbook:submit', { detail: { payload: payload } }));
+      } catch (e) {}
+      submitHandlers.forEach(function (fn) {
+        try { fn(payload); } catch (e) {}
+      });
+      return payload;
+    }
+  };
+
+  syncPadToggle();
+  renderAll();
+})();
+</script>
+</body>
+</html>
