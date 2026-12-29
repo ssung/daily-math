@@ -22,22 +22,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "온도계"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "저울"
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "초시계"
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "자"
+            "text": "온도계"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "초시계"
+            "text": "자"
           }
         ],
         "inputKind": "opt"
@@ -57,17 +57,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "전도"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "복사"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "용해"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "전도"
           }
         ],
         "inputKind": "opt"
@@ -82,17 +82,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "플라스틱은 열이 잘 이동하지 않기 때문이다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "플라스틱은 열을 잘 전달하기 때문이다."
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "무거워서이다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "플라스틱은 열이 잘 이동하지 않기 때문이다."
           },
           {
             "kind": "opt",
@@ -112,12 +112,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "온도가 높은 물체에서 낮은 물체로"
+            "text": "낮은 물체에서 높은 물체로"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "낮은 물체에서 높은 물체로"
+            "text": "열은 이동하지 않는다."
           },
           {
             "kind": "opt",
@@ -127,7 +127,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "열은 이동하지 않는다."
+            "text": "온도가 높은 물체에서 낮은 물체로"
           }
         ],
         "inputKind": "opt"
@@ -150,22 +150,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "37℃"
+            "text": "47℃"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "30℃"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "40℃"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "30℃"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "47℃"
+            "text": "37℃"
           }
         ],
         "inputKind": "opt"
@@ -180,22 +180,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "물체의 차갑고 따뜻한 정도를 수로 나타낸 것이다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "물체의 무게를 나타낸 것이다."
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "물체의 차갑고 따뜻한 정도를 수로 나타낸 것이다."
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "시간을 나타낸 것이다."
+            "text": "빛의 밝기를 나타낸 것이다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "빛의 밝기를 나타낸 것이다."
+            "text": "시간을 나타낸 것이다."
           }
         ],
         "inputKind": "opt"
@@ -223,7 +223,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "약 50℃"
+            "text": "약 100℃"
           },
           {
             "kind": "opt",
@@ -233,7 +233,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "약 100℃"
+            "text": "약 50℃"
           }
         ],
         "inputKind": "opt"
@@ -248,22 +248,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "물체의 입자가 빠르게 움직인다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "입자가 멈춘다."
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "물체가 항상 작아진다."
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "물체의 무게가 줄어든다."
+            "text": "물체의 입자가 빠르게 움직인다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "물체가 항상 작아진다."
+            "text": "물체의 무게가 줄어든다."
           }
         ],
         "inputKind": "opt"
@@ -278,22 +278,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "숟가락을 뜨거운 국에 담가 두었더니 손잡이가 따뜻해졌다."
+            "text": "햇볕을 쬐면 따뜻하다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "에어컨 앞에서 시원함을 느낀다."
+            "text": "숟가락을 뜨거운 국에 담가 두었더니 손잡이가 따뜻해졌다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "촛불 옆에 손을 대면 따뜻하다."
+            "text": "에어컨 앞에서 시원함을 느낀다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "햇볕을 쬐면 따뜻하다."
+            "text": "촛불 옆에 손을 대면 따뜻하다."
           }
         ],
         "inputKind": "opt"
@@ -308,12 +308,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "아이스박스 안쪽을 스티로폼으로 감싼다."
+            "text": "뚜껑을 꼭 닫는다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "뚜껑을 꼭 닫는다."
+            "text": "아이스박스 안쪽을 스티로폼으로 감싼다."
           },
           {
             "kind": "opt",
@@ -367,17 +367,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "플라스틱"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "철"
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "알루미늄"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "플라스틱"
           },
           {
             "kind": "opt",
@@ -397,22 +397,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "뜨거운 물은 내려가고 차가운 물은 올라가 일정해진다."
+            "text": "둘 다 계속 올라간다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "뜨거운 물만 온도가 내려간다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "차가운 물만 온도가 내려간다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "뜨거운 물은 내려가고 차가운 물은 올라가 일정해진다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "둘 다 계속 올라간다."
+            "text": "뜨거운 물만 온도가 내려간다."
           }
         ],
         "inputKind": "opt"
@@ -475,12 +475,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "대류"
+            "text": "용해"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "용해"
+            "text": "대류"
           }
         ],
         "inputKind": "opt"
@@ -516,7 +516,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "스스로 빛을 내는 별이다."
+            "text": "태양계에서 가장 작은 행성이다."
           },
           {
             "kind": "opt",
@@ -526,12 +526,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "지구의 위성이다."
+            "text": "스스로 빛을 내는 별이다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "태양계에서 가장 작은 행성이다."
+            "text": "지구의 위성이다."
           }
         ],
         "inputKind": "opt"
@@ -546,22 +546,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "수성"
+            "text": "화성"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "금성"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "지구"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "금성"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "화성"
+            "text": "수성"
           }
         ],
         "inputKind": "opt"
@@ -611,17 +611,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "수성"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "금성"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "화성"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "수성"
           }
         ],
         "inputKind": "opt"
@@ -644,12 +644,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "화성"
+            "text": "목성"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "목성"
+            "text": "금성"
           },
           {
             "kind": "opt",
@@ -659,7 +659,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "금성"
+            "text": "화성"
           }
         ],
         "inputKind": "opt"
@@ -695,22 +695,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "목성"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "수성"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "지구"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "화성"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "목성"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "수성"
           }
         ],
         "inputKind": "opt"
@@ -725,7 +725,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "스스로 빛을 내는 천체이다."
+            "text": "별은 움직이지 않는다."
           },
           {
             "kind": "opt",
@@ -740,7 +740,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "별은 움직이지 않는다."
+            "text": "스스로 빛을 내는 천체이다."
           }
         ],
         "inputKind": "opt"
@@ -755,12 +755,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "등급"
+            "text": "온도"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "온도"
+            "text": "등급"
           },
           {
             "kind": "opt",
@@ -785,22 +785,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "등급 숫자가 작을수록 밝은 별이다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "등급 숫자가 클수록 밝다."
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "등급은 별의 나이를 나타낸다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "등급은 별의 색을 나타낸다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "등급 숫자가 작을수록 밝은 별이다."
           }
         ],
         "inputKind": "opt"
@@ -828,12 +828,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "시리우스"
+            "text": "견우성"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "견우성"
+            "text": "시리우스"
           },
           {
             "kind": "opt",
@@ -853,22 +853,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "북쪽 하늘에서 거의 움직이지 않아 방향을 알려 준다."
+            "text": "낮에만 보인다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "남쪽 하늘에서만 보인다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "별자리 중 가장 밝다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "북쪽 하늘에서 거의 움직이지 않아 방향을 알려 준다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "낮에만 보인다."
+            "text": "남쪽 하늘에서만 보인다."
           }
         ],
         "inputKind": "opt"
@@ -888,17 +888,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "별자리를 이용하면 길을 찾을 수 있다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "별자리는 별들을 이어 만든 모양이다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "별자리를 이루는 별들은 실제로 아주 가까이 모여 있다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "별자리를 이용하면 길을 찾을 수 있다."
           }
         ],
         "inputKind": "opt"
@@ -923,12 +923,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "달은 행성이다."
+            "text": "달은 하루에 한 번 지구를 돈다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "달은 하루에 한 번 지구를 돈다."
+            "text": "달은 행성이다."
           }
         ],
         "inputKind": "opt"
@@ -951,7 +951,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "보름달"
+            "text": "상현달"
           },
           {
             "kind": "opt",
@@ -961,7 +961,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "상현달"
+            "text": "보름달"
           },
           {
             "kind": "opt",
@@ -1001,17 +1001,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "물질이 용매에 고르게 섞인 것이다."
+            "text": "두 물질이 섞이지 않은 것이다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "물질이 가라앉아 있는 것이다."
+            "text": "물질이 용매에 고르게 섞인 것이다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "두 물질이 섞이지 않은 것이다."
+            "text": "물질이 가라앉아 있는 것이다."
           },
           {
             "kind": "opt",
@@ -1031,12 +1031,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "물"
+            "text": "소금"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "소금"
+            "text": "물"
           },
           {
             "kind": "opt",
@@ -1061,12 +1061,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "소금"
+            "text": "설탕"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "물"
+            "text": "소금"
           },
           {
             "kind": "opt",
@@ -1076,7 +1076,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "설탕"
+            "text": "물"
           }
         ],
         "inputKind": "opt"
@@ -1096,12 +1096,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "소금물"
+            "text": "설탕물"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "설탕물"
+            "text": "소금물"
           },
           {
             "kind": "opt",
@@ -1121,22 +1121,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "많아진다"
+            "text": "0이 된다"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "줄어든다"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "변하지 않는다"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "줄어든다"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "0이 된다"
+            "text": "많아진다"
           }
         ],
         "inputKind": "opt"
@@ -1159,12 +1159,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "물의 온도가 높을수록 설탕이 많이 녹는다."
+            "text": "온도가 낮을수록 설탕이 많이 녹는다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "온도가 낮을수록 설탕이 많이 녹는다."
+            "text": "물의 온도가 높을수록 설탕이 많이 녹는다."
           },
           {
             "kind": "opt",
@@ -1189,17 +1189,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "물질이 용매에 고르게 섞이는 현상이다."
+            "text": "물질이 굳는 현상이다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "물질이 위로 뜨는 현상이다."
+            "text": "물질이 용매에 고르게 섞이는 현상이다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "물질이 굳는 현상이다."
+            "text": "물질이 위로 뜨는 현상이다."
           },
           {
             "kind": "opt",
@@ -1224,12 +1224,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "같은 양의 용액에 녹아 있는 용질의 양이 많을수록 진하다."
+            "text": "용액의 색이 진할수록 진하다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "용액의 색이 진할수록 진하다."
+            "text": "같은 양의 용액에 녹아 있는 용질의 양이 많을수록 진하다."
           },
           {
             "kind": "opt",
@@ -1249,22 +1249,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "소금 20 g을 녹인 소금물"
+            "text": "비교할 수 없다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "소금 10 g을 녹인 소금물"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "둘이 같다"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "소금 20 g을 녹인 소금물"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "비교할 수 없다."
+            "text": "소금 10 g을 녹인 소금물"
           }
         ],
         "inputKind": "opt"
@@ -1333,22 +1333,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "물의 온도가 높고, 용질을 가루로 만들고, 젓는 경우"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "물의 온도가 낮고, 덩어리가 크고, 가만히 두는 경우"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "물의 온도가 낮고, 젓는 경우"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "용질의 양이 아주 많은 경우"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "물의 온도가 낮고, 덩어리가 크고, 가만히 두는 경우"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "물의 온도가 높고, 용질을 가루로 만들고, 젓는 경우"
           }
         ],
         "inputKind": "opt"
@@ -1368,7 +1368,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "소금"
+            "text": "식초"
           },
           {
             "kind": "opt",
@@ -1378,7 +1378,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "식초"
+            "text": "소금"
           }
         ],
         "inputKind": "opt"
@@ -1393,22 +1393,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "물에 소금이 녹아 들어가 무게가 늘었기 때문이다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "소금물의 부피가 더 크기 때문이다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "소금물의 온도가 높기 때문이다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "물의 양이 더 많기 때문이다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "소금물의 부피가 더 크기 때문이다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "물에 소금이 녹아 들어가 무게가 늘었기 때문이다."
           }
         ],
         "inputKind": "opt"
@@ -1431,7 +1431,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "A"
+            "text": "C"
           },
           {
             "kind": "opt",
@@ -1441,7 +1441,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "C"
+            "text": "A"
           },
           {
             "kind": "opt",
@@ -1482,12 +1482,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "생물과 생물이 아닌 환경이 서로 영향을 주고받는 전체"
+            "text": "곤충만 모아 놓은 것"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "곤충만 모아 놓은 것"
+            "text": "생물과 생물이 아닌 환경이 서로 영향을 주고받는 전체"
           },
           {
             "kind": "opt",
@@ -1512,22 +1512,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "풀"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "사자"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "버섯"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
+            "text": "풀"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
             "text": "곰팡이"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "사자"
           }
         ],
         "inputKind": "opt"
@@ -1542,7 +1542,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "버섯"
+            "text": "매"
           },
           {
             "kind": "opt",
@@ -1552,12 +1552,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "벼"
+            "text": "버섯"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "매"
+            "text": "벼"
           }
         ],
         "inputKind": "opt"
@@ -1572,7 +1572,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "풀 → 토끼 → 여우"
+            "text": "토끼 → 풀 → 여우"
           },
           {
             "kind": "opt",
@@ -1582,12 +1582,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "토끼 → 풀 → 여우"
+            "text": "버섯 → 여우 → 풀"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "버섯 → 여우 → 풀"
+            "text": "풀 → 토끼 → 여우"
           }
         ],
         "inputKind": "opt"
@@ -1610,12 +1610,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "개구리의 수가 늘어날 수 있다."
+            "text": "메뚜기가 없어진다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "풀의 수가 아주 줄어든다."
+            "text": "개구리의 수가 늘어날 수 있다."
           },
           {
             "kind": "opt",
@@ -1625,7 +1625,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "메뚜기가 없어진다."
+            "text": "풀의 수가 아주 줄어든다."
           }
         ],
         "inputKind": "opt"
@@ -1640,22 +1640,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "물"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "빛"
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "온도"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "친구의 별명"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "물"
           }
         ],
         "inputKind": "opt"
@@ -1675,12 +1675,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "잎이 아주 크고 넓다."
+            "text": "줄기가 없다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "줄기가 없다."
+            "text": "잎이 아주 크고 넓다."
           },
           {
             "kind": "opt",
@@ -1705,17 +1705,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "환경 오염"
+            "text": "생물이 환경에 잘 적응한 경우"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "기후 변화"
+            "text": "환경 오염"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "생물이 환경에 잘 적응한 경우"
+            "text": "기후 변화"
           }
         ],
         "inputKind": "opt"
@@ -1755,22 +1755,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "동물"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "식물"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "곰팡이"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "버섯"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "동물"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "식물"
           }
         ],
         "inputKind": "opt"
@@ -1785,22 +1785,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "꿀벌과 꽃"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "사자와 사슴"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "여우와 토끼"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "매와 꿩"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "사자와 사슴"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "꿀벌과 꽃"
           }
         ],
         "inputKind": "opt"
@@ -1823,7 +1823,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "생산자"
+            "text": "포식자"
           },
           {
             "kind": "opt",
@@ -1833,7 +1833,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "포식자"
+            "text": "생산자"
           },
           {
             "kind": "opt",
@@ -1853,22 +1853,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "북극곰의 흰 털"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "선인장의 가시"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "물고기의 지느러미"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "사람이 날씨에 따라 옷을 갈아입지 않는 것"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "선인장의 가시"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "북극곰의 흰 털"
           }
         ],
         "inputKind": "opt"
@@ -1883,12 +1883,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "여러 개의 먹이 사슬이 얽혀 있는 것이 먹이 그물이다."
+            "text": "소비자는 셋 이상일 수 없다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "먹이 그물은 먹이 사슬과 관계없다."
+            "text": "여러 개의 먹이 사슬이 얽혀 있는 것이 먹이 그물이다."
           },
           {
             "kind": "opt",
@@ -1898,7 +1898,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "소비자는 셋 이상일 수 없다."
+            "text": "먹이 그물은 먹이 사슬과 관계없다."
           }
         ],
         "inputKind": "opt"
@@ -1926,12 +1926,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "생물의 수를 늘린다."
+            "text": "환경을 깨끗하게 만든다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "환경을 깨끗하게 만든다."
+            "text": "생물의 수를 늘린다."
           },
           {
             "kind": "opt",
@@ -1971,22 +1971,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "하루 동안의 기온, 바람, 구름, 비 등의 상태이다."
+            "text": "우리 생활과 관계없다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "일 년 동안의 평균 상태이다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "아주 오랜 기간의 평균 상태이다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "일 년 동안의 평균 상태이다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "우리 생활과 관계없다."
+            "text": "하루 동안의 기온, 바람, 구름, 비 등의 상태이다."
           }
         ],
         "inputKind": "opt"
@@ -2006,17 +2006,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "바람"
+            "text": "사과의 무게"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "구름"
+            "text": "바람"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "사과의 무게"
+            "text": "구름"
           }
         ],
         "inputKind": "opt"
@@ -2031,22 +2031,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "따뜻하고 습한 남동 계절풍이 불어오기 때문이다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "차고 건조한 북서 계절풍이 불어오기 때문이다."
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "따뜻하고 습한 남동 계절풍이 불어오기 때문이다."
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "바람이 전혀 불지 않기 때문이다."
+            "text": "기온이 아주 낮기 때문이다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "기온이 아주 낮기 때문이다."
+            "text": "바람이 전혀 불지 않기 때문이다."
           }
         ],
         "inputKind": "opt"
@@ -2069,22 +2069,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "고기압"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "저기압"
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "태풍"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "장마"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "고기압"
           }
         ],
         "inputKind": "opt"
@@ -2104,17 +2104,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "흐리고 비가 온다"
+            "text": "눈이 많이 온다"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "항상 태풍이 온다"
+            "text": "흐리고 비가 온다"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "눈이 많이 온다"
+            "text": "항상 태풍이 온다"
           }
         ],
         "inputKind": "opt"
@@ -2139,12 +2139,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "물체의 무게가 변하는 것이다."
+            "text": "물체의 색이 바뀌는 것이다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "물체의 색이 바뀌는 것이다."
+            "text": "물체의 무게가 변하는 것이다."
           }
         ],
         "inputKind": "opt"
@@ -2159,22 +2159,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "같은 거리를 가는 데 걸린 시간을 비교한다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "무게를 비교한다."
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "색을 비교한다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "부피를 비교한다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "같은 거리를 가는 데 걸린 시간을 비교한다."
           }
         ],
         "inputKind": "opt"
@@ -2207,12 +2207,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "힘의 크기는 이동 거리와 관계없다."
+            "text": "1 N일 때 가장 멀리 간다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "1 N일 때 가장 멀리 간다."
+            "text": "힘의 크기는 이동 거리와 관계없다."
           }
         ],
         "inputKind": "opt"
@@ -2232,17 +2232,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "비눗물처럼 미끄럽고 쓴맛이 난다."
+            "text": "아무 맛도 나지 않는다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "붉은색 리트머스 종이를 푸르게 바꾼다."
+            "text": "비눗물처럼 미끄럽고 쓴맛이 난다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "아무 맛도 나지 않는다."
+            "text": "붉은색 리트머스 종이를 푸르게 바꾼다."
           }
         ],
         "inputKind": "opt"
@@ -2257,22 +2257,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "비눗물처럼 미끄럽고 붉은색 리트머스 종이를 푸르게 바꾼다."
+            "text": "금속을 녹슬게 한다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "신맛이 난다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "푸른색 리트머스 종이를 붉게 바꾼다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "신맛이 난다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "금속을 녹슬게 한다."
+            "text": "비눗물처럼 미끄럽고 붉은색 리트머스 종이를 푸르게 바꾼다."
           }
         ],
         "inputKind": "opt"
@@ -2295,22 +2295,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "식초"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "비눗물"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "베이킹소다 물"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "석회수"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "비눗물"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "식초"
           }
         ],
         "inputKind": "opt"
@@ -2330,17 +2330,17 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "더 강한 산성이 된다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "아무 변화가 없다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "폭발한다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "더 강한 산성이 된다."
           }
         ],
         "inputKind": "opt"
@@ -2376,22 +2376,22 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "기온이 낮아질 때"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "기온이 아주 높을 때"
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "기온이 낮아질 때"
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "바람이 없을 때"
+            "text": "비가 올 때"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "비가 올 때"
+            "text": "바람이 없을 때"
           }
         ],
         "inputKind": "opt"
@@ -2406,12 +2406,12 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "우산을 준비한다."
+            "text": "친구의 생일을 정한다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "옷차림을 정한다."
+            "text": "우산을 준비한다."
           },
           {
             "kind": "opt",
@@ -2421,7 +2421,7 @@ window.STUDY_PACKS['science/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "친구의 생일을 정한다."
+            "text": "옷차림을 정한다."
           }
         ],
         "inputKind": "opt"

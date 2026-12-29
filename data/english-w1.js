@@ -22,7 +22,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "I'm fine, thank you."
+            "text": "I'm ten years old."
           },
           {
             "kind": "opt",
@@ -37,7 +37,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "I'm ten years old."
+            "text": "I'm fine, thank you."
           }
         ],
         "inputKind": "opt"
@@ -52,22 +52,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "My name is Joon."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "I'm fine."
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "It's Monday."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "I'm in the fifth grade."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "My name is Joon."
           }
         ],
         "inputKind": "opt"
@@ -87,17 +87,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "Thank you."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "You're welcome."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "See you later."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "Thank you."
           }
         ],
         "inputKind": "opt"
@@ -112,12 +112,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "at"
+            "text": "on"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "on"
+            "text": "at"
           },
           {
             "kind": "opt",
@@ -171,17 +171,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "At 7:00"
+            "text": "At 4:00"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "At 8:00"
+            "text": "At 7:00"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "At 4:00"
+            "text": "At 8:00"
           },
           {
             "kind": "opt",
@@ -201,7 +201,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "brush"
+            "text": "go"
           },
           {
             "kind": "opt",
@@ -211,7 +211,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "go"
+            "text": "brush"
           },
           {
             "kind": "opt",
@@ -231,12 +231,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "do"
+            "text": "play"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "make"
+            "text": "do"
           },
           {
             "kind": "opt",
@@ -246,7 +246,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "play"
+            "text": "make"
           }
         ],
         "inputKind": "opt"
@@ -286,7 +286,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "rides"
+            "text": "plays"
           },
           {
             "kind": "opt",
@@ -296,7 +296,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "plays"
+            "text": "rides"
           },
           {
             "kind": "opt",
@@ -316,12 +316,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "I do"
+            "text": "I don't"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "I don't"
+            "text": "I am"
           },
           {
             "kind": "opt",
@@ -331,7 +331,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "I am"
+            "text": "I do"
           }
         ],
         "inputKind": "opt"
@@ -346,17 +346,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "doesn't"
+            "text": "isn't"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "don't"
+            "text": "doesn't"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "isn't"
+            "text": "don't"
           },
           {
             "kind": "opt",
@@ -381,12 +381,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "watch"
+            "text": "watching"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "watching"
+            "text": "watch"
           },
           {
             "kind": "opt",
@@ -406,22 +406,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "You're welcome."
+            "text": "Yes, I do."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "I'm sorry."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "Good night."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "I'm sorry."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "Yes, I do."
+            "text": "You're welcome."
           }
         ],
         "inputKind": "opt"
@@ -454,12 +454,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "A doctor"
+            "text": "A student"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "A student"
+            "text": "A doctor"
           }
         ],
         "inputKind": "opt"
@@ -474,22 +474,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "She have a dog."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "She has a dog."
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "She haves a dog."
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "She having a dog."
+            "text": "She have a dog."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "She haves a dog."
+            "text": "She having a dog."
           }
         ],
         "inputKind": "opt"
@@ -537,17 +537,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "under"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "in"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "on"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "under"
           }
         ],
         "inputKind": "opt"
@@ -570,17 +570,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "between"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "next to"
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "behind"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "between"
           },
           {
             "kind": "opt",
@@ -600,17 +600,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "on"
+            "text": "at"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "in"
+            "text": "on"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "at"
+            "text": "in"
           },
           {
             "kind": "opt",
@@ -630,22 +630,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "Yes, there is"
+            "text": "Yes, they are"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "Yes, it does"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "No, there isn't"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "Yes, it does"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "Yes, they are"
+            "text": "Yes, there is"
           }
         ],
         "inputKind": "opt"
@@ -660,22 +660,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "You're welcome."
+            "text": "That's right."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "I'm sorry."
+            "text": "You're welcome."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "Excuse me."
+            "text": "I'm sorry."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "That's right."
+            "text": "Excuse me."
           }
         ],
         "inputKind": "opt"
@@ -720,7 +720,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "bank"
+            "text": "museum"
           },
           {
             "kind": "opt",
@@ -730,7 +730,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "museum"
+            "text": "bank"
           }
         ],
         "inputKind": "opt"
@@ -745,22 +745,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "bank"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "post office"
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "bank"
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "library"
+            "text": "park"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "park"
+            "text": "library"
           }
         ],
         "inputKind": "opt"
@@ -780,17 +780,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "turns"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "turning"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "to turn"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "turns"
           }
         ],
         "inputKind": "opt"
@@ -805,7 +805,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "behind"
+            "text": "under"
           },
           {
             "kind": "opt",
@@ -815,7 +815,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "under"
+            "text": "behind"
           },
           {
             "kind": "opt",
@@ -843,22 +843,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "Turn left"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "Turn right"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "Go straight"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "Go back"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "Turn left"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "Turn right"
           }
         ],
         "inputKind": "opt"
@@ -873,22 +873,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "Korea"
+            "text": "Koreas"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "Korean"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "the Korea"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "Korea"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "Koreas"
+            "text": "Korean"
           }
         ],
         "inputKind": "opt"
@@ -908,17 +908,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "What"
+            "text": "Who"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "When"
+            "text": "What"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "Who"
+            "text": "When"
           }
         ],
         "inputKind": "opt"
@@ -933,7 +933,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "Excuse me, how can I get to the museum?"
+            "text": "Excuse me, who is the museum?"
           },
           {
             "kind": "opt",
@@ -943,7 +943,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "Excuse me, who is the museum?"
+            "text": "Excuse me, how can I get to the museum?"
           },
           {
             "kind": "opt",
@@ -963,12 +963,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "there isn't"
+            "text": "there is"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "there is"
+            "text": "there isn't"
           },
           {
             "kind": "opt",
@@ -1021,22 +1021,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "It's three thirty."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "It's three fifteen."
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "It's six thirty."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "It's three o'clock."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "It's three thirty."
           }
         ],
         "inputKind": "opt"
@@ -1085,17 +1085,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "At 9:00"
+            "text": "At 11:00"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "At 10:00"
+            "text": "At 9:00"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "At 11:00"
+            "text": "At 10:00"
           },
           {
             "kind": "opt",
@@ -1149,22 +1149,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "Science"
+            "text": "P.E."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "Math"
+            "text": "Science"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "English"
+            "text": "Math"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "P.E."
+            "text": "English"
           }
         ],
         "inputKind": "opt"
@@ -1179,7 +1179,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "at"
+            "text": "on"
           },
           {
             "kind": "opt",
@@ -1189,7 +1189,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "on"
+            "text": "at"
           },
           {
             "kind": "opt",
@@ -1209,22 +1209,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "in"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "at"
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "in"
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "on"
+            "text": "to"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "to"
+            "text": "on"
           }
         ],
         "inputKind": "opt"
@@ -1239,22 +1239,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "Monday"
+            "text": "sunny"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "May"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "7:30"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "May"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "sunny"
+            "text": "Monday"
           }
         ],
         "inputKind": "opt"
@@ -1269,7 +1269,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "at"
+            "text": "of"
           },
           {
             "kind": "opt",
@@ -1279,12 +1279,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "in"
+            "text": "at"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "of"
+            "text": "in"
           }
         ],
         "inputKind": "opt"
@@ -1299,22 +1299,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "opens"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "open"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "opening"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
+            "text": "opens"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
             "text": "to open"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "open"
           }
         ],
         "inputKind": "opt"
@@ -1337,7 +1337,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "㉠"
+            "text": "㉢"
           },
           {
             "kind": "opt",
@@ -1347,12 +1347,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "㉢"
+            "text": "㉣"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "㉣"
+            "text": "㉠"
           }
         ],
         "inputKind": "opt"
@@ -1367,22 +1367,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "don't"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "doesn't"
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "aren't"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "not"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "don't"
           }
         ],
         "inputKind": "opt"
@@ -1397,12 +1397,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "classes"
+            "text": "classing"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "class"
+            "text": "classes"
           },
           {
             "kind": "opt",
@@ -1412,7 +1412,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "classing"
+            "text": "class"
           }
         ],
         "inputKind": "opt"
@@ -1427,22 +1427,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "I have lunch at 12:00."
+            "text": "I have lunch to 12:00."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "I have lunch in 12:00."
+            "text": "I have lunch at 12:00."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "I have lunch on 12:00."
+            "text": "I have lunch in 12:00."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "I have lunch to 12:00."
+            "text": "I have lunch on 12:00."
           }
         ],
         "inputKind": "opt"
@@ -1462,7 +1462,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "eighty fifteen"
+            "text": "eight fifty"
           },
           {
             "kind": "opt",
@@ -1472,7 +1472,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "eight fifty"
+            "text": "eighty fifteen"
           }
         ],
         "inputKind": "opt"
@@ -1487,22 +1487,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "4:30"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "4:15"
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "4:00"
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "4:45"
+            "text": "4:30"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "4:00"
+            "text": "4:45"
           }
         ],
         "inputKind": "opt"
@@ -1566,22 +1566,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "500 won"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "1,000 won"
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "500 won"
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "300 won"
+            "text": "700 won"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "700 won"
+            "text": "300 won"
           }
         ],
         "inputKind": "opt"
@@ -1625,22 +1625,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "800 won"
+            "text": "1,000 won"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "1,200 won"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "500 won"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "800 won"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "1,000 won"
+            "text": "1,200 won"
           }
         ],
         "inputKind": "opt"
@@ -1684,22 +1684,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "apple"
+            "text": "eraser"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "notebook"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "pencil"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "notebook"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "eraser"
+            "text": "apple"
           }
         ],
         "inputKind": "opt"
@@ -1719,17 +1719,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "It's five."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "They're five thousand won."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "I'm five thousand won."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "It's five."
           }
         ],
         "inputKind": "opt"
@@ -1744,22 +1744,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "I want a pencil, please."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "Yes, I can."
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "I want a pencil, please."
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "You're welcome."
+            "text": "It's a pencil."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "It's a pencil."
+            "text": "You're welcome."
           }
         ],
         "inputKind": "opt"
@@ -1774,7 +1774,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "They're"
+            "text": "That are"
           },
           {
             "kind": "opt",
@@ -1784,12 +1784,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "This is"
+            "text": "They're"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "That are"
+            "text": "This is"
           }
         ],
         "inputKind": "opt"
@@ -1817,17 +1817,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "1,600 won"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "600 won"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "2,000 won"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "1,600 won"
           }
         ],
         "inputKind": "opt"
@@ -1847,12 +1847,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "how much is it"
+            "text": "I'm sorry"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "I'm sorry"
+            "text": "how much is it"
           },
           {
             "kind": "opt",
@@ -1872,7 +1872,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "It's ten thousand won."
+            "text": "They are ten thousand won."
           },
           {
             "kind": "opt",
@@ -1882,12 +1882,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "They are ten thousand won."
+            "text": "You are ten thousand won."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "You are ten thousand won."
+            "text": "It's ten thousand won."
           }
         ],
         "inputKind": "opt"
@@ -1902,17 +1902,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "How much is this pencil?"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "How many is this pencil?"
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "How much are this pencil?"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "How much is this pencil?"
           },
           {
             "kind": "opt",
@@ -1953,22 +1953,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "pencils, erasers, notebooks"
+            "text": "bread, milk"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "apples, bananas"
+            "text": "pencils, erasers, notebooks"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "shoes, socks"
+            "text": "apples, bananas"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "bread, milk"
+            "text": "shoes, socks"
           }
         ],
         "inputKind": "opt"
@@ -1983,22 +1983,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "5,000 won"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "10,000 won"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "15,000 won"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "500 won"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "10,000 won"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "5,000 won"
           }
         ],
         "inputKind": "opt"
@@ -2018,17 +2018,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "I'm blue."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "Yes, I do."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "It's a book."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "I'm blue."
           }
         ],
         "inputKind": "opt"
@@ -2053,12 +2053,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "No, it isn't."
+            "text": "Yes, I am."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "Yes, I am."
+            "text": "No, it isn't."
           }
         ],
         "inputKind": "opt"
@@ -2122,7 +2122,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "It's sunny."
+            "text": "It's snowy."
           },
           {
             "kind": "opt",
@@ -2137,7 +2137,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "It's snowy."
+            "text": "It's sunny."
           }
         ],
         "inputKind": "opt"
@@ -2181,7 +2181,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "It's rainy."
+            "text": "It's cloudy."
           },
           {
             "kind": "opt",
@@ -2191,12 +2191,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "It's cloudy."
+            "text": "It's windy."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "It's windy."
+            "text": "It's rainy."
           }
         ],
         "inputKind": "opt"
@@ -2211,12 +2211,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "cold and windy"
+            "text": "Tuesday"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "Tuesday"
+            "text": "cold and windy"
           },
           {
             "kind": "opt",
@@ -2241,12 +2241,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "cold"
+            "text": "book"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "book"
+            "text": "cold"
           },
           {
             "kind": "opt",
@@ -2271,22 +2271,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "headache"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "apple"
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "sunny"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "Monday"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "headache"
           }
         ],
         "inputKind": "opt"
@@ -2301,22 +2301,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "see a doctor"
+            "text": "eat ice cream"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "play soccer"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "go to the movies"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "see a doctor"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "eat ice cream"
+            "text": "play soccer"
           }
         ],
         "inputKind": "opt"
@@ -2336,12 +2336,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "I am"
+            "text": "I was"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "I was"
+            "text": "I am"
           },
           {
             "kind": "opt",
@@ -2366,12 +2366,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "am"
+            "text": "are"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "are"
+            "text": "am"
           },
           {
             "kind": "opt",
@@ -2396,12 +2396,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "is"
+            "text": "are"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "are"
+            "text": "is"
           },
           {
             "kind": "opt",
@@ -2446,22 +2446,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "Play baseball"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "Visit his grandma"
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "Read books"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "Go swimming"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "Play baseball"
           }
         ],
         "inputKind": "opt"
@@ -2476,22 +2476,22 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "cold and snowy"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "hot and sunny"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "warm and rainy"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
+            "text": "cold and snowy"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
             "text": "cool and dry"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "hot and sunny"
           }
         ],
         "inputKind": "opt"
@@ -2511,17 +2511,17 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "have a dog"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "am a student"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "like apples"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "have a dog"
           }
         ],
         "inputKind": "opt"
@@ -2536,7 +2536,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "I'm going to watch a movie tomorrow."
+            "text": "I going to watch a movie tomorrow."
           },
           {
             "kind": "opt",
@@ -2546,12 +2546,12 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "I going to watch a movie tomorrow."
+            "text": "I'm go to watch a movie tomorrow."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "I'm go to watch a movie tomorrow."
+            "text": "I'm going to watch a movie tomorrow."
           }
         ],
         "inputKind": "opt"
@@ -2574,7 +2574,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "Visit the hospital."
+            "text": "Watch TV all night."
           },
           {
             "kind": "opt",
@@ -2589,7 +2589,7 @@ window.STUDY_PACKS['english/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "Watch TV all night."
+            "text": "Visit the hospital."
           }
         ],
         "inputKind": "opt"

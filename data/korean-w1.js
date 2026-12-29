@@ -41,17 +41,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "그러나 지금은 모둠별로 앉아 공부하고, 만들기 활동도 합니다."
-          },
-          {
-            "kind": "opt",
-            "marker": "④",
             "text": "창가에는 푹신한 의자가 놓여 있어 편하게 책을 읽을 수 있습니다."
           },
           {
             "kind": "opt",
-            "marker": "⑤",
+            "marker": "④",
             "text": "우리 학교 도서관에는 책이 아주 많습니다."
+          },
+          {
+            "kind": "opt",
+            "marker": "⑤",
+            "text": "그러나 지금은 모둠별로 앉아 공부하고, 만들기 활동도 합니다."
           }
         ],
         "inputKind": "opt"
@@ -75,7 +75,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "예전에는 책을 빌려 집에 가서 읽는 곳이었습니다."
+            "text": "도서관에서는 떠들지 않고 조용히 해야 합니다."
           },
           {
             "kind": "opt",
@@ -90,7 +90,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "도서관에서는 떠들지 않고 조용히 해야 합니다."
+            "text": "예전에는 책을 빌려 집에 가서 읽는 곳이었습니다."
           }
         ],
         "inputKind": "opt"
@@ -127,7 +127,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "글의 제목"
+            "text": "사건의 원인"
           },
           {
             "kind": "opt",
@@ -137,12 +137,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "사건의 원인"
+            "text": "반대 의견"
           },
           {
             "kind": "opt",
             "marker": "⑤",
-            "text": "반대 의견"
+            "text": "글의 제목"
           }
         ],
         "inputKind": "opt"
@@ -187,27 +187,27 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "우리 몸의 약 70%는 물로 되어 있습니다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "물은 우리 몸에서 여러 가지 일을 합니다."
           },
           {
             "kind": "opt",
-            "marker": "③",
-            "text": "먼저, 물은 몸속의 영양소를 온몸으로 옮겨 줍니다."
+            "marker": "②",
+            "text": "그래서 우리는 하루에 물을 충분히 마셔야 합니다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "또 몸의 온도를 일정하게 유지하게 해 줍니다."
           },
           {
             "kind": "opt",
+            "marker": "④",
+            "text": "우리 몸의 약 70%는 물로 되어 있습니다."
+          },
+          {
+            "kind": "opt",
             "marker": "⑤",
-            "text": "그래서 우리는 하루에 물을 충분히 마셔야 합니다."
+            "text": "먼저, 물은 몸속의 영양소를 온몸으로 옮겨 줍니다."
           }
         ],
         "inputKind": "opt"
@@ -232,22 +232,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "시간의 순서에 따라 설명하고 있다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "두 대상의 공통점과 차이점을 비교하고 있다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "중심 문장을 먼저 제시하고, 뒷받침하는 내용을 차례로 나열하고 있다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "질문과 대답의 형식으로 설명하고 있다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "시간의 순서에 따라 설명하고 있다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "두 대상의 공통점과 차이점을 비교하고 있다."
           }
         ],
         "inputKind": "opt"
@@ -272,22 +272,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "영양소를 온몸으로 옮겨 준다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "몸의 온도를 일정하게 유지하게 해 준다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "노폐물을 몸 밖으로 내보내는 것을 돕는다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
+            "text": "영양소를 온몸으로 옮겨 준다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
             "text": "뼈를 튼튼하게 만든다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "몸의 온도를 일정하게 유지하게 해 준다."
           }
         ],
         "inputKind": "opt"
@@ -337,7 +337,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "노폐물을 몸 밖으로 내보내는 것을 돕는다."
+            "text": "음식을 소화한다."
           },
           {
             "kind": "opt",
@@ -347,12 +347,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "음식을 소화한다."
+            "text": "피부를 매끄럽게 만든다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "피부를 매끄럽게 만든다."
+            "text": "노폐물을 몸 밖으로 내보내는 것을 돕는다."
           }
         ],
         "inputKind": "opt"
@@ -377,12 +377,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "독서는 우리에게 많은 도움을 줍니다."
+            "text": "셋째, 집중해서 책을 읽는 동안 생각하는 힘이 길러집니다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "첫째, 책을 읽으면 새로운 지식을 얻을 수 있습니다."
+            "text": "이처럼 독서는 우리를 더 넓고 깊은 사람으로 만듭니다."
           },
           {
             "kind": "opt",
@@ -392,12 +392,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "셋째, 집중해서 책을 읽는 동안 생각하는 힘이 길러집니다."
+            "text": "독서는 우리에게 많은 도움을 줍니다."
           },
           {
             "kind": "opt",
             "marker": "⑤",
-            "text": "이처럼 독서는 우리를 더 넓고 깊은 사람으로 만듭니다."
+            "text": "첫째, 책을 읽으면 새로운 지식을 얻을 수 있습니다."
           }
         ],
         "inputKind": "opt"
@@ -422,27 +422,27 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "처음 - 가운데 - 끝"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "원인 - 결과"
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "처음 - 가운데 - 끝"
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "문제 - 해결"
+            "text": "시간 순서"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "비교 - 대조"
+            "text": "문제 - 해결"
           },
           {
             "kind": "opt",
             "marker": "⑤",
-            "text": "시간 순서"
+            "text": "비교 - 대조"
           }
         ],
         "inputKind": "opt"
@@ -479,17 +479,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "반대되는 내용을 이어 줄 때 쓴다."
+            "text": "보충하는 내용을 덧붙일 때만 쓴다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "원인과 결과를 이어 줄 때 쓴다."
+            "text": "반대되는 내용을 이어 줄 때 쓴다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "보충하는 내용을 덧붙일 때만 쓴다."
+            "text": "원인과 결과를 이어 줄 때 쓴다."
           }
         ],
         "inputKind": "opt"
@@ -550,7 +550,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "가장 많은 학생이 속한 구간은 '40분 이상'이다."
+            "text": "조사한 학생은 모두 18명이다."
           },
           {
             "kind": "opt",
@@ -560,17 +560,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "하루에 20분 이상 읽는 학생은 모두 16명이다."
-          },
-          {
-            "kind": "opt",
-            "marker": "④",
             "text": "20분 미만 읽는 학생은 모두 6명이다."
           },
           {
             "kind": "opt",
+            "marker": "④",
+            "text": "가장 많은 학생이 속한 구간은 '40분 이상'이다."
+          },
+          {
+            "kind": "opt",
             "marker": "⑤",
-            "text": "조사한 학생은 모두 18명이다."
+            "text": "하루에 20분 이상 읽는 학생은 모두 16명이다."
           }
         ],
         "inputKind": "opt"
@@ -592,12 +592,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "중심 문장을 제시한다."
+            "text": "중심 문장을 뒷받침하는 내용을 쓴다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "중심 문장을 뒷받침하는 내용을 쓴다."
+            "text": "중심 문장을 제시한다."
           },
           {
             "kind": "opt",
@@ -622,12 +622,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "글쓴이가 가장 말하고 싶은 내용이다."
+            "text": "글의 처음이나 끝에 자주 나타난다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "글의 처음이나 끝에 자주 나타난다."
+            "text": "글쓴이가 가장 말하고 싶은 내용이다."
           },
           {
             "kind": "opt",
@@ -672,17 +672,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "도서관"
-          },
-          {
-            "kind": "opt",
-            "marker": "④",
             "text": "시간"
           },
           {
             "kind": "opt",
-            "marker": "⑤",
+            "marker": "④",
             "text": "약속"
+          },
+          {
+            "kind": "opt",
+            "marker": "⑤",
+            "text": "도서관"
           }
         ],
         "inputKind": "opt"
@@ -697,27 +697,27 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "하늘"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "바다"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
-            "text": "구름"
-          },
-          {
-            "kind": "opt",
-            "marker": "④",
             "text": "나라"
           },
           {
             "kind": "opt",
-            "marker": "⑤",
+            "marker": "②",
             "text": "학교"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "바다"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "하늘"
+          },
+          {
+            "kind": "opt",
+            "marker": "⑤",
+            "text": "구름"
           }
         ],
         "inputKind": "opt"
@@ -732,27 +732,27 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "하던 일을 그만두다"
+            "text": "놀라서 움직이지 못하다"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "물건을 잃어버리다"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
-            "text": "사이가 가까워지다"
-          },
-          {
-            "kind": "opt",
-            "marker": "④",
             "text": "일을 새로 시작하다"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "물건을 잃어버리다"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "사이가 가까워지다"
+          },
+          {
+            "kind": "opt",
             "marker": "⑤",
-            "text": "놀라서 움직이지 못하다"
+            "text": "하던 일을 그만두다"
           }
         ],
         "inputKind": "opt"
@@ -767,17 +767,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "발을 빼다"
+            "text": "손이 크다"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "발이 길다"
+            "text": "귀가 얇다"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "손이 크다"
+            "text": "발이 길다"
           },
           {
             "kind": "opt",
@@ -787,7 +787,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "⑤",
-            "text": "귀가 얇다"
+            "text": "발을 빼다"
           }
         ],
         "inputKind": "opt"
@@ -809,27 +809,27 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "남의 말을 쉽게 믿고 잘 흔들린다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "아는 사람이 많다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "씀씀이가 크다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
+            "text": "고집이 아주 세다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
             "text": "눈을 높이 뜨고 산다."
           },
           {
             "kind": "opt",
+            "marker": "④",
+            "text": "아는 사람이 많다."
+          },
+          {
+            "kind": "opt",
             "marker": "⑤",
-            "text": "고집이 아주 세다."
+            "text": "남의 말을 쉽게 믿고 잘 흔들린다."
           }
         ],
         "inputKind": "opt"
@@ -844,27 +844,27 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "동생은 구름 같아서 잡히지 않았다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "발걸음이 날개를 단 듯 가벼웠다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "꽃처럼 예쁜 웃음을 지었다."
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "마음이 얼음처럼 차가웠다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "발걸음이 날개를 단 듯 가벼웠다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "공원에 꽃이 활짝 피었다."
+            "text": "동생은 구름 같아서 잡히지 않았다."
           },
           {
             "kind": "opt",
             "marker": "⑤",
-            "text": "마음이 얼음처럼 차가웠다."
+            "text": "공원에 꽃이 활짝 피었다."
           }
         ],
         "inputKind": "opt"
@@ -879,12 +879,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "시간은 금이다."
+            "text": "꽃이 웃는다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "그는 호랑이 같다."
+            "text": "하늘이 눈물을 흘린다."
           },
           {
             "kind": "opt",
@@ -894,12 +894,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "꽃이 웃는다."
+            "text": "시간은 금이다."
           },
           {
             "kind": "opt",
             "marker": "⑤",
-            "text": "하늘이 눈물을 흘린다."
+            "text": "그는 호랑이 같다."
           }
         ],
         "inputKind": "opt"
@@ -914,7 +914,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "민수는 천사다."
+            "text": "토끼같이 빠르게 달렸다."
           },
           {
             "kind": "opt",
@@ -924,7 +924,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "살갗에 닿는 바람이 차갑다."
+            "text": "민수는 천사다."
           },
           {
             "kind": "opt",
@@ -934,7 +934,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "⑤",
-            "text": "토끼같이 빠르게 달렸다."
+            "text": "살갗에 닿는 바람이 차갑다."
           }
         ],
         "inputKind": "opt"
@@ -972,12 +972,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "-시-"
+            "text": "드시다"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "드시다"
+            "text": "-시-"
           },
           {
             "kind": "opt",
@@ -1002,7 +1002,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "주다"
+            "text": "받다"
           },
           {
             "kind": "opt",
@@ -1012,12 +1012,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "받다"
+            "text": "드시다"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "드시다"
+            "text": "주다"
           },
           {
             "kind": "opt",
@@ -1044,22 +1044,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "㉠"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "㉡"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "㉢"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
+            "text": "㉠"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
             "text": "㉣"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "㉡"
           }
         ],
         "inputKind": "opt"
@@ -1074,27 +1074,27 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "반짝반짝"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "졸졸"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "쨍쨍"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "우당탕"
           },
           {
             "kind": "opt",
-            "marker": "⑤",
+            "marker": "③",
             "text": "쿵쿵"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "졸졸"
+          },
+          {
+            "kind": "opt",
+            "marker": "⑤",
+            "text": "반짝반짝"
           }
         ],
         "inputKind": "opt"
@@ -1134,7 +1134,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "고유어"
+            "text": "외래어"
           },
           {
             "kind": "opt",
@@ -1144,7 +1144,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "외래어"
+            "text": "고유어"
           },
           {
             "kind": "opt",
@@ -1164,17 +1164,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "발이 넓다"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "손이 크다"
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "눈이 높다"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "발이 넓다"
           },
           {
             "kind": "opt",
@@ -1204,7 +1204,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "꽃이"
+            "text": "꽃이 예쁘게"
           },
           {
             "kind": "opt",
@@ -1214,12 +1214,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "피었다"
+            "text": "꽃이"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "꽃이 예쁘게"
+            "text": "피었다"
           }
         ],
         "inputKind": "opt"
@@ -1234,27 +1234,27 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "주어"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "서술어"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "목적어"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
+            "text": "관형어"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
             "text": "부사어"
           },
           {
             "kind": "opt",
+            "marker": "④",
+            "text": "서술어"
+          },
+          {
+            "kind": "opt",
             "marker": "⑤",
-            "text": "관형어"
+            "text": "주어"
           }
         ],
         "inputKind": "opt"
@@ -1269,7 +1269,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "민지가"
+            "text": "공부한다"
           },
           {
             "kind": "opt",
@@ -1284,7 +1284,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "공부한다"
+            "text": "민지가"
           }
         ],
         "inputKind": "opt"
@@ -1299,7 +1299,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "그렇게 하면 안 되요."
+            "text": "그렇게 하면 안 돼여요."
           },
           {
             "kind": "opt",
@@ -1314,7 +1314,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "그렇게 하면 안 돼여요."
+            "text": "그렇게 하면 안 되요."
           }
         ],
         "inputKind": "opt"
@@ -1393,7 +1393,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "나는 밥을 먹었다."
+            "text": "이 것은 내책 이다."
           },
           {
             "kind": "opt",
@@ -1403,7 +1403,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "이 것은 내책 이다."
+            "text": "나는 밥을 먹었다."
           }
         ],
         "inputKind": "opt"
@@ -1423,17 +1423,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "아버지께서 일하신다."
+            "text": "선생님께서 가르치신다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "동생이 학교에 갔다."
+            "text": "아버지께서 일하신다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "선생님께서 가르치신다."
+            "text": "동생이 학교에 갔다."
           }
         ],
         "inputKind": "opt"
@@ -1453,17 +1453,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "어제 비가 온다."
+            "text": "모레 비가 왔다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "오늘 아침에 비가 왔다."
+            "text": "어제 비가 온다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "모레 비가 왔다."
+            "text": "오늘 아침에 비가 왔다."
           }
         ],
         "inputKind": "opt"
@@ -1485,17 +1485,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "주어"
+            "text": "서술어"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "목적어"
+            "text": "관형어"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "서술어"
+            "text": "주어"
           },
           {
             "kind": "opt",
@@ -1505,7 +1505,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "⑤",
-            "text": "관형어"
+            "text": "목적어"
           }
         ],
         "inputKind": "opt"
@@ -1520,17 +1520,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "주어 - 부사어 - 서술어"
+            "text": "부사어 - 주어 - 서술어"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "주어 - 목적어 - 서술어"
+            "text": "주어 - 부사어 - 서술어"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "부사어 - 주어 - 서술어"
+            "text": "목적어 - 부사어 - 서술어"
           },
           {
             "kind": "opt",
@@ -1540,7 +1540,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "⑤",
-            "text": "목적어 - 부사어 - 서술어"
+            "text": "주어 - 목적어 - 서술어"
           }
         ],
         "inputKind": "opt"
@@ -1560,7 +1560,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "안 되요, 되어요"
+            "text": "안 돼요, 돼어요"
           },
           {
             "kind": "opt",
@@ -1570,7 +1570,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "안 돼요, 돼어요"
+            "text": "안 되요, 되어요"
           }
         ],
         "inputKind": "opt"
@@ -1592,22 +1592,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "소풍"
+            "text": "돗자리"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "잇어요"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "준비물"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "잇어요"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "돗자리"
+            "text": "소풍"
           }
         ],
         "inputKind": "opt"
@@ -1622,12 +1622,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "예쁜 꽃이 피었다."
+            "text": "꽃이 예쁘게 피었다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "꽃이 예쁘게 피었다."
+            "text": "꽃이 피었다."
           },
           {
             "kind": "opt",
@@ -1637,7 +1637,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "꽃이 피었다."
+            "text": "예쁜 꽃이 피었다."
           }
         ],
         "inputKind": "opt"
@@ -1662,12 +1662,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "아침에 비가 왔다."
+            "text": "민수가 밥을 먹는다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "민수가 밥을 먹는다."
+            "text": "아침에 비가 왔다."
           }
         ],
         "inputKind": "opt"
@@ -1712,22 +1712,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "한지는 우리 조상들이 오랫동안 사용해 온 전통 종이입니다."
+            "text": "그래서 예로부터 한지로 창호지, 책, 병풍 등을 만들었습니다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "한지는 닥나무 껍질로 만듭니다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "한지는 섬유질이 길어 찢어지지 않고 오래갑니다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "한지는 우리 조상들이 오랫동안 사용해 온 전통 종이입니다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "그래서 예로부터 한지로 창호지, 책, 병풍 등을 만들었습니다."
+            "text": "한지는 닥나무 껍질로 만듭니다."
           }
         ],
         "inputKind": "opt"
@@ -1751,22 +1751,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "대상이 무엇인지 밝히고, 만드는 과정과 특징을 설명한다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "두 대상의 공통점과 차이점을 비교한다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "주장과 근거를 제시한다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
+            "text": "대상이 무엇인지 밝히고, 만드는 과정과 특징을 설명한다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
             "text": "인물에게 일어난 일을 시간 순서로 서술한다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "두 대상의 공통점과 차이점을 비교한다."
           }
         ],
         "inputKind": "opt"
@@ -1790,12 +1790,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "섬유질이 길어 찢어지지 않고 오래간다."
+            "text": "물에 잘 젖지 않는다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "물에 잘 젖지 않는다."
+            "text": "값이 싸서 어디서나 살 수 있다."
           },
           {
             "kind": "opt",
@@ -1805,7 +1805,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "값이 싸서 어디서나 살 수 있다."
+            "text": "섬유질이 길어 찢어지지 않고 오래간다."
           }
         ],
         "inputKind": "opt"
@@ -1854,12 +1854,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "창호지, 책, 병풍"
+            "text": "종이컵, 신문지"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "비닐봉지, 플라스틱 컵"
+            "text": "창호지, 책, 병풍"
           },
           {
             "kind": "opt",
@@ -1869,7 +1869,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "종이컵, 신문지"
+            "text": "비닐봉지, 플라스틱 컵"
           }
         ],
         "inputKind": "opt"
@@ -1894,22 +1894,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "우리 학교 운동장에 나무를 더 심어야 합니다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "나무는 여름철 뜨거운 햇볕을 가려 줍니다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "미세 먼지를 줄여 공기를 깨끗하게 해 줍니다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "쉬는 시간에 그늘에서 쉴 수 있습니다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "우리 학교 운동장에 나무를 더 심어야 합니다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "나무는 여름철 뜨거운 햇볕을 가려 줍니다."
           }
         ],
         "inputKind": "opt"
@@ -1939,17 +1939,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "미세 먼지를 줄여 준다."
+            "text": "나무를 심으면 돈이 많이 든다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "그늘에서 쉴 수 있어 건강에 좋다."
+            "text": "미세 먼지를 줄여 준다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "나무를 심으면 돈이 많이 든다."
+            "text": "그늘에서 쉴 수 있어 건강에 좋다."
           }
         ],
         "inputKind": "opt"
@@ -1974,7 +1974,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "주장 - 근거 - 주장을 다시 밝힘"
+            "text": "시간 순서"
           },
           {
             "kind": "opt",
@@ -1984,12 +1984,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "문제 - 해결"
+            "text": "주장 - 근거 - 주장을 다시 밝힘"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "시간 순서"
+            "text": "문제 - 해결"
           },
           {
             "kind": "opt",
@@ -2026,22 +2026,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "주장을 다시 한번 강조한다."
+            "text": "인물을 소개한다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "새로운 주장을 덧붙인다."
+            "text": "주장을 다시 한번 강조한다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "근거를 반박한다."
+            "text": "새로운 주장을 덧붙인다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "인물을 소개한다."
+            "text": "근거를 반박한다."
           }
         ],
         "inputKind": "opt"
@@ -2066,7 +2066,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "스마트폰을 오래 보면 눈이 나빠진다."
+            "text": "스마트폰 사용 시간을 정해 놓고 지켜야 합니다."
           },
           {
             "kind": "opt",
@@ -2076,12 +2076,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "밤늦게까지 스마트폰을 보면 잠을 충분히 자지 못한다."
+            "text": "스마트폰을 오래 보면 눈이 나빠진다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "스마트폰 사용 시간을 정해 놓고 지켜야 합니다."
+            "text": "밤늦게까지 스마트폰을 보면 잠을 충분히 자지 못한다."
           }
         ],
         "inputKind": "opt"
@@ -2106,22 +2106,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "앞의 내용을 바탕으로 결론을 이끌어 낸다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "원인을 설명한다."
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "반대 의견을 소개한다."
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "예를 든다."
+            "text": "앞의 내용을 바탕으로 결론을 이끌어 낸다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "반대 의견을 소개한다."
+            "text": "예를 든다."
           }
         ],
         "inputKind": "opt"
@@ -2146,22 +2146,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "ㄱ, ㄴ"
+            "text": "ㄴ, ㄹ"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "ㄱ, ㄴ, ㄷ"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "ㄱ, ㄷ, ㄹ"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "ㄱ, ㄴ"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "ㄴ, ㄹ"
+            "text": "ㄱ, ㄴ, ㄷ"
           },
           {
             "kind": "opt",
@@ -2202,7 +2202,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "검색을 못 해 숙제하기 어렵다."
+            "text": "잠이 부족해진다."
           },
           {
             "kind": "opt",
@@ -2212,12 +2212,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "잠이 부족해진다."
+            "text": "수업에 집중이 안 된다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "수업에 집중이 안 된다."
+            "text": "검색을 못 해 숙제하기 어렵다."
           }
         ],
         "inputKind": "opt"
@@ -2232,17 +2232,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "글쓴이의 생각이나 주장이 드러난다."
+            "text": "근거는 믿을 만한 것이어야 한다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "주장을 뒷받침하는 근거가 필요하다."
+            "text": "글쓴이의 생각이나 주장이 드러난다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "근거는 믿을 만한 것이어야 한다."
+            "text": "주장을 뒷받침하는 근거가 필요하다."
           },
           {
             "kind": "opt",
@@ -2274,7 +2274,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "㉡"
+            "text": "㉣"
           },
           {
             "kind": "opt",
@@ -2284,7 +2284,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "㉣"
+            "text": "㉡"
           }
         ],
         "inputKind": "opt"
@@ -2329,12 +2329,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "욕심 많고 정직하지 않다."
+            "text": "친절하고 남을 잘 돕는다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "친절하고 남을 잘 돕는다."
+            "text": "욕심 많고 정직하지 않다."
           },
           {
             "kind": "opt",
@@ -2369,22 +2369,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "큰 장마가 와서 다리가 무너졌다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "장사꾼이 물건을 싸게 팔았다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "마을 사람들이 다리를 고쳤다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "장사꾼이 약속을 지켰다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "장사꾼이 물건을 싸게 팔았다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "큰 장마가 와서 다리가 무너졌다."
           }
         ],
         "inputKind": "opt"
@@ -2409,7 +2409,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "마을 사람들이 다리를 고쳐 주었기 때문이다."
+            "text": "장마가 끝났기 때문이다."
           },
           {
             "kind": "opt",
@@ -2419,7 +2419,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "장마가 끝났기 때문이다."
+            "text": "마을 사람들이 다리를 고쳐 주었기 때문이다."
           },
           {
             "kind": "opt",
@@ -2496,22 +2496,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "장사꾼이 다리를 건너지 못해 발을 구른다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "장사꾼이 물건을 샀다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "마을 사람들이 잔치를 열었다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "장사꾼이 마을을 떠났다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "장사꾼이 다리를 건너지 못해 발을 구른다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "장사꾼이 물건을 샀다."
           }
         ],
         "inputKind": "opt"
@@ -2545,12 +2545,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "스마트폰 가격 비교"
+            "text": "스마트폰 고장 수리 방법"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "스마트폰 고장 수리 방법"
+            "text": "스마트폰 가격 비교"
           }
         ],
         "inputKind": "opt"
@@ -2574,7 +2574,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "영상 통화를 할 때"
+            "text": "사진을 찍을 때"
           },
           {
             "kind": "opt",
@@ -2584,12 +2584,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "이어폰을 낄 때"
+            "text": "영상 통화를 할 때"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "사진을 찍을 때"
+            "text": "이어폰을 낄 때"
           }
         ],
         "inputKind": "opt"
@@ -2616,17 +2616,17 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "체육 준비물"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "내일 날씨"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "동아리 모집 안내"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "체육 준비물"
           }
         ],
         "inputKind": "opt"
@@ -2641,7 +2641,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "다른 사람을 비방하는 글을 쓰지 않는다."
+            "text": "예의 없이 말하는 것이 자유다."
           },
           {
             "kind": "opt",
@@ -2656,7 +2656,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "예의 없이 말하는 것이 자유다."
+            "text": "다른 사람을 비방하는 글을 쓰지 않는다."
           }
         ],
         "inputKind": "opt"
@@ -2700,22 +2700,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "만화"
+            "text": "뉴스"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "실험"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "음악"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "실험"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "뉴스"
+            "text": "만화"
           }
         ],
         "inputKind": "opt"
@@ -2787,12 +2787,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "값이 싼 것은 모두 좋은 물건이다."
+            "text": "광고의 말은 그대로 믿는다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "광고의 말은 그대로 믿는다."
+            "text": "값이 싼 것은 모두 좋은 물건이다."
           }
         ],
         "inputKind": "opt"
@@ -2807,22 +2807,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "인물은 이야기 속에 등장하는 사람이나 동물이다."
+            "text": "시점은 이야기의 가격이다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "사건은 이야기에서 일어나는 일이다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "배경은 사건이 일어나는 때와 장소이다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "사건은 이야기에서 일어나는 일이다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "시점은 이야기의 가격이다."
+            "text": "인물은 이야기 속에 등장하는 사람이나 동물이다."
           }
         ],
         "inputKind": "opt"
@@ -2837,22 +2837,22 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "그리고 - 내용을 덧붙일 때"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "그러나 - 앞의 내용과 반대될 때"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "그래서 - 앞의 내용이 원인이 되어 결과가 이어질 때"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "왜냐하면 - 결과를 말할 때"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "그러나 - 앞의 내용과 반대될 때"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "그리고 - 내용을 덧붙일 때"
           }
         ],
         "inputKind": "opt"
@@ -2888,12 +2888,12 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "책"
+            "text": "라디오"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "유튜브"
+            "text": "책"
           },
           {
             "kind": "opt",
@@ -2903,7 +2903,7 @@ window.STUDY_PACKS['korean/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "라디오"
+            "text": "유튜브"
           }
         ],
         "inputKind": "opt"

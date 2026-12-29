@@ -30,17 +30,17 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "중국"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "일본"
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "러시아"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "중국"
           },
           {
             "kind": "opt",
@@ -60,7 +60,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "북위 33°~43°, 동경 124°~132°"
+            "text": "북위 23°~33°, 동경 124°~132°"
           },
           {
             "kind": "opt",
@@ -75,7 +75,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "북위 23°~33°, 동경 124°~132°"
+            "text": "북위 33°~43°, 동경 124°~132°"
           }
         ],
         "inputKind": "opt"
@@ -90,12 +90,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "한반도와 그에 딸린 섬들로 이루어져 있다."
+            "text": "바다는 영토에 포함되지 않는다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "한반도만 포함한다."
+            "text": "한반도와 그에 딸린 섬들로 이루어져 있다."
           },
           {
             "kind": "opt",
@@ -105,7 +105,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "바다는 영토에 포함되지 않는다."
+            "text": "한반도만 포함한다."
           }
         ],
         "inputKind": "opt"
@@ -145,22 +145,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "영공"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "영해"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "영토"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "국경"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "영해"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "영공"
           }
         ],
         "inputKind": "opt"
@@ -175,22 +175,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "나라의 주권이 미치는 바다로, 해안선부터 일정한 범위까지이다."
+            "text": "땅의 범위만을 말한다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "나라의 주권이 미치지 않는 바다이다."
+            "text": "나라의 주권이 미치는 바다로, 해안선부터 일정한 범위까지이다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "하늘의 범위를 말한다."
+            "text": "나라의 주권이 미치지 않는 바다이다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "땅의 범위만을 말한다."
+            "text": "하늘의 범위를 말한다."
           }
         ],
         "inputKind": "opt"
@@ -205,22 +205,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "ㄱ, ㄴ"
+            "text": "ㄱ, ㄴ, ㄷ"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "ㄱ, ㄷ"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "ㄴ, ㄹ"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "ㄱ, ㄴ"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "ㄱ, ㄴ, ㄷ"
+            "text": "ㄱ, ㄷ"
           }
         ],
         "inputKind": "opt"
@@ -235,12 +235,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "독도"
+            "text": "제주도"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "제주도"
+            "text": "울릉도"
           },
           {
             "kind": "opt",
@@ -250,7 +250,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "울릉도"
+            "text": "독도"
           }
         ],
         "inputKind": "opt"
@@ -265,17 +265,17 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "동쪽과 서쪽의 위치를 나타내는 경도이다."
+            "text": "적도에서 떨어진 거리이다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "남쪽과 북쪽의 위치를 나타내는 위도이다."
+            "text": "동쪽과 서쪽의 위치를 나타내는 경도이다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "적도에서 떨어진 거리이다."
+            "text": "남쪽과 북쪽의 위치를 나타내는 위도이다."
           },
           {
             "kind": "opt",
@@ -303,22 +303,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "㉠은 위도, ㉡은 경도이다."
+            "text": "㉠과 ㉡은 모두 경도이다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "㉠은 경도, ㉡은 위도이다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "㉠과 ㉡은 모두 위도이다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "㉠은 위도, ㉡은 경도이다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "㉠과 ㉡은 모두 경도이다."
+            "text": "㉠은 경도, ㉡은 위도이다."
           }
         ],
         "inputKind": "opt"
@@ -333,7 +333,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "적도"
+            "text": "북회귀선"
           },
           {
             "kind": "opt",
@@ -343,12 +343,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "북회귀선"
+            "text": "날짜 변경선"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "날짜 변경선"
+            "text": "적도"
           }
         ],
         "inputKind": "opt"
@@ -363,12 +363,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "적도"
+            "text": "본초 자오선"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "본초 자오선"
+            "text": "북회귀선"
           },
           {
             "kind": "opt",
@@ -378,7 +378,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "북회귀선"
+            "text": "적도"
           }
         ],
         "inputKind": "opt"
@@ -401,22 +401,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "동해"
+            "text": "황해"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "서해"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "남해"
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "서해"
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "황해"
+            "text": "동해"
           }
         ],
         "inputKind": "opt"
@@ -431,22 +431,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "제주도는 우리나라에서 가장 큰 섬이다."
+            "text": "강화도는 제주도보다 크다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "울릉도는 제주도보다 크다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "독도는 아무도 살지 않는 섬이다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "울릉도는 제주도보다 크다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "강화도는 제주도보다 크다."
+            "text": "제주도는 우리나라에서 가장 큰 섬이다."
           }
         ],
         "inputKind": "opt"
@@ -461,22 +461,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "아시아 대륙의 동쪽에 있다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "삼면이 바다로 둘러싸여 있다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "북반구에 위치한다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "적도 바로 위에 위치한다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "삼면이 바다로 둘러싸여 있다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "아시아 대륙의 동쪽에 있다."
           }
         ],
         "inputKind": "opt"
@@ -511,17 +511,17 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "동쪽이 높고 서쪽이 낮은 산지"
+            "text": "모두 평야이다"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "서쪽이 높고 동쪽이 낮다"
+            "text": "동쪽이 높고 서쪽이 낮은 산지"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "모두 평야이다"
+            "text": "서쪽이 높고 동쪽이 낮다"
           },
           {
             "kind": "opt",
@@ -541,22 +541,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "태백산맥"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "차령산맥"
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "함경산맥"
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "소백산맥"
+            "text": "태백산맥"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "함경산맥"
+            "text": "소백산맥"
           }
         ],
         "inputKind": "opt"
@@ -579,22 +579,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "여름에 비가 많이 오고, 겨울에는 건조하다."
+            "text": "여름에는 비가 거의 오지 않는다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "겨울에 비가 가장 많이 온다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "일 년 내내 기온이 같다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "여름에 비가 많이 오고, 겨울에는 건조하다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "여름에는 비가 거의 오지 않는다."
+            "text": "겨울에 비가 가장 많이 온다."
           }
         ],
         "inputKind": "opt"
@@ -609,22 +609,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "중위도에 위치해 있어 계절에 따라 기온 변화가 크다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "적도 부근에 있어 덥다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "고위도에 있어 아주 춥다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "사막에 위치해 있다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "중위도에 위치해 있어 계절에 따라 기온 변화가 크다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "적도 부근에 있어 덥다."
           }
         ],
         "inputKind": "opt"
@@ -639,22 +639,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "여름에는 남동 계절풍이 불어 비가 많이 온다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "겨울에는 북서 계절풍이 불어 춥고 건조하다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "여름철에는 태풍의 영향을 받기도 한다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "겨울철에는 남서 계절풍이 불어 비가 많이 온다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "여름에는 남동 계절풍이 불어 비가 많이 온다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "겨울에는 북서 계절풍이 불어 춥고 건조하다."
           }
         ],
         "inputKind": "opt"
@@ -694,22 +694,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "낮은 평야와 구릉"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "높은 산맥"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "사막"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "빙하"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "높은 산맥"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "낮은 평야와 구릉"
           }
         ],
         "inputKind": "opt"
@@ -724,17 +724,17 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "낙동강"
+            "text": "금강"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "한강"
+            "text": "낙동강"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "금강"
+            "text": "한강"
           },
           {
             "kind": "opt",
@@ -754,7 +754,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "동해안은 해안선이 단조롭고 수심이 깊다."
+            "text": "동해안은 갯벌이 넓다."
           },
           {
             "kind": "opt",
@@ -764,12 +764,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "동해안은 갯벌이 넓다."
+            "text": "서해안은 해안선이 곧다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "서해안은 해안선이 곧다."
+            "text": "동해안은 해안선이 단조롭고 수심이 깊다."
           }
         ],
         "inputKind": "opt"
@@ -784,22 +784,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "호남평야"
+            "text": "개마고원"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "나주평야"
+            "text": "호남평야"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "김포평야"
+            "text": "나주평야"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "개마고원"
+            "text": "김포평야"
           }
         ],
         "inputKind": "opt"
@@ -822,22 +822,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "태백산맥"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "소백산맥"
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "함경산맥"
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "차령산맥"
+            "text": "태백산맥"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "함경산맥"
+            "text": "차령산맥"
           }
         ],
         "inputKind": "opt"
@@ -882,22 +882,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "봄과 가을은 이동성 고기압의 영향으로 맑은 날이 많다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "여름은 건조하고 겨울은 습하다."
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "봄과 가을은 이동성 고기압의 영향으로 맑은 날이 많다."
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "겨울에는 태풍이 자주 온다."
+            "text": "봄에는 장마가 온다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "봄에는 장마가 온다."
+            "text": "겨울에는 태풍이 자주 온다."
           }
         ],
         "inputKind": "opt"
@@ -920,7 +920,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "남동쪽에서 불어오는 따뜻하고 습한 바람"
+            "text": "북쪽에서 불어오는 차가운 바람"
           },
           {
             "kind": "opt",
@@ -930,12 +930,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "서쪽에서 불어오는 건조한 바람"
+            "text": "남동쪽에서 불어오는 따뜻하고 습한 바람"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "북쪽에서 불어오는 차가운 바람"
+            "text": "서쪽에서 불어오는 건조한 바람"
           }
         ],
         "inputKind": "opt"
@@ -960,12 +960,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "가을 — 아주 건조하다."
+            "text": "겨울 — 비가 많이 온다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "겨울 — 비가 많이 온다."
+            "text": "가을 — 아주 건조하다."
           }
         ],
         "inputKind": "opt"
@@ -1035,12 +1035,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "교통이 혼잡해진다."
+            "text": "일자리가 사라진다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "일자리가 사라진다."
+            "text": "교통이 혼잡해진다."
           },
           {
             "kind": "opt",
@@ -1068,22 +1068,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "수도권에 전체 인구의 약 절반이 살고 있다."
+            "text": "강원 지역에 인구가 가장 많이 모여 있다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "제주도에 가장 많은 사람이 산다."
+            "text": "수도권에 전체 인구의 약 절반이 살고 있다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "호남 지역 인구가 가장 많다."
+            "text": "제주도에 가장 많은 사람이 산다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "강원 지역에 인구가 가장 많이 모여 있다."
+            "text": "호남 지역 인구가 가장 많다."
           }
         ],
         "inputKind": "opt"
@@ -1103,17 +1103,17 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "교통이 너무 혼잡하다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "집값이 크게 오른다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "공장이 너무 많아진다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "교통이 너무 혼잡하다."
           }
         ],
         "inputKind": "opt"
@@ -1128,12 +1128,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "대부분의 사람이 도시에 산다."
+            "text": "산업이 발달한 곳에 인구가 많다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "산업이 발달한 곳에 인구가 많다."
+            "text": "대부분의 사람이 도시에 산다."
           },
           {
             "kind": "opt",
@@ -1183,7 +1183,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "제조업·광업"
+            "text": "관광업"
           },
           {
             "kind": "opt",
@@ -1198,7 +1198,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "관광업"
+            "text": "제조업·광업"
           }
         ],
         "inputKind": "opt"
@@ -1213,22 +1213,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "식당에서 음식을 판매한다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "자동차를 만든다."
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "쌀을 기른다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "물고기를 잡는다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "식당에서 음식을 판매한다."
           }
         ],
         "inputKind": "opt"
@@ -1248,17 +1248,17 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "지역 간 교류가 줄어든다."
+            "text": "사람들이 이동하지 않는다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "물건 값이 모두 비싸진다."
+            "text": "지역 간 교류가 줄어든다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "사람들이 이동하지 않는다."
+            "text": "물건 값이 모두 비싸진다."
           }
         ],
         "inputKind": "opt"
@@ -1278,7 +1278,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "사람들이 집에만 머물기 때문이다."
+            "text": "학교가 없어졌기 때문이다."
           },
           {
             "kind": "opt",
@@ -1288,7 +1288,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "학교가 없어졌기 때문이다."
+            "text": "사람들이 집에만 머물기 때문이다."
           }
         ],
         "inputKind": "opt"
@@ -1311,7 +1311,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "바다와 강 주변으로 교통이 편리하다."
+            "text": "사람이 살 수 없는 곳이다."
           },
           {
             "kind": "opt",
@@ -1321,12 +1321,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "사막 한가운데 있다."
+            "text": "바다와 강 주변으로 교통이 편리하다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "사람이 살 수 없는 곳이다."
+            "text": "사막 한가운데 있다."
           }
         ],
         "inputKind": "opt"
@@ -1341,12 +1341,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "저출생과 고령화로 생산 가능 인구가 줄고 있다."
+            "text": "어린이가 많아지고 노인이 줄고 있다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "어린이가 많아지고 노인이 줄고 있다."
+            "text": "저출생과 고령화로 생산 가능 인구가 줄고 있다."
           },
           {
             "kind": "opt",
@@ -1371,7 +1371,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "고속 철도로 빠르게 이동할 수 있다."
+            "text": "교통은 사람과 물건의 이동과 관계가 없다."
           },
           {
             "kind": "opt",
@@ -1386,7 +1386,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "교통은 사람과 물건의 이동과 관계가 없다."
+            "text": "고속 철도로 빠르게 이동할 수 있다."
           }
         ],
         "inputKind": "opt"
@@ -1435,17 +1435,17 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "산간 지역의 인구 밀도가 높다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "모든 지역의 인구 밀도가 같다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "인구 밀도와 도시는 관계없다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "산간 지역의 인구 밀도가 높다."
           }
         ],
         "inputKind": "opt"
@@ -1460,22 +1460,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "지방에 일자리와 편의 시설을 늘린다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "모든 사람을 서울로 이사시킨다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "도로를 없앤다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "학교를 모두 폐교한다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "모든 사람을 서울로 이사시킨다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "지방에 일자리와 편의 시설을 늘린다."
           }
         ],
         "inputKind": "opt"
@@ -1510,22 +1510,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "사람이 사람답게 살기 위해 누구나 가지는 권리"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "돈이 많은 사람만 가지는 권리"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "나라에서 정해 준 사람의 의무"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
+            "text": "사람이 사람답게 살기 위해 누구나 가지는 권리"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
             "text": "어른만 가지는 권리"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "돈이 많은 사람만 가지는 권리"
           }
         ],
         "inputKind": "opt"
@@ -1540,22 +1540,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "국가의 기본이 되는 법이다."
+            "text": "다른 법보다 나중에 만들어져야 한다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "국민의 기본권을 보장한다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "국가의 기구와 역할을 정한다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "국가의 기본이 되는 법이다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "다른 법보다 나중에 만들어져야 한다."
+            "text": "국민의 기본권을 보장한다."
           }
         ],
         "inputKind": "opt"
@@ -1570,17 +1570,17 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "국민이 나라의 주인이다."
+            "text": "한 사람이 모든 권력을 가진다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "왕이 나라를 다스린다."
+            "text": "국민이 나라의 주인이다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "한 사람이 모든 권력을 가진다."
+            "text": "왕이 나라를 다스린다."
           },
           {
             "kind": "opt",
@@ -1613,7 +1613,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "정부 — 법을 만든다."
+            "text": "국회 — 재판을 한다."
           },
           {
             "kind": "opt",
@@ -1623,7 +1623,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "국회 — 재판을 한다."
+            "text": "정부 — 법을 만든다."
           }
         ],
         "inputKind": "opt"
@@ -1638,22 +1638,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "자유권"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "평등권"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "참정권"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
+            "text": "자유권"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
             "text": "왕권"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "평등권"
           }
         ],
         "inputKind": "opt"
@@ -1668,22 +1668,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "선거에 투표한다."
+            "text": "종교를 믿는다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "학교에 간다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "재산을 가진다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "선거에 투표한다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "종교를 믿는다."
+            "text": "학교에 간다."
           }
         ],
         "inputKind": "opt"
@@ -1703,17 +1703,17 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "세금을 낸다."
+            "text": "외국 여행을 자유롭게 다닌다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "국방의 의무를 진다."
+            "text": "세금을 낸다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "외국 여행을 자유롭게 다닌다."
+            "text": "국방의 의무를 진다."
           }
         ],
         "inputKind": "opt"
@@ -1749,7 +1749,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "권리"
+            "text": "규칙"
           },
           {
             "kind": "opt",
@@ -1759,12 +1759,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "벌칙"
+            "text": "권리"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "규칙"
+            "text": "벌칙"
           }
         ],
         "inputKind": "opt"
@@ -1779,22 +1779,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "장애인을 위한 편의 시설을 만든다."
+            "text": "어린이에게 놀 권리를 보장한다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "서로 다른 의견을 존중한다."
+            "text": "장애인을 위한 편의 시설을 만든다."
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "다른 사람을 차별한다."
+            "text": "서로 다른 의견을 존중한다."
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "어린이에게 놀 권리를 보장한다."
+            "text": "다른 사람을 차별한다."
           }
         ],
         "inputKind": "opt"
@@ -1809,12 +1809,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "행복을 추구할 권리"
+            "text": "평등할 권리"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "평등할 권리"
+            "text": "남을 괴롭힐 권리"
           },
           {
             "kind": "opt",
@@ -1824,7 +1824,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "남을 괴롭힐 권리"
+            "text": "행복을 추구할 권리"
           }
         ],
         "inputKind": "opt"
@@ -1847,17 +1847,17 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "㉢ — 사법권"
+            "text": "㉡ — 행정권"
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "㉠ — 입법권"
+            "text": "㉢ — 사법권"
           },
           {
             "kind": "opt",
             "marker": "③",
-            "text": "㉡ — 행정권"
+            "text": "㉠ — 입법권"
           },
           {
             "kind": "opt",
@@ -1877,22 +1877,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "국회"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "법원"
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "경찰"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "③",
             "text": "시청"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "국회"
           }
         ],
         "inputKind": "opt"
@@ -1907,12 +1907,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "사람은 누구나 소중하다."
+            "text": "의견이 다르면 틀린 것이다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "의견이 다르면 틀린 것이다."
+            "text": "사람은 누구나 소중하다."
           },
           {
             "kind": "opt",
@@ -1950,7 +1950,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "참정권"
+            "text": "재산권"
           },
           {
             "kind": "opt",
@@ -1960,7 +1960,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "재산권"
+            "text": "참정권"
           }
         ],
         "inputKind": "opt"
@@ -2000,7 +2000,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "농사를 지어 곡식을 저장했다."
+            "text": "청동기로 무기를 만들었다."
           },
           {
             "kind": "opt",
@@ -2010,7 +2010,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "청동기로 무기를 만들었다."
+            "text": "농사를 지어 곡식을 저장했다."
           }
         ],
         "inputKind": "opt"
@@ -2025,12 +2025,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "농경과 목축을 시작하고 움집에 살았다."
+            "text": "불을 처음 사용했다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "불을 처음 사용했다."
+            "text": "농경과 목축을 시작하고 움집에 살았다."
           },
           {
             "kind": "opt",
@@ -2055,7 +2055,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "비파형 동검"
+            "text": "철제 검"
           },
           {
             "kind": "opt",
@@ -2065,12 +2065,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "빗살무늬 토기"
+            "text": "비파형 동검"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "철제 검"
+            "text": "빗살무늬 토기"
           }
         ],
         "inputKind": "opt"
@@ -2093,22 +2093,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "움집에 살며 농경을 시작했다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "불을 처음 사용했다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "고조선을 세웠다."
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "봉건 제도가 발달했다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "불을 처음 사용했다."
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "움집에 살며 농경을 시작했다."
           }
         ],
         "inputKind": "opt"
@@ -2123,7 +2123,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "우리나라 최초의 국가로, 8조법을 만들었다."
+            "text": "불교를 받아들였다."
           },
           {
             "kind": "opt",
@@ -2133,7 +2133,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "불교를 받아들였다."
+            "text": "우리나라 최초의 국가로, 8조법을 만들었다."
           },
           {
             "kind": "opt",
@@ -2155,21 +2155,17 @@ window.STUDY_PACKS['social/w1'] = [
             "spec": {
               "kind": "table",
               "headers": [
-                "고조선의 8조법 (일부)",
-                "내용"
+                "고조선의 8조법 (일부)"
               ],
               "rows": [
                 [
-                  "사람을 죽인 자는 사형에 처한다.",
-                  ""
+                  "사람을 죽인 자는 사형에 처한다."
                 ],
                 [
-                  "남에게 상처를 입힌 자는 곡식으로 갚는다.",
-                  ""
+                  "남에게 상처를 입힌 자는 곡식으로 갚는다."
                 ],
                 [
-                  "㉠ 도둑질한 자는 노비로 삼는다.",
-                  ""
+                  "㉠ 도둑질한 자는 노비로 삼는다."
                 ]
               ],
               "caption": "고조선의 법"
@@ -2178,17 +2174,17 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "개인 재산을 소중히 여기고 보호했다."
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "왕의 권력이 아주 약했다."
           },
           {
             "kind": "opt",
-            "marker": "③",
+            "marker": "②",
             "text": "남을 해쳐도 벌을 받지 않았다."
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "개인 재산을 소중히 여기고 보호했다."
           },
           {
             "kind": "opt",
@@ -2208,22 +2204,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "고구려는 중국 북동부와 만주에 걸쳐 넓은 영토를 차지했다."
+            "text": "고구려의 수도는 경주였다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "백제는 만주에 있었다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "신라의 수도는 평양이었다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "고구려는 중국 북동부와 만주에 걸쳐 넓은 영토를 차지했다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "고구려의 수도는 경주였다."
+            "text": "백제는 만주에 있었다."
           }
         ],
         "inputKind": "opt"
@@ -2238,7 +2234,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "백제 — 한성(위례성)"
+            "text": "신라 — 금성"
           },
           {
             "kind": "opt",
@@ -2248,7 +2244,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "신라 — 금성"
+            "text": "백제 — 한성(위례성)"
           },
           {
             "kind": "opt",
@@ -2268,22 +2264,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "불국사와 석굴암을 지었다."
+            "text": "중국을 정복했다."
           },
           {
             "kind": "opt",
             "marker": "②",
-            "text": "고구려를 세웠다."
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "발해를 건국했다."
           },
           {
             "kind": "opt",
+            "marker": "③",
+            "text": "고구려를 세웠다."
+          },
+          {
+            "kind": "opt",
             "marker": "④",
-            "text": "중국을 정복했다."
+            "text": "불국사와 석굴암을 지었다."
           }
         ],
         "inputKind": "opt"
@@ -2336,7 +2332,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "고조선"
+            "text": "조선"
           },
           {
             "kind": "opt",
@@ -2346,12 +2342,12 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "③",
-            "text": "발해"
+            "text": "고조선"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "조선"
+            "text": "발해"
           }
         ],
         "inputKind": "opt"
@@ -2366,22 +2362,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "왕건 — 개경"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
             "text": "이성계 — 한양"
           },
           {
             "kind": "opt",
+            "marker": "②",
+            "text": "왕건 — 개경"
+          },
+          {
+            "kind": "opt",
             "marker": "③",
-            "text": "온조 — 위례성"
+            "text": "대조영 — 상경"
           },
           {
             "kind": "opt",
             "marker": "④",
-            "text": "대조영 — 상경"
+            "text": "온조 — 위례성"
           }
         ],
         "inputKind": "opt"
@@ -2417,22 +2413,22 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "①",
-            "text": "몽골 침입을 물리치기 위해 만든 대장경"
-          },
-          {
-            "kind": "opt",
-            "marker": "②",
-            "text": "신라 시대에 만든 다보탑"
-          },
-          {
-            "kind": "opt",
-            "marker": "③",
             "text": "세종 대왕이 만든 훈민정음"
           },
           {
             "kind": "opt",
-            "marker": "④",
+            "marker": "②",
             "text": "고려를 세운 왕의 무덤"
+          },
+          {
+            "kind": "opt",
+            "marker": "③",
+            "text": "신라 시대에 만든 다보탑"
+          },
+          {
+            "kind": "opt",
+            "marker": "④",
+            "text": "몽골 침입을 물리치기 위해 만든 대장경"
           }
         ],
         "inputKind": "opt"
@@ -2452,7 +2448,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "②",
-            "text": "고려는 일본에 불교를 처음 전했다."
+            "text": "고려의 수도는 한양이다."
           },
           {
             "kind": "opt",
@@ -2462,7 +2458,7 @@ window.STUDY_PACKS['social/w1'] = [
           {
             "kind": "opt",
             "marker": "④",
-            "text": "고려의 수도는 한양이다."
+            "text": "고려는 일본에 불교를 처음 전했다."
           }
         ],
         "inputKind": "opt"
