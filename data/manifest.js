@@ -26,7 +26,7 @@ window.STUDY_MANIFEST = {
       ready: true,
       layout: 'scratchpad',
       packs: [
-        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/math-w1.js?v=1' }
+        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/math-w1.js?v=2' }
       ]
     },
     {
@@ -36,7 +36,7 @@ window.STUDY_MANIFEST = {
       ready: true,
       layout: 'reading',
       packs: [
-        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/korean-w1.js?v=1' }
+        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/korean-w1.js?v=2' }
       ]
     },
     {
@@ -46,7 +46,7 @@ window.STUDY_MANIFEST = {
       ready: true,
       layout: 'reading',
       packs: [
-        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/social-w1.js?v=1' }
+        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/social-w1.js?v=2' }
       ]
     },
     {
@@ -56,7 +56,7 @@ window.STUDY_MANIFEST = {
       ready: true,
       layout: 'reading',
       packs: [
-        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/science-w1.js?v=1' }
+        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/science-w1.js?v=2' }
       ]
     },
     {
@@ -66,7 +66,7 @@ window.STUDY_MANIFEST = {
       ready: true,
       layout: 'english',
       packs: [
-        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/english-w1.js?v=1' }
+        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/english-w1.js?v=2' }
       ]
     }
   ]
