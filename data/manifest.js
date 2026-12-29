@@ -22,7 +22,7 @@ window.STUDY_MANIFEST = {
       ready: true,
       layout: 'scratchpad',
       packs: [
-        { id: 'sample', label: '테스트 샘플', file: './data/math-sample.js?v=1' }
+        { id: 'mid1', label: '초5 중급 1주차', file: './data/math-mid1.js?v=2' }
       ]
     },
     {

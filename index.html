@@ -1139,7 +1139,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
-<script src="./data/manifest.js"></script>
+<script src="./data/manifest.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -2717,8 +2717,13 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     }
     let weekId = null;
     if (opts.initial && opts.week && packs.some(function (p) { return p.id === opts.week; })) weekId = opts.week;
-    if (!weekId) weekId = packs[0].id;
+    if (!weekId) {
+      weekId = packs[0].id;
+      // 저장해 둔 마지막 위치의 주차가 사라졌으면(새 팩으로 교체 등) 첫 DAY·첫 문제부터 시작한다.
+      if (opts.initial) { curDay = 1; curQ = 1; }
+    }
     await activatePack(subject, weekId, seq, opts);
+    if (opts.initial) saveLastPos();
   }
 
   function selectPack(subject, packId) {
