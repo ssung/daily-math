@@ -1326,9 +1326,14 @@ body {
         const saveMulti = function () {
           vals[i] = inp.value;
           setSavedAns(d.n, q.no, JSON.stringify(vals));
+        };
+        const saveMultiProgress = function () {
+          saveMulti();
           refreshProgress();
         };
-        inp.addEventListener('input', saveMulti);
+        // input: save + refresh badges. change/blur: save only — refreshing on blur rebuilds the
+        // dot/tab buttons mid-tap and can swallow the next tap on a phone.
+        inp.addEventListener('input', saveMultiProgress);
         inp.addEventListener('change', saveMulti);
         inp.addEventListener('blur', saveMulti);
         r.appendChild(lbl);
@@ -1353,9 +1358,13 @@ body {
       inp.value = savedRaw || '';
       const saveSingle = function () {
         setSavedAns(d.n, q.no, inp.value);
+      };
+      const saveSingleProgress = function () {
+        saveSingle();
         refreshProgress();
       };
-      inp.addEventListener('input', saveSingle);
+      // input: save + refresh badges. change/blur: save only (see note above).
+      inp.addEventListener('input', saveSingleProgress);
       inp.addEventListener('change', saveSingle);
       inp.addEventListener('blur', saveSingle);
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') inp.blur(); });
