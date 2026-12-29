@@ -10,9 +10,13 @@
  * - layout  : 'scratchpad' (수학: 문제 + 모눈 연습장 2단) | 'reading' (국·사·과: 넓은 1단 읽기) | 'english' (영어: 1단 읽기)
  * - ready   : false 면 탭은 보이되 '준비 중이에요' 화면을 보여 줌
  * - 학생 문제 데이터에는 답안·풀이·채점 정보를 절대 넣지 않습니다.
+ *
+ * 겨울방학 8주 플랜 (work/winter-plan-2027.md):
+ *   1월 W1~W4 = 5학년 복습 (중급) · 2월 W5~W8 = 6학년 1학기 선행 (기본+응용)
+ *   모든 과목·DAY 15문항. 지금은 W1(1월 1주차) 5과목이 열려 있습니다.
  */
 window.STUDY_MANIFEST = {
-  version: 1,
+  version: 2,
   title: '초등 매일 학습장',
   subjects: [
     {
@@ -22,40 +26,48 @@ window.STUDY_MANIFEST = {
       ready: true,
       layout: 'scratchpad',
       packs: [
-        { id: 'mid1', label: '초5 중급 1주차', file: './data/math-mid1.js?v=2' }
+        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/math-w1.js?v=1' }
       ]
     },
     {
       id: 'korean',
       name: '국어',
       icon: '📖',
-      ready: false,
+      ready: true,
       layout: 'reading',
-      packs: []
+      packs: [
+        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/korean-w1.js?v=1' }
+      ]
     },
     {
       id: 'social',
       name: '사회',
       icon: '🌍',
-      ready: false,
+      ready: true,
       layout: 'reading',
-      packs: []
+      packs: [
+        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/social-w1.js?v=1' }
+      ]
     },
     {
       id: 'science',
       name: '과학',
       icon: '🔬',
-      ready: false,
+      ready: true,
       layout: 'reading',
-      packs: []
+      packs: [
+        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/science-w1.js?v=1' }
+      ]
     },
     {
       id: 'english',
       name: '영어',
       icon: '🔤',
-      ready: false,
+      ready: true,
       layout: 'english',
-      packs: []
+      packs: [
+        { id: 'w1', label: '1월 1주차 · 5학년 복습', file: './data/english-w1.js?v=1' }
+      ]
     }
   ]
 };

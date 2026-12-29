@@ -207,6 +207,16 @@ body {
 }
 
 /* Question strip */
+@media (max-width: 520px) {
+  .q-dots { gap: 5px; }
+  .q-dot {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+}
 .day-meta {
   display: flex;
   flex-wrap: wrap;
@@ -377,32 +387,58 @@ body {
   border: 1px solid var(--line);
   border-radius: 16px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  overflow: hidden;
 }
 .diagram-box svg {
   max-width: 100%;
   height: auto;
+  display: block;
+}
+.diagram-box .diagram-cap {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.45;
+}
+.diagram-box .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.diagram-box img.diagram-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
 }
 .read-table {
   width: 100%;
+  min-width: 240px;
   border-collapse: collapse;
-  font-size: 16px;
+  font-size: 15.5px;
   background: var(--surface);
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
 }
 .read-table th, .read-table td {
-  padding: 10px 8px;
+  padding: 9px 8px;
   text-align: center;
   border: 1px solid var(--line);
+  word-break: keep-all;
 }
 .read-table th {
   background: var(--accent-soft);
   color: var(--ink);
   font-weight: 700;
 }
+.read-table td:first-child { font-weight: 700; }
 
 /* Sub-items */
 .sub-list {
@@ -1053,7 +1089,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     <div class="topbar-right">
       <span class="sync-badge" id="syncBadge" data-state="saved" hidden>☁️ 저장됨</span>
       <div class="overall-pill" id="overallPill" aria-live="polite">
-        <span id="overallText">0 / 50 작성</span>
+        <span id="overallText">0 / 0 작성</span>
         <div class="overall-bar"><span id="overallBar" style="width:0%"></span></div>
       </div>
       <button type="button" class="logout-btn" id="logoutBtn" hidden>로그아웃</button>
@@ -1861,6 +1897,67 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     return '';
   }
 
+  // Inline SVG / table / image diagram blocks (all data is our own trusted static content;
+  // still strip anything executable so a bad edit can never inject script).
+  function sanitizeSvg(raw) {
+    let s = String(raw == null ? '' : raw).trim();
+    const start = s.indexOf('<svg');
+    if (start < 0) return '';
+    s = s.slice(start);
+    const end = s.lastIndexOf('</svg>');
+    if (end < 0) return '';
+    s = s.slice(0, end + 6);
+    s = s.replace(/<\s*script[\s\S]*?<\s*\/\s*script\s*>/gi, '');
+    s = s.replace(/<\s*(script|foreignObject|iframe|object|embed|link|meta|base|form)[\s\S]*?(?:<\s*\/\s*\1\s*>|\/?>)/gi, '');
+    s = s.replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    s = s.replace(/\s(?:xlink:)?href\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, function (m, v) {
+      const u = String(v).replace(/["']/g, '').trim().toLowerCase();
+      return (u.indexOf('javascript:') === 0 || u.indexOf('data:') === 0 || u.indexOf('vbscript:') === 0) ? '' : m;
+    });
+    s = s.replace(/javascript:/gi, '');
+    return s.indexOf('<svg') === 0 ? s : '';
+  }
+
+  function sanitizeImageSrc(src) {
+    const s = String(src == null ? '' : src).trim();
+    if (!s) return '';
+    if (/^data:image\/(png|jpe?g|gif|webp|svg\+xml);/i.test(s)) return s.replace(/"/g, '%22').replace(/'/g, '%27');
+    if (/^(?:\.\/|\.\.\/|\/)[^\s"'<>]*$/.test(s)) return s;
+    return '';
+  }
+
+  function renderDiagramContent(b) {
+    if (b == null) return '';
+    if (typeof b === 'string') return renderDiagram(b);
+    if (b.name) return renderDiagram(b.name);
+    const spec = (b.spec && typeof b.spec === 'object') ? b.spec : b;
+    const caption = spec.caption ? `<div class="diagram-cap">${escapeHtml(spec.caption)}</div>` : '';
+    const kind = spec.kind;
+    if (kind === 'svg') {
+      const svg = sanitizeSvg(spec.svg);
+      return svg ? `<div class="diagram-figure">${svg}</div>${caption}` : '';
+    }
+    if (kind === 'table') {
+      const headers = Array.isArray(spec.headers) ? spec.headers : [];
+      const rows = Array.isArray(spec.rows) ? spec.rows : [];
+      const thead = headers.length
+        ? `<thead><tr>${headers.map(function (h) { return `<th>${formatMath(h)}</th>`; }).join('')}</tr></thead>`
+        : '';
+      const tbody = `<tbody>${rows.map(function (r) {
+        const cells = Array.isArray(r) ? r : [r];
+        return `<tr>${cells.map(function (c) { return `<td>${formatMath(c)}</td>`; }).join('')}</tr>`;
+      }).join('')}</tbody>`;
+      if (!headers.length && !rows.length) return '';
+      return `<div class="table-scroll"><table class="read-table">${thead}${tbody}</table></div>${caption}`;
+    }
+    if (kind === 'img') {
+      const src = sanitizeImageSrc(spec.src);
+      if (!src) return '';
+      return `<img class="diagram-img" src="${escapeHtml(src)}" alt="${escapeHtml(spec.alt || '')}">${caption}`;
+    }
+    return '';
+  }
+
   // --- Answer helpers (this page only collects answers; nothing is judged here) ---
   function optBlocks(q) {
     return (q.blocks || []).filter(function (b) { return b.kind === 'opt' && !String(b.marker).startsWith('('); });
@@ -2022,7 +2119,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
         if (b.align === 'center') html += `<p class="expr">${formatMath(b.text)}</p>`;
         else html += `<p class="${b.color === 'muted' ? 'muted' : ''}">${formatMath(b.text)}</p>`;
       } else if (b.kind === 'diagram') {
-        html += `<div class="diagram-box">${renderDiagram(b.name)}</div>`;
+        html += `<div class="diagram-box">${renderDiagramContent(b)}</div>`;
       } else if (b.kind === 'opt') {
         if (String(b.marker).startsWith('(')) subs.push(b);
         else opts.push(b);
