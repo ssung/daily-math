@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="description" content="초등 5학년 매일 수학 1주차 (DAY 1~5, 50문제) 학습장">
+<meta name="description" content="초등 매일 학습장 — 수학·국어·사회·과학·영어 5과목 통합 학습장">
 <meta name="theme-color" content="#F3EFE6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="초5 매일 수학">
+<meta name="apple-mobile-web-app-title" content="초등 매일 학습장">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E0582F'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%C3%B7%3C/text%3E%3C/svg%3E">
-<title>초5 매일 수학 · 1주차</title>
+<title>초등 매일 학습장</title>
 <style>
 /*
   Design concept: Three possibilities for a 5th-grader's iPad math workbook:
@@ -770,106 +770,244 @@ body {
 }
 .copy-status.show { display: block; }
 .copy-status.err { color: var(--no); white-space: pre-wrap; }
+
+/* ── 5과목 통합 허브 확장 ── */
+[hidden] { display: none !important; }
+
+.subject-tabs {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.subject-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 52px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.subject-tab:active { transform: scale(0.97); }
+.subject-tab .st-icon { font-size: 18px; line-height: 1.1; }
+.subject-tab .st-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.subject-tab.active {
+  border-color: #E0582F;
+  background: #E0582F;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(224, 88, 47, 0.24);
+}
+
+.study-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.empty-state {
+  padding: 48px 24px 52px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.empty-icon { font-size: 48px; line-height: 1; }
+.empty-title { font-family: Jua, Pretendard, sans-serif; font-size: 24px; color: var(--ink); }
+.empty-msg { margin: 0; font-size: 15.5px; color: var(--muted); font-weight: 600; }
+
+.pack-row { display: flex; min-width: 0; }
+.pack-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.pack-tabs::-webkit-scrollbar { display: none; }
+.pack-tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.pack-tab:active { transform: scale(0.97); }
+.pack-tab.active {
+  border-color: #E0582F;
+  background: rgba(224, 88, 47, 0.10);
+  color: #C24A26;
+}
+@media (prefers-color-scheme: dark) {
+  .pack-tab.active { color: #FF9B79; background: rgba(224, 88, 47, 0.18); }
+}
+
+/* 읽기 중심 레이아웃 (국어·사회·과학·영어) — 넓은 1단 */
+.workspace.single-layout {
+  grid-template-columns: minmax(0, 1fr) !important;
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+}
+.passage-box {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+.passage-box p { margin: 0 0 8px; }
+.passage-box p:last-child { margin-bottom: 0; }
+body.layout-english .passage-box { font-family: Georgia, "Times New Roman", serif; }
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <h1>초5 매일 수학 · 1주차</h1>
-      <span class="sub">아이패드 학습장</span>
+      <h1>초등 매일 학습장</h1>
+      <span class="sub">과목·단원 자동 확장</span>
     </div>
-    <div class="overall-pill" aria-live="polite">
+    <div class="overall-pill" id="overallPill" aria-live="polite">
       <span id="overallText">0 / 50 작성</span>
       <div class="overall-bar"><span id="overallBar" style="width:0%"></span></div>
     </div>
   </header>
 
-  <nav class="day-tabs" id="dayTabs" aria-label="일자 선택"></nav>
+  <nav class="subject-tabs" id="subjectTabs" role="tablist" aria-label="과목 선택"></nav>
 
-  <section class="day-meta">
-    <div class="day-meta-left">
-      <div class="day-meta-title" id="dayTitle"></div>
-      <div class="day-meta-tip" id="dayTip"></div>
-    </div>
-    <div class="q-dots" id="qDots" aria-label="문항 선택"></div>
+  <section class="empty-state panel" id="emptyState" hidden>
+    <div class="empty-icon" id="emptyIcon" aria-hidden="true">📖</div>
+    <div class="empty-title" id="emptyTitle"></div>
+    <p class="empty-msg" id="emptyMsg"></p>
   </section>
 
-  <main class="workspace">
-    <section class="panel q-panel" aria-live="polite">
-      <div class="q-head">
-        <span class="q-badge" id="qBadge">1번</span>
-        <span class="q-status" id="qStatus">미작성</span>
-      </div>
-
-      <div class="q-body" id="qBody"></div>
-      <div class="ans-area" id="ansArea"></div>
-
-      <div class="btn-row">
-        <button type="button" class="btn primary" id="saveBtn">답안 저장</button>
-      </div>
-      <div class="save-note" id="saveNote" role="status" aria-live="polite"></div>
-
-      <div class="q-nav">
-        <button type="button" class="btn" id="prevBtn">← 이전 문제</button>
-        <button type="button" class="btn" id="nextBtn">다음 문제 →</button>
-      </div>
-    </section>
-
-    <section class="panel pad-panel" id="padPanel">
-      <div class="pad-head">
-        <div class="pad-title">
-          <span>모눈 연습장</span>
-        </div>
-        <div class="pad-tools pad-head-tools">
-          <button type="button" class="tool-btn active" data-color="#1E293B" aria-label="검정 펜"><span class="swatch" style="background:#1E293B"></span></button>
-          <button type="button" class="tool-btn" data-color="#D03E2E" aria-label="빨강 펜"><span class="swatch" style="background:#D03E2E"></span></button>
-          <button type="button" class="tool-btn" data-color="#2F5FD0" aria-label="파랑 펜"><span class="swatch" style="background:#2F5FD0"></span></button>
-          <button type="button" class="tool-btn" id="eraserBtn">지우개</button>
-          <button type="button" class="tool-btn" id="undoBtn">되돌리기</button>
-          <button type="button" class="tool-btn" id="clearBtn">전체 지움</button>
-        </div>
-      </div>
-      <div class="pad-wrap" id="padWrap">
-        <canvas id="padCanvas"></canvas>
-        <div class="pad-hint" id="padHint">애플펜슬이나 손가락으로 식을 자유롭게 적어 보세요</div>
-      </div>
-      <button type="button" class="btn pad-toggle" id="padToggle" style="border-radius:0;border:0;border-top:1px solid var(--line);">연습장 접기/열기</button>
-    </section>
-  </main>
-
-  <footer class="footer-cta">
-    <div class="footer-main">
-      <span id="footerMsg">문제를 풀고 답을 입력하면 자동 저장돼요. 다 풀면 ‘제출하기’ 버튼을 눌러 주세요.</span>
-      <button type="button" class="copy-btn" id="copySummaryBtn">내 답안 복사하기</button>
-      <button type="button" class="copy-btn submit-btn" id="submitBtn" hidden>제출하기</button>
+  <div class="study-area" id="studyArea">
+    <div class="pack-row" id="packRow" hidden>
+      <nav class="pack-tabs" id="packTabs" aria-label="단원·주차 선택"></nav>
     </div>
-    <p class="footer-note" id="parentGuide"><strong>안내:</strong> 입력한 답안과 모눈 연습장은 이 아이패드의 같은 사파리(브라우저)에 저장돼요. DAY마다 ‘내 답안 복사하기’를 누르면 아이가 적은 답안 목록이 문자·카톡에 붙여넣을 수 있게 복사돼요.</p>
-    <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
-  </footer>
+
+    <nav class="day-tabs" id="dayTabs" aria-label="일자 선택"></nav>
+
+    <section class="day-meta" id="dayMeta">
+      <div class="day-meta-left">
+        <div class="day-meta-title" id="dayTitle"></div>
+        <div class="day-meta-tip" id="dayTip"></div>
+      </div>
+      <div class="q-dots" id="qDots" aria-label="문항 선택"></div>
+    </section>
+
+    <main class="workspace" id="workspace">
+      <section class="panel q-panel" aria-live="polite">
+        <div class="q-head">
+          <span class="q-badge" id="qBadge">1번</span>
+          <span class="q-status" id="qStatus">미작성</span>
+        </div>
+
+        <div class="q-body" id="qBody"></div>
+        <div class="ans-area" id="ansArea"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="saveBtn">답안 저장</button>
+        </div>
+        <div class="save-note" id="saveNote" role="status" aria-live="polite"></div>
+
+        <div class="q-nav">
+          <button type="button" class="btn" id="prevBtn">← 이전 문제</button>
+          <button type="button" class="btn" id="nextBtn">다음 문제 →</button>
+        </div>
+      </section>
+
+      <section class="panel pad-panel" id="padPanel">
+        <div class="pad-head">
+          <div class="pad-title">
+            <span>모눈 연습장</span>
+          </div>
+          <div class="pad-tools pad-head-tools">
+            <button type="button" class="tool-btn active" data-color="#1E293B" aria-label="검정 펜"><span class="swatch" style="background:#1E293B"></span></button>
+            <button type="button" class="tool-btn" data-color="#D03E2E" aria-label="빨강 펜"><span class="swatch" style="background:#D03E2E"></span></button>
+            <button type="button" class="tool-btn" data-color="#2F5FD0" aria-label="파랑 펜"><span class="swatch" style="background:#2F5FD0"></span></button>
+            <button type="button" class="tool-btn" id="eraserBtn">지우개</button>
+            <button type="button" class="tool-btn" id="undoBtn">되돌리기</button>
+            <button type="button" class="tool-btn" id="clearBtn">전체 지움</button>
+          </div>
+        </div>
+        <div class="pad-wrap" id="padWrap">
+          <canvas id="padCanvas"></canvas>
+          <div class="pad-hint" id="padHint">애플펜슬이나 손가락으로 식을 자유롭게 적어 보세요</div>
+        </div>
+        <button type="button" class="btn pad-toggle" id="padToggle" style="border-radius:0;border:0;border-top:1px solid var(--line);">연습장 접기/열기</button>
+      </section>
+    </main>
+
+    <footer class="footer-cta" id="footerCta">
+      <div class="footer-main">
+        <span id="footerMsg">문제를 풀고 답을 입력하면 자동 저장돼요. 다 풀면 ‘제출하기’ 버튼을 눌러 주세요.</span>
+        <button type="button" class="copy-btn" id="copySummaryBtn">내 답안 복사하기</button>
+        <button type="button" class="copy-btn submit-btn" id="submitBtn" hidden>제출하기</button>
+      </div>
+      <p class="footer-note" id="parentGuide"><strong>안내:</strong> 입력한 답안과 모눈 연습장은 이 아이패드의 같은 사파리(브라우저)에 저장돼요. DAY마다 ‘내 답안 복사하기’를 누르면 아이가 적은 답안 목록이 문자·카톡에 붙여넣을 수 있게 복사돼요.</p>
+      <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+    </footer>
+  </div>
 </div>
 
-<script src="./data.js?v=3"></script>
+<script src="./data/manifest.js"></script>
 <script>
 (function () {
-  const DAYS = window.WORKBOOK_DATA || [];
+  'use strict';
+
+  // ── 5과목 통합 매니페스트 · 팩 레지스트리 ─────────────────────────────
+  const MANIFEST = window.STUDY_MANIFEST || { subjects: [] };
+  const SUBJECTS = Array.isArray(MANIFEST.subjects) ? MANIFEST.subjects : [];
+  if (!SUBJECTS.length) return;
+  function packData(key) {
+    const reg = window.STUDY_PACKS || {};
+    return Array.isArray(reg[key]) ? reg[key] : null;
+  }
 
   // --- Safe storage helpers -------------------------------------------------------
   // Key names are FIXED (never include a version or query string) so work saved on an
   // earlier release keeps loading after every update.
-  //   answers : localStorage  ans_d{DAY}_q{NO}  (string: typed text, option index "1".."5", chip "㉠", or JSON array for multi)
-  //   mirror  : localStorage  daily-math-week1-answers  (JSON map {"d1_q1":"1 1/2", ...}) — backup under one fixed key;
-  //             if a per-question key is ever missing, the answer is restored from here
-  //   pad     : localStorage  pad_d{DAY}_q{NO}  (vector strokes of the scratchpad; was sessionStorage before, so drawings vanished)
-  //   position: localStorage  daily-math-week1-last  (JSON {"day":1,"q":1}) — last question the child was on
-  const STORE_PREFIX_ANS = 'ans_d';
-  const STORE_PREFIX_PAD = 'pad_d';
-  const STORE_KEY_MIRROR = 'daily-math-week1-answers';
-  const STORE_KEY_LAST = 'daily-math-week1-last';
+  //   answers : localStorage  study_{subject}_{week}_d{DAY}_q{NO}
+  //   mirror  : localStorage  study_{subject}_{week}_answers  (JSON {"d1_q1":"1 1/2", ...}) — backup; if a
+  //             per-question key is ever missing, the answer is restored from here
+  //   pad     : localStorage  study_pad_{subject}_{week}_d{DAY}_q{NO}
+  //   position: localStorage  study_last  (JSON {"subject":"math","week":"sample","day":1,"q":1})
+  // First load after this update: old math week-1 keys (ans_d{d}_q{q}, pad_d{d}_q{q},
+  // daily-math-week1-answers, daily-math-week1-last) are copied into math/sample once.
+  const STORE_KEY_LAST = 'study_last';
+  const LEGACY_ANS_PREFIX = 'ans_d';
+  const LEGACY_PAD_PREFIX = 'pad_d';
+  const LEGACY_MIRROR = 'daily-math-week1-answers';
+  const LEGACY_LAST = 'daily-math-week1-last';
 
   const storageOk = (function () {
     try {
-      const k = '__dm_storage_test__';
+      const k = '__study_storage_test__';
       localStorage.setItem(k, '1');
       localStorage.removeItem(k);
       return true;
@@ -879,47 +1017,68 @@ body {
   function lsSet(key, value) { try { localStorage.setItem(key, value); return true; } catch (e) { return false; } }
   function ssGet(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
   function ssSet(key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
+  function parseJsonObject(raw) {
+    try {
+      const o = JSON.parse(raw || 'null');
+      return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null;
+    } catch (e) { return null; }
+  }
 
   // In-memory fallback for the current page if localStorage is blocked (e.g. Safari '모든 쿠키 차단').
   const memAns = {};
   const memPad = {};
 
+  // ── Current scope: 과목 / 주차(팩) / DAY / 문항 ──────────────────────
+  let curSubject = SUBJECTS[0].id;
+  let curWeek = '';
+  let curPack = null;
+  let DAYS = [];
+  let curDay = 1;
+  let curQ = 1;
+  let loadSeq = 0;
+
+  // Restore last position (legacy math keys migrate into study_last).
+  (function restoreLastPosition() {
+    let last = parseJsonObject(lsGet(STORE_KEY_LAST));
+    if (!last) {
+      const legacy = parseJsonObject(lsGet(LEGACY_LAST));
+      if (legacy && Number(legacy.day) > 0 && Number(legacy.q) > 0) {
+        last = { subject: 'math', week: 'sample', day: Number(legacy.day), q: Number(legacy.q) };
+        lsSet(STORE_KEY_LAST, JSON.stringify(last));
+      } else {
+        const d = Number(ssGet('curDay') || 0);
+        const q = Number(ssGet('curQ') || 0);
+        if (d > 0 && q > 0) last = { subject: 'math', week: 'sample', day: d, q: q };
+      }
+    }
+    if (last) {
+      if (SUBJECTS.some(function (s) { return s.id === last.subject; })) curSubject = last.subject;
+      if (typeof last.week === 'string') curWeek = last.week;
+      if (Number(last.day) > 0) curDay = Number(last.day);
+      if (Number(last.q) > 0) curQ = Number(last.q);
+    }
+  })();
+
   let answerMirror = null;
+  let answerMirrorKey = null;
+  function mirrorStorageKey() { return 'study_' + curSubject + '_' + curWeek + '_answers'; }
+  function resetMirrorCache() { answerMirror = null; answerMirrorKey = null; }
   function loadMirror() {
-    if (answerMirror) return answerMirror;
+    const key = mirrorStorageKey();
+    if (answerMirror && answerMirrorKey === key) return answerMirror;
     let obj = null;
-    try { obj = JSON.parse(lsGet(STORE_KEY_MIRROR) || 'null'); } catch (e) { obj = null; }
+    try { obj = JSON.parse(lsGet(key) || 'null'); } catch (e) { obj = null; }
     answerMirror = (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+    answerMirrorKey = key;
     return answerMirror;
   }
   function saveMirror() {
-    if (!answerMirror) return;
-    lsSet(STORE_KEY_MIRROR, JSON.stringify(answerMirror));
-  }
-
-  function readLastPos() {
-    let pos = null;
-    try { pos = JSON.parse(lsGet(STORE_KEY_LAST) || 'null'); } catch (e) { pos = null; }
-    if (pos && typeof pos === 'object') return pos;
-    // one-time fallback: earlier releases kept the position in sessionStorage only
-    const d = Number(ssGet('curDay') || 0);
-    const q = Number(ssGet('curQ') || 0);
-    if (d > 0 && q > 0) return { day: d, q: q };
-    return null;
-  }
-
-  let curDay = 1;
-  let curQ = 1;
-  {
-    const pos = readLastPos();
-    curDay = Number((pos && pos.day) || 1);
-    curQ = Number((pos && pos.q) || 1);
-    if (!(curDay >= 1 && curDay <= DAYS.length)) curDay = 1;
-    if (!(curQ >= 1 && curQ <= 10)) curQ = 1;
+    if (!answerMirror || !answerMirrorKey) return;
+    lsSet(answerMirrorKey, JSON.stringify(answerMirror));
   }
 
   function saveLastPos() {
-    lsSet(STORE_KEY_LAST, JSON.stringify({ day: curDay, q: curQ }));
+    lsSet(STORE_KEY_LAST, JSON.stringify({ subject: curSubject, week: curWeek || '', day: curDay, q: curQ }));
     ssSet('curDay', curDay);
     ssSet('curQ', curQ);
   }
@@ -933,6 +1092,15 @@ body {
   let padCollapsed = window.innerWidth < 780;
 
   // DOM refs
+  const subjectTabsEl = document.getElementById('subjectTabs');
+  const emptyStateEl = document.getElementById('emptyState');
+  const emptyIconEl = document.getElementById('emptyIcon');
+  const emptyTitleEl = document.getElementById('emptyTitle');
+  const emptyMsgEl = document.getElementById('emptyMsg');
+  const studyAreaEl = document.getElementById('studyArea');
+  const overallPillEl = document.getElementById('overallPill');
+  const packRowEl = document.getElementById('packRow');
+  const packTabsEl = document.getElementById('packTabs');
   const dayTabsEl = document.getElementById('dayTabs');
   const dayTitleEl = document.getElementById('dayTitle');
   const dayTipEl = document.getElementById('dayTip');
@@ -947,6 +1115,7 @@ body {
   const nextBtn = document.getElementById('nextBtn');
   const overallTextEl = document.getElementById('overallText');
   const overallBarEl = document.getElementById('overallBar');
+  const workspaceEl = document.getElementById('workspace');
   const padPanel = document.getElementById('padPanel');
   const padWrap = document.getElementById('padWrap');
   const padCanvas = document.getElementById('padCanvas');
@@ -962,8 +1131,7 @@ body {
   const parentGuideEl = document.getElementById('parentGuide');
 
   // Page configuration. Leave submitUrl empty to keep this page fully offline (no network).
-  // When the parent-side sheet hook is ready, paste its web app URL here:
-  //   submitUrl: 'https://script.google.com/macros/s/XXXX/exec'
+  // When the parent-side sheet hook is ready, paste its web app URL here.
   // Only then does the [제출하기] button appear and send the child's answers.
   const WORKBOOK_CONFIG = {
     submitUrl: 'https://script.google.com/macros/s/AKfycbw7jn_AozZ1ZBlVcVfWZJ4IN0cBAtER5O6sQhqfEHnZAwBzemxI5PX7BSFcO7H3ftss/exec'
@@ -979,10 +1147,10 @@ body {
 
   const ctx = padCanvas.getContext('2d');
 
-  // Key-by-key localStorage helpers (answers + scratchpad only; keys are fixed, never versioned)
-  function ansKey(d, q) { return `${STORE_PREFIX_ANS}${d}_q${q}`; }
-  function padKey(d, q) { return `${STORE_PREFIX_PAD}${d}_q${q}`; }
-  function mirrorKey(d, q) { return `d${d}_q${q}`; }
+  // Key-by-key storage helpers (answers + scratchpad only; keys are fixed, never versioned)
+  function ansKey(d, q) { return 'study_' + curSubject + '_' + curWeek + '_d' + d + '_q' + q; }
+  function padKey(d, q) { return 'study_pad_' + curSubject + '_' + curWeek + '_d' + d + '_q' + q; }
+  function mirrorKey(d, q) { return 'd' + d + '_q' + q; }
 
   function getSavedAns(d, q) {
     const key = ansKey(d, q);
@@ -1011,20 +1179,55 @@ body {
     saveMirror();
   }
 
-  // First run after this update: copy answers already saved under per-question keys into the mirror.
+  // First run in a scope: copy answers already saved under per-question keys into the mirror.
   function seedMirrorFromKeys() {
-    if (!storageOk) return;
+    if (!storageOk || !DAYS.length) return;
     const mirror = loadMirror();
     let changed = false;
     DAYS.forEach(function (d) {
-      d.qs.forEach(function (q) {
-        const mk = mirrorKey(d, q);
+      (d.qs || []).forEach(function (q) {
+        const mk = mirrorKey(d.n, q.no);
         if (Object.prototype.hasOwnProperty.call(mirror, mk)) return;
-        const raw = lsGet(ansKey(d, q));
+        const raw = lsGet(ansKey(d.n, q.no));
         if (raw != null) { mirror[mk] = raw; changed = true; }
       });
     });
     if (changed) saveMirror();
+  }
+
+  // One-time (idempotent) copy of old math week-1 keys into the new math/sample scope.
+  function migrateLegacyMathSample(dayList) {
+    if (!storageOk) return;
+    const legacyMirror = parseJsonObject(lsGet(LEGACY_MIRROR)) || {};
+    const newMirrorKey = 'study_math_sample_answers';
+    const newMirror = parseJsonObject(lsGet(newMirrorKey)) || {};
+    let mirrorChanged = false;
+
+    dayList.forEach(function (d) {
+      (d.qs || []).forEach(function (q) {
+        const nk = 'study_math_sample_d' + d.n + '_q' + q.no;
+        if (lsGet(nk) == null) {
+          let old = lsGet(LEGACY_ANS_PREFIX + d.n + '_q' + q.no);
+          if (old == null && Object.prototype.hasOwnProperty.call(legacyMirror, mirrorKey(d.n, q.no))) {
+            old = String(legacyMirror[mirrorKey(d.n, q.no)]);
+          }
+          if (old != null) lsSet(nk, old);
+        }
+        const npk = 'study_pad_math_sample_d' + d.n + '_q' + q.no;
+        if (lsGet(npk) == null) {
+          const oldPad = lsGet(LEGACY_PAD_PREFIX + d.n + '_q' + q.no);
+          if (oldPad != null) lsSet(npk, oldPad);
+        }
+      });
+    });
+
+    Object.keys(legacyMirror).forEach(function (k) {
+      if (!Object.prototype.hasOwnProperty.call(newMirror, k)) {
+        newMirror[k] = String(legacyMirror[k]);
+        mirrorChanged = true;
+      }
+    });
+    if (mirrorChanged) lsSet(newMirrorKey, JSON.stringify(newMirror));
   }
 
   function escapeHtml(s) {
@@ -1106,9 +1309,9 @@ body {
     return '';
   }
 
-  // --- Answer helpers (no correctness judging on this page; answers are only collected) ---
+  // --- Answer helpers (this page only collects answers; nothing is judged here) ---
   function optBlocks(q) {
-    return q.blocks.filter(function (b) { return b.kind === 'opt' && !b.marker.startsWith('('); });
+    return (q.blocks || []).filter(function (b) { return b.kind === 'opt' && !String(b.marker).startsWith('('); });
   }
 
   function withUnit(text, unit) {
@@ -1145,16 +1348,21 @@ body {
 
   function isAnswered(d, q) { return getAnswerText(d, q) !== ''; }
 
+  function currentSubjectObj() {
+    return SUBJECTS.find(function (s) { return s.id === curSubject; }) || SUBJECTS[0];
+  }
   function currentDayObj() { return DAYS[curDay - 1]; }
   function currentQObj() { return currentDayObj().qs[curQ - 1]; }
 
   function updateAccent() {
-    const c = currentDayObj().color;
+    if (!DAYS.length) return;
+    const c = currentDayObj().color || '#E0582F';
     document.documentElement.style.setProperty('--accent', c);
     document.documentElement.style.setProperty('--accent-soft', c + '1F');
   }
 
   function renderHeaderProgress() {
+    if (!DAYS.length) { overallTextEl.textContent = '0 / 0 작성'; overallBarEl.style.width = '0%'; return; }
     let totalDone = 0;
     const total = DAYS.reduce(function (n, d) { return n + d.qs.length; }, 0);
     DAYS.forEach(function (d) {
@@ -1172,7 +1380,7 @@ body {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'day-tab' + (d.n === curDay ? ' active' : '');
-      btn.style.setProperty('--tab-color', d.color);
+      btn.style.setProperty('--tab-color', d.color || '#E0582F');
       btn.innerHTML = `
         <div class="dt-top"><span>DAY ${d.n}</span><span class="dt-count">${done === d.qs.length ? '완료!' : done + '/' + d.qs.length}</span></div>
         <div class="dt-title">${escapeHtml(d.title)}</div>`;
@@ -1189,7 +1397,7 @@ body {
   function renderDots() {
     const d = currentDayObj();
     dayTitleEl.textContent = `DAY ${d.n} · ${d.title}`;
-    dayTipEl.textContent = `${d.unit_tag} — ${d.tip}`;
+    dayTipEl.textContent = [d.unit_tag, d.tip].filter(Boolean).join(' — ');
     qDotsEl.innerHTML = '';
     d.qs.forEach(function (q) {
       const done = isAnswered(d, q);
@@ -1235,24 +1443,34 @@ body {
     }, 4000);
   }
 
+  // 지문(passage) — 국어·사회·과학·영어 읽기 레이아웃에서 쓰는 지문 상자
+  function passageBlockHtml(passage) {
+    const paras = Array.isArray(passage) ? passage : String(passage).split(/\n+/);
+    const inner = paras.map(function (p) { return `<p>${formatMath(p)}</p>`; }).join('');
+    return `<div class="passage-box">${inner}</div>`;
+  }
+
   function renderQuestion() {
     const d = currentDayObj();
     const q = currentQObj();
     qBadgeEl.textContent = `DAY ${d.n} · ${q.no}번`;
     updateStatusBadge();
 
-    // Body
+    // Body (passage first when present — reading/english layouts)
     let html = '';
+    if (q.passage) html += passageBlockHtml(q.passage);
     const opts = [];
     const subs = [];
-    q.blocks.forEach(function (b) {
-      if (b.kind === 'p') {
+    (q.blocks || []).forEach(function (b) {
+      if (b.kind === 'passage') {
+        html += passageBlockHtml(b.text);
+      } else if (b.kind === 'p') {
         if (b.align === 'center') html += `<p class="expr">${formatMath(b.text)}</p>`;
         else html += `<p class="${b.color === 'muted' ? 'muted' : ''}">${formatMath(b.text)}</p>`;
       } else if (b.kind === 'diagram') {
         html += `<div class="diagram-box">${renderDiagram(b.name)}</div>`;
       } else if (b.kind === 'opt') {
-        if (b.marker.startsWith('(')) subs.push(b);
+        if (String(b.marker).startsWith('(')) subs.push(b);
         else opts.push(b);
       }
     });
@@ -1384,8 +1602,9 @@ body {
       }
     }
 
+    const dayLen = d.qs.length;
     prevBtn.disabled = curQ <= 1 && curDay <= 1;
-    nextBtn.disabled = curQ >= 10 && curDay >= DAYS.length;
+    nextBtn.disabled = curQ >= dayLen && curDay >= DAYS.length;
   }
 
   saveBtn.addEventListener('click', function () {
@@ -1399,20 +1618,20 @@ body {
 
   prevBtn.addEventListener('click', function () {
     if (curQ > 1) curQ--;
-    else if (curDay > 1) { curDay--; curQ = 10; }
+    else if (curDay > 1) { curDay--; curQ = currentDayObj().qs.length; }
     saveLastPos();
     renderAll();
   });
 
   nextBtn.addEventListener('click', function () {
-    if (curQ < 10) curQ++;
+    if (curQ < currentDayObj().qs.length) curQ++;
     else if (curDay < DAYS.length) { curDay++; curQ = 1; }
     saveLastPos();
     renderAll();
   });
 
   // --- Scratchpad (Apple Pencil / Touch Canvas) ---
-  // Strokes now live in localStorage (were sessionStorage, so they were lost when the tab closed).
+  // Strokes live in localStorage (were sessionStorage, so they were lost when the tab closed).
   function getStrokes(key) {
     if (!strokesByKey[key]) {
       let list = null;
@@ -1420,7 +1639,6 @@ body {
         try { const s = lsGet(key); list = s ? JSON.parse(s) : null; } catch (e) { list = null; }
       }
       if (!Array.isArray(list)) {
-        // one-time move of drawings written to sessionStorage before this update (same tab after reload)
         try {
           const old = ssGet(key);
           if (old) {
@@ -1462,6 +1680,7 @@ body {
   function redrawPad() {
     const rect = padWrap.getBoundingClientRect();
     ctx.clearRect(0, 0, rect.width, rect.height);
+    if (!DAYS.length) return;
     const list = getStrokes(padKey(curDay, curQ));
     padHint.classList.toggle('hidden', list.length > 0);
     list.forEach(function (st) {
@@ -1500,6 +1719,7 @@ body {
   }
 
   padCanvas.addEventListener('pointerdown', function (e) {
+    if (!DAYS.length) return;
     padCanvas.setPointerCapture(e.pointerId);
     drawing = true;
     const pt = canvasPoint(e);
@@ -1542,6 +1762,7 @@ body {
   });
 
   undoBtn.addEventListener('click', function () {
+    if (!DAYS.length) return;
     const key = padKey(curDay, curQ);
     const list = getStrokes(key);
     list.pop();
@@ -1550,6 +1771,7 @@ body {
   });
 
   clearBtn.addEventListener('click', function () {
+    if (!DAYS.length) return;
     const key = padKey(curDay, curQ);
     strokesByKey[key] = [];
     saveStrokes(key);
@@ -1572,6 +1794,7 @@ body {
   });
 
   function renderAll() {
+    if (!DAYS.length) return;
     updateAccent();
     renderHeaderProgress();
     renderDayTabs();
@@ -1581,9 +1804,9 @@ body {
   }
 
   // --- Copy the child's answers for the current DAY (text / KakaoTalk) ---
-  // Only what the child wrote is copied. No correctness marks exist on this page.
   function buildDaySummary(dayObj) {
-    const lines = [`[초5 매일 수학 · 1주차] DAY ${dayObj.n} ${dayObj.title}`, '내 답안:'];
+    const subject = currentSubjectObj();
+    const lines = [`[초등 매일 학습장 · ${subject.name}] DAY ${dayObj.n} ${dayObj.title}`, '내 답안:'];
     let done = 0;
     dayObj.qs.forEach(function (q) {
       const text = getAnswerText(dayObj, q);
@@ -1622,6 +1845,7 @@ body {
   }
 
   async function copySummary() {
+    if (!DAYS.length) return;
     const dayObj = currentDayObj();
     const text = buildDaySummary(dayObj);
     let ok = false;
@@ -1642,20 +1866,21 @@ body {
   copySummaryBtn.addEventListener('click', copySummary);
 
   // --- Optional send hook (parent-side sheet via Google Apps Script) ---
-  // With WORKBOOK_CONFIG.submitUrl empty (default) this page makes NO network requests.
-  // Once a web app URL is entered above, [제출하기] appears and sendPayload() POSTs the
-  // JSON below as text/plain (no CORS preflight needed) — answers only, no grading:
-  //   { workbook, week, submittedAt, days: [{ day, dayTitle, answeredCount, total,
-  //     todoNos, answers: [{ no, answer }] }] }
-  // Extra handlers can also be attached with MathWorkbook.onSubmit(fn); the window event
-  // 'math-workbook:send' fires with detail.payload at the same time.
-  const WEEK_LABEL = '1주차';
+  // The JSON posted as text/plain (no CORS preflight needed) — answers only, nothing judged:
+  //   { workbook, subject, week, submittedAt, days: [{ day, dayTitle: "[subject|week] 제목",
+  //     answeredCount, total, todoNos, answers: [{ no, answer }] }] }
+  // The [subject|week] tag in dayTitle lets the parent grading room split sheets by subject/week
+  // without changing the deployed Apps Script (rows without a tag fall back to math/sample).
   const submitHandlers = [];
 
   function collectResults() {
+    const subject = currentSubjectObj();
     return {
-      workbook: '초5 매일 수학 · 1주차',
-      version: 2,
+      workbook: '초등 매일 학습장',
+      subject: curSubject,
+      subjectName: subject.name,
+      week: curWeek,
+      version: 3,
       exportedAt: new Date().toISOString(),
       days: DAYS.map(function (d) {
         return {
@@ -1672,9 +1897,14 @@ body {
 
   function collectSubmissionPayload() {
     const now = new Date();
+    const subject = currentSubjectObj();
+    const tag = '[' + curSubject + '|' + curWeek + '] ';
     return {
-      workbook: '초5 매일 수학 · 1주차',
-      week: WEEK_LABEL,
+      workbook: '초등 매일 학습장',
+      subject: curSubject,
+      subjectName: subject.name,
+      week: curWeek,
+      weekLabel: (curPack && curPack.label) || curWeek,
       submittedAt: now.toISOString(),
       days: DAYS.map(function (d) {
         const todoNos = [];
@@ -1685,7 +1915,7 @@ body {
         });
         return {
           day: d.n,
-          dayTitle: d.title,
+          dayTitle: tag + d.title,
           answeredCount: d.qs.length - todoNos.length,
           total: d.qs.length,
           todoNos: todoNos,
@@ -1718,7 +1948,7 @@ body {
   }
 
   window.MathWorkbook = {
-    version: 2,
+    version: 3,
     getResults: collectResults,
     onSubmit: function (fn) {
       if (typeof fn !== 'function') return function () {};
@@ -1734,6 +1964,7 @@ body {
   if (WORKBOOK_CONFIG.submitUrl) {
     submitBtn.hidden = false;
     submitBtn.addEventListener('click', async function () {
+      if (!DAYS.length) return;
       submitBtn.disabled = true;
       const result = await submitPayload();
       submitBtn.disabled = false;
@@ -1749,27 +1980,187 @@ body {
     copyStatus.className = 'copy-status show err';
   }
 
+  // ── 과목 탭 · 팩(주차) 로딩 · 화면 전환 ──────────────────────────────
+  function renderSubjectTabs() {
+    subjectTabsEl.innerHTML = '';
+    SUBJECTS.forEach(function (s) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'subject-tab' + (s.id === curSubject ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', s.id === curSubject ? 'true' : 'false');
+      btn.dataset.subject = s.id;
+      const ic = document.createElement('span');
+      ic.className = 'st-icon';
+      ic.setAttribute('aria-hidden', 'true');
+      ic.textContent = s.icon || '📚';
+      const nm = document.createElement('span');
+      nm.className = 'st-name';
+      nm.textContent = s.name || s.id;
+      btn.appendChild(ic);
+      btn.appendChild(nm);
+      btn.addEventListener('click', function () { selectSubject(s.id); });
+      subjectTabsEl.appendChild(btn);
+    });
+  }
+
+  function renderPackTabs(subject) {
+    packTabsEl.innerHTML = '';
+    const packs = (subject && Array.isArray(subject.packs)) ? subject.packs : [];
+    if (!subject || !subject.ready || !packs.length) {
+      packRowEl.hidden = true;
+      return;
+    }
+    packRowEl.hidden = false;
+    packs.forEach(function (p) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pack-tab' + (p.id === curWeek ? ' active' : '');
+      btn.setAttribute('aria-pressed', p.id === curWeek ? 'true' : 'false');
+      btn.textContent = p.label || p.id;
+      btn.addEventListener('click', function () {
+        if (p.id === curWeek) return;
+        selectPack(subject, p.id);
+      });
+      packTabsEl.appendChild(btn);
+    });
+  }
+
+  function applyLayoutClass(subject) {
+    const layout = subject.layout || 'scratchpad';
+    document.body.className = 'layout-' + layout;
+    const single = layout !== 'scratchpad';
+    workspaceEl.classList.toggle('single-layout', single);
+    padPanel.hidden = single;
+  }
+
+  function showEmptyState(subject, customTitle, customMsg) {
+    DAYS = [];
+    curPack = null;
+    applyLayoutClass(subject);
+    emptyStateEl.hidden = false;
+    studyAreaEl.hidden = true;
+    overallPillEl.hidden = true;
+    emptyIconEl.textContent = subject.icon || '📚';
+    emptyTitleEl.textContent = customTitle || (subject.name || subject.id);
+    emptyMsgEl.textContent = customMsg || (subject.ready
+      ? '아직 등록된 문제가 없어요 — 문제가 추가되면 바로 열려요'
+      : '준비 중이에요 — 문제가 추가되면 바로 열려요');
+    window.scrollTo(0, 0);
+  }
+
+  const packLoadPromises = {};
+  function loadPackScript(src, key) {
+    if (packData(key)) return Promise.resolve(true);
+    if (packLoadPromises[src]) return packLoadPromises[src];
+    packLoadPromises[src] = new Promise(function (resolve) {
+      const el = document.createElement('script');
+      el.src = src;
+      el.async = true;
+      el.onload = function () { resolve(!!packData(key)); };
+      el.onerror = function () { delete packLoadPromises[src]; resolve(false); };
+      document.head.appendChild(el);
+    });
+    return packLoadPromises[src];
+  }
+
+  async function activatePack(subject, weekId, seq, opts) {
+    curWeek = weekId;
+    const pack = (subject.packs || []).find(function (p) { return p.id === weekId; });
+    if (!pack) { showEmptyState(subject); return; }
+    renderPackTabs(subject);
+
+    const key = subject.id + '/' + weekId;
+    if (!packData(key)) {
+      const loaded = await loadPackScript(pack.file, key);
+      if (seq !== loadSeq) return;
+      if (!loaded) {
+        showEmptyState(subject, subject.name, '문제를 불러오지 못했어요 — 잠시 후 새로고침해 주세요');
+        return;
+      }
+    }
+    if (seq !== loadSeq) return;
+    const days = packData(key);
+    if (!days || !days.length) {
+      showEmptyState(subject, subject.name, '아직 등록된 문제가 없어요 — 문제가 추가되면 바로 열려요');
+      return;
+    }
+
+    DAYS = days;
+    curPack = pack;
+    if (subject.id === 'math' && weekId === 'sample') {
+      migrateLegacyMathSample(days);
+      resetMirrorCache();
+    }
+    seedMirrorFromKeys();
+
+    if (!(curDay >= 1 && curDay <= DAYS.length)) curDay = 1;
+    const dayLen = DAYS[curDay - 1].qs.length;
+    if (!(curQ >= 1 && curQ <= dayLen)) curQ = 1;
+
+    emptyStateEl.hidden = true;
+    studyAreaEl.hidden = false;
+    overallPillEl.hidden = false;
+    applyLayoutClass(subject);
+    renderAll();
+    if (!opts.initial) saveLastPos();
+  }
+
+  async function selectSubject(subjectId, opts) {
+    opts = opts || {};
+    const subject = SUBJECTS.find(function (s) { return s.id === subjectId; });
+    if (!subject) return;
+    const isSame = subject.id === curSubject;
+    curSubject = subject.id;
+    if (!opts.initial && !isSame) { curDay = 1; curQ = 1; }
+    const seq = ++loadSeq;
+    renderSubjectTabs();
+    if (!opts.initial) saveLastPos();
+
+    const packs = Array.isArray(subject.packs) ? subject.packs : [];
+    if (!subject.ready || !packs.length) {
+      curWeek = '';
+      showEmptyState(subject);
+      renderPackTabs(subject);
+      if (!opts.initial) saveLastPos();
+      return;
+    }
+    let weekId = null;
+    if (opts.initial && opts.week && packs.some(function (p) { return p.id === opts.week; })) weekId = opts.week;
+    if (!weekId) weekId = packs[0].id;
+    await activatePack(subject, weekId, seq, opts);
+  }
+
+  function selectPack(subject, packId) {
+    const seq = ++loadSeq;
+    curDay = 1;
+    curQ = 1;
+    activatePack(subject, packId, seq, {});
+  }
+
   // Back/forward cache on iOS Safari: re-read saved work when the page is shown again.
   window.addEventListener('pageshow', function (e) {
-    if (e.persisted) renderAll();
+    if (e.persisted) {
+      resetMirrorCache();
+      if (!studyAreaEl.hidden) renderAll();
+    }
   });
 
   // Another tab/window changed a saved answer: refresh this one too.
   window.addEventListener('storage', function (e) {
     const k = e && e.key;
     if (!k) return;
-    if (k === STORE_KEY_MIRROR) {
-      answerMirror = null;
-      renderAll();
-    } else if (k.indexOf(STORE_PREFIX_ANS) === 0 || k.indexOf(STORE_PREFIX_PAD) === 0) {
-      if (k.indexOf(STORE_PREFIX_PAD) === 0) delete strokesByKey[k];
-      renderAll();
+    const isPad = k.indexOf('study_pad_') === 0 || k.indexOf(LEGACY_PAD_PREFIX) === 0;
+    if (k.indexOf('study_') === 0 || k.indexOf(LEGACY_ANS_PREFIX) === 0 || isPad || k === LEGACY_MIRROR) {
+      if (isPad) delete strokesByKey[k];
+      resetMirrorCache();
+      if (!studyAreaEl.hidden) renderAll();
     }
   });
 
-  seedMirrorFromKeys();
+  renderSubjectTabs();
   syncPadToggle();
-  renderAll();
+  selectSubject(curSubject, { initial: true, week: curWeek });
 })();
 </script>
 </body>

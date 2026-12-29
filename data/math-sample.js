@@ -1,4 +1,8 @@
-window.WORKBOOK_DATA = [
+/* 초등 매일 학습장 — 수학 '테스트 샘플' 팩 (초5 1주차 DAY1~5, 50문항)
+ * 공개용 학생 문제 데이터: 답안·풀이·채점 정보는 들어 있지 않습니다.
+ * 새 과목/주차 팩을 추가할 때는 window.STUDY_PACKS['<subject>/<week>'] 에 같은 형식으로 등록하세요. */
+window.STUDY_PACKS = window.STUDY_PACKS || {};
+window.STUDY_PACKS['math/sample'] = [
   {
     "n": 1,
     "title": "분수의 곱셈",
