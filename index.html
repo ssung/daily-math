@@ -783,6 +783,11 @@ body {
   transition: transform 0.08s ease;
 }
 .copy-btn:active { transform: scale(0.97); }
+.copy-btn[hidden] { display: none; }
+.submit-btn {
+  background: var(--ok);
+  border-color: var(--ok);
+}
 
 .footer-note {
   margin: 0;
@@ -877,6 +882,7 @@ body {
     <div class="footer-main">
       <span id="footerMsg">오늘 푼 문제를 다 풀었으면 결과 요약을 복사해서 부모님께 문자나 카톡으로 보내 보세요.</span>
       <button type="button" class="copy-btn" id="copySummaryBtn">결과 요약 복사하기</button>
+      <button type="button" class="copy-btn submit-btn" id="submitBtn" hidden>제출하기</button>
     </div>
     <p class="footer-note" id="parentGuide"><strong>부모님 채점용 안내:</strong> 문제마다 있는 <b>풀이 보기</b> 버튼을 누르면 정답과 풀이가 함께 보여요. 아이가 보낸 결과 요약에 적힌 오답 번호를 확인해 주세요.</p>
     <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
@@ -925,7 +931,16 @@ body {
   const undoBtn = document.getElementById('undoBtn');
   const clearBtn = document.getElementById('clearBtn');
   const copySummaryBtn = document.getElementById('copySummaryBtn');
+  const submitBtn = document.getElementById('submitBtn');
   const copyStatus = document.getElementById('copyStatus');
+
+  // Page configuration. Leave submitUrl empty to keep this page fully offline (no network).
+  // When the grading sheet is ready, paste the deployed Google Apps Script web app URL here:
+  //   submitUrl: 'https://script.google.com/macros/s/XXXX/exec'
+  // Only then does the [제출하기] button appear and send results.
+  const WORKBOOK_CONFIG = {
+    submitUrl: ''
+  };
   const ctx = padCanvas.getContext('2d');
 
   // Key-by-key localStorage helpers
@@ -1608,11 +1623,15 @@ body {
 
   copySummaryBtn.addEventListener('click', copySummary);
 
-  // --- Submission hook (reserved for a future Google Sheets / Drive integration) ---
-  // This page makes no network requests. When Google Sheets is connected later, a
-  // handler can be attached without touching the rest of the page:
-  //   MathWorkbook.onSubmit(function (payload) { /* POST payload to the sheet endpoint */ });
-  // The window event 'math-workbook:submit' fires with detail.payload at the same time.
+  // --- Submission hook (Google Sheets grading record via Google Apps Script) ---
+  // With WORKBOOK_CONFIG.submitUrl empty (default) this page makes NO network requests.
+  // Once the deployed Apps Script URL is entered above, [제출하기] appears and
+  // submitPayload() POSTs the JSON below as text/plain (no CORS preflight needed):
+  //   { workbook, week, submittedAt, days: [{ day, dayTitle, okCount, total,
+  //     okNos, wrongNos, todoNos, answers: [{ no, status, answer }] }] }
+  // Extra handlers can also be attached with MathWorkbook.onSubmit(fn); the window event
+  // 'math-workbook:submit' fires with detail.payload at the same time.
+  const WEEK_LABEL = '1주차';
   const submitHandlers = [];
 
   function collectResults() {
@@ -1632,6 +1651,54 @@ body {
     };
   }
 
+  function collectSubmissionPayload() {
+    const now = new Date();
+    return {
+      workbook: '초5 매일 수학 · 1주차',
+      week: WEEK_LABEL,
+      submittedAt: now.toISOString(),
+      days: DAYS.map(d => {
+        const s = dayStats(d);
+        return {
+          day: d.n,
+          dayTitle: d.title,
+          okCount: s.ok.length,
+          total: s.total,
+          okNos: s.ok,
+          wrongNos: s.no,
+          todoNos: s.todo,
+          answers: d.qs.map(q => ({
+            no: q.no,
+            status: getSavedRes(d.n, q.no) || 'todo',
+            answer: getSavedAns(d.n, q.no) || ''
+          }))
+        };
+      })
+    };
+  }
+
+  async function submitPayload() {
+    const payload = collectSubmissionPayload();
+    try {
+      window.dispatchEvent(new CustomEvent('math-workbook:submit', { detail: { payload: payload } }));
+    } catch (e) {}
+    submitHandlers.forEach(function (fn) {
+      try { fn(payload); } catch (e) {}
+    });
+    if (!WORKBOOK_CONFIG.submitUrl) return { sent: false, payload: payload };
+    try {
+      await fetch(WORKBOOK_CONFIG.submitUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return { sent: true, payload: payload };
+    } catch (e) {
+      return { sent: false, error: String(e), payload: payload };
+    }
+  }
+
   window.MathWorkbook = {
     version: 1,
     getResults: collectResults,
@@ -1643,17 +1710,19 @@ body {
         if (i >= 0) submitHandlers.splice(i, 1);
       };
     },
-    submit: function () {
-      const payload = collectResults();
-      try {
-        window.dispatchEvent(new CustomEvent('math-workbook:submit', { detail: { payload: payload } }));
-      } catch (e) {}
-      submitHandlers.forEach(function (fn) {
-        try { fn(payload); } catch (e) {}
-      });
-      return payload;
-    }
+    submit: submitPayload
   };
+
+  if (WORKBOOK_CONFIG.submitUrl) {
+    submitBtn.hidden = false;
+    submitBtn.addEventListener('click', async function () {
+      submitBtn.disabled = true;
+      const result = await submitPayload();
+      submitBtn.disabled = false;
+      if (result.sent) showCopyStatus('제출했어요! 부모님 채점 기록 시트에 저장됐어요.', false);
+      else showCopyStatus('제출이 안 됐어요. 잠시 후 다시 눌러 주세요.', true);
+    });
+  }
 
   syncPadToggle();
   renderAll();

@@ -1,0 +1,6 @@
+# Local-only reference files (contain the private sheet ID / deployment notes)
+apps-script.gs
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
