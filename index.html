@@ -2427,9 +2427,10 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
 
   copySummaryBtn.addEventListener('click', copySummary);
 
-  // --- 제출 (Supabase submissions 테이블로 5개 DAY 행 insert) ---
+  // --- 제출 (Supabase submissions 테이블에 (user_id, subject, week, day) 유니크 upsert) ---
   // 페이로드: { workbook, subject, week, submittedAt, days: [{ day, dayTitle: "[subject|week] 제목",
   //   answeredCount, total, todoNos, answers: [{ no, answer }] }] } — 답안만 담고 채점 정보는 없다.
+  // 1개 이상 답을 쓴 DAY만 보낸다. 같은 DAY를 다시 제출하면 최신 답안으로 덮어쓴다(중복 행 없음).
   const submitHandlers = [];
 
   function collectResults() {
@@ -2458,6 +2459,25 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     const now = new Date();
     const subject = currentSubjectObj();
     const tag = '[' + curSubject + '|' + curWeek + '] ';
+    const days = [];
+    DAYS.forEach(function (d) {
+      const todoNos = [];
+      const answers = d.qs.map(function (q) {
+        const answer = getAnswerText(d, q);
+        if (!answer) todoNos.push(q.no);
+        return { no: q.no, answer: answer };
+      });
+      const answeredCount = d.qs.length - todoNos.length;
+      if (answeredCount <= 0) return; // 답을 쓴 문항이 없는 DAY는 올리지 않는다
+      days.push({
+        day: d.n,
+        dayTitle: tag + d.title,
+        answeredCount: answeredCount,
+        total: d.qs.length,
+        todoNos: todoNos,
+        answers: answers
+      });
+    });
     return {
       workbook: '초등 매일 학습장',
       subject: curSubject,
@@ -2465,22 +2485,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
       week: curWeek,
       weekLabel: (curPack && curPack.label) || curWeek,
       submittedAt: now.toISOString(),
-      days: DAYS.map(function (d) {
-        const todoNos = [];
-        const answers = d.qs.map(function (q) {
-          const answer = getAnswerText(d, q);
-          if (!answer) todoNos.push(q.no);
-          return { no: q.no, answer: answer };
-        });
-        return {
-          day: d.n,
-          dayTitle: tag + d.title,
-          answeredCount: d.qs.length - todoNos.length,
-          total: d.qs.length,
-          todoNos: todoNos,
-          answers: answers
-        };
-      })
+      days: days
     };
   }
 
@@ -2505,6 +2510,10 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
 
   async function submitPayload() {
     const payload = collectSubmissionPayload();
+    if (!payload.days.length) {
+      // 작성한 문항이 하나도 없으면 DB에 아무것도 올리지 않는다.
+      return { sent: false, empty: true, payload: payload };
+    }
     try {
       window.dispatchEvent(new CustomEvent('math-workbook:send', { detail: { payload: payload } }));
     } catch (e) {}
@@ -2514,7 +2523,9 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     if (!sb || !authUser) return { sent: false, needsLogin: true, payload: payload };
     const rows = buildSubmissionRows(payload);
     try {
-      const res = await Promise.resolve(sb.from(WORKBOOK_CONFIG.submissionsTable).insert(rows));
+      const res = await Promise.resolve(
+        sb.from(WORKBOOK_CONFIG.submissionsTable).upsert(rows, { onConflict: 'user_id,subject,week,day' })
+      );
       if (res && res.error) {
         return { sent: false, error: String(res.error.message || res.error), payload: payload };
       }
@@ -2544,7 +2555,8 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     submitBtn.disabled = true;
     const result = await submitPayload();
     submitBtn.disabled = false;
-    if (result.sent) showCopyStatus('제출했어요! 부모님 채점실로 바로 전송됐어요.', false);
+    if (result.sent) showCopyStatus('제출했어요! 부모님 채점실에 최신 답안으로 반영됐어요.', false);
+    else if (result.empty) showCopyStatus('먼저 1문제 이상 풀어 주세요.', true);
     else if (result.needsLogin) showCopyStatus('로그인한 뒤에 제출할 수 있어요.', true);
     else showCopyStatus('제출이 안 됐어요. 잠시 후 다시 눌러 주세요.', true);
   });
