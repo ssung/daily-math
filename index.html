@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="description" content="초등 5학년 매일 수학 1주차 (DAY 1~5, 50문제) 풀이장">
+<meta name="description" content="초등 5학년 매일 수학 1주차 (DAY 1~5, 50문제) 학습장">
 <meta name="theme-color" content="#F3EFE6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -260,8 +260,7 @@ body {
 }
 
 .q-dot:active { transform: scale(0.94); }
-.q-dot.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
-.q-dot.no { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+.q-dot.done { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
 .q-dot.current {
   border-width: 2.5px;
   border-color: var(--accent);
@@ -322,8 +321,7 @@ body {
   background: var(--surface-2);
   color: var(--muted);
 }
-.q-status.ok { background: var(--ok-bg); color: var(--ok); }
-.q-status.no { background: var(--no-bg); color: var(--no); }
+.q-status.done { background: var(--ok-bg); color: var(--ok); }
 
 .q-body {
   font-size: 18px;
@@ -458,14 +456,6 @@ body {
   background: var(--accent-soft);
 }
 .opt-btn.selected .mk { color: var(--accent); }
-.opt-btn.correct {
-  border-color: var(--ok);
-  background: var(--ok-bg);
-}
-.opt-btn.wrong {
-  border-color: var(--no);
-  background: var(--no-bg);
-}
 
 .chip-row {
   display: flex;
@@ -572,44 +562,16 @@ body {
   border-color: var(--accent);
   color: #FFFFFF;
 }
-.btn.ghost {
-  background: var(--surface);
-}
 .btn:disabled { opacity: 0.45; cursor: default; }
 
-/* Feedback & solution */
-.feedback {
-  padding: 14px 16px;
-  border-radius: 16px;
-  font-size: 15.5px;
-  line-height: 1.65;
+/* Save confirmation */
+.save-note {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ok);
   display: none;
 }
-.feedback.show { display: block; animation: pop 0.18s ease; }
-.feedback.ok { background: var(--ok-bg); border: 1.5px solid var(--ok); }
-.feedback.no { background: var(--no-bg); border: 1.5px solid var(--no); }
-.feedback.info { background: var(--surface-2); border: 1.5px solid var(--line); }
-
-@keyframes pop {
-  from { transform: scale(0.97); opacity: 0.5; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-.fb-title {
-  font-family: Jua, Pretendard, sans-serif;
-  font-size: 20px;
-  margin-bottom: 4px;
-}
-.feedback.ok .fb-title { color: var(--ok); }
-.feedback.no .fb-title { color: var(--no); }
-
-.sol-lines {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--line);
-  font-size: 15px;
-}
-.sol-lines p { margin: 4px 0; }
+.save-note.show { display: block; }
 
 /* Nav footer */
 .q-nav {
@@ -815,10 +777,10 @@ body {
   <header class="topbar">
     <div class="brand">
       <h1>초5 매일 수학 · 1주차</h1>
-      <span class="sub">아이패드 풀이장</span>
+      <span class="sub">아이패드 학습장</span>
     </div>
     <div class="overall-pill" aria-live="polite">
-      <span id="overallText">0 / 50 정답</span>
+      <span id="overallText">0 / 50 작성</span>
       <div class="overall-bar"><span id="overallBar" style="width:0%"></span></div>
     </div>
   </header>
@@ -837,18 +799,16 @@ body {
     <section class="panel q-panel" aria-live="polite">
       <div class="q-head">
         <span class="q-badge" id="qBadge">1번</span>
-        <span class="q-status" id="qStatus">아직 안 풂</span>
+        <span class="q-status" id="qStatus">미작성</span>
       </div>
 
       <div class="q-body" id="qBody"></div>
       <div class="ans-area" id="ansArea"></div>
 
       <div class="btn-row">
-        <button type="button" class="btn primary" id="checkBtn">채점하기</button>
-        <button type="button" class="btn ghost" id="solBtn">풀이 보기</button>
+        <button type="button" class="btn primary" id="saveBtn">답안 저장</button>
       </div>
-
-      <div class="feedback" id="feedback"></div>
+      <div class="save-note" id="saveNote" role="status" aria-live="polite"></div>
 
       <div class="q-nav">
         <button type="button" class="btn" id="prevBtn">← 이전 문제</button>
@@ -880,11 +840,11 @@ body {
 
   <footer class="footer-cta">
     <div class="footer-main">
-      <span id="footerMsg">오늘 푼 문제를 다 풀었으면 결과 요약을 복사해서 부모님께 문자나 카톡으로 보내 보세요.</span>
-      <button type="button" class="copy-btn" id="copySummaryBtn">결과 요약 복사하기</button>
-      <button type="button" class="copy-btn submit-btn" id="submitBtn" hidden>제출하기</button>
+      <span id="footerMsg">문제를 풀고 답을 입력하면 자동 저장돼요. 다 풀면 ‘내 답안 복사하기’로 부모님께 보내 주세요.</span>
+      <button type="button" class="copy-btn" id="copySummaryBtn">내 답안 복사하기</button>
+      <button type="button" class="copy-btn submit-btn" id="submitBtn" hidden>보내기</button>
     </div>
-    <p class="footer-note" id="parentGuide"><strong>부모님 채점용 안내:</strong> 문제마다 있는 <b>풀이 보기</b> 버튼을 누르면 정답과 풀이가 함께 보여요. 아이가 보낸 결과 요약에 적힌 오답 번호를 확인해 주세요.</p>
+    <p class="footer-note" id="parentGuide"><strong>안내:</strong> 입력한 답안은 이 아이패드에만 저장돼요. DAY마다 ‘내 답안 복사하기’를 누르면 아이가 적은 답안 목록이 문자·카톡에 붙여넣을 수 있게 복사돼요.</p>
     <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
   </footer>
 </div>
@@ -915,9 +875,8 @@ body {
   const qStatusEl = document.getElementById('qStatus');
   const qBodyEl = document.getElementById('qBody');
   const ansAreaEl = document.getElementById('ansArea');
-  const checkBtn = document.getElementById('checkBtn');
-  const solBtn = document.getElementById('solBtn');
-  const feedbackEl = document.getElementById('feedback');
+  const saveBtn = document.getElementById('saveBtn');
+  const saveNote = document.getElementById('saveNote');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
   const overallTextEl = document.getElementById('overallText');
@@ -935,30 +894,23 @@ body {
   const copyStatus = document.getElementById('copyStatus');
 
   // Page configuration. Leave submitUrl empty to keep this page fully offline (no network).
-  // When the grading sheet is ready, paste the deployed Google Apps Script web app URL here:
+  // When a parent-side sheet hook is ready, paste its web app URL here:
   //   submitUrl: 'https://script.google.com/macros/s/XXXX/exec'
-  // Only then does the [제출하기] button appear and send results.
+  // Only then does the [보내기] button appear and send the child's answers.
   const WORKBOOK_CONFIG = {
     submitUrl: ''
   };
   const ctx = padCanvas.getContext('2d');
 
-  // Key-by-key localStorage helpers
+  // Key-by-key localStorage helpers (answers + scratchpad only)
   function ansKey(d, q) { return `ans_d${d}_q${q}`; }
-  function resKey(d, q) { return `res_d${d}_q${q}`; }
   function padKey(d, q) { return `pad_d${d}_q${q}`; }
 
   function getSavedAns(d, q) {
     try { return localStorage.getItem(ansKey(d, q)); } catch (e) { return null; }
   }
-  function setSavedAns(d, q, val) {
-    try { localStorage.setItem(ansKey(d, q), val); } catch (e) {}
-  }
-  function getSavedRes(d, q) {
-    try { return localStorage.getItem(resKey(d, q)); } catch (e) { return null; }
-  }
-  function setSavedRes(d, q, val) {
-    try { localStorage.setItem(resKey(d, q), val); } catch (e) {}
+  function setSavedAns(d, q, value) {
+    try { localStorage.setItem(ansKey(d, q), value); } catch (e) {}
   }
 
   function escapeHtml(s) {
@@ -1040,71 +992,44 @@ body {
     return '';
   }
 
-  // Math parsing helpers
-  function parseFraction(raw) {
-    if (raw == null) return null;
-    let s = String(raw).trim()
-      .replace(/과|와/g, ' ')
-      .replace(/(m|kg|L|l|cm|개|대|쌍|분|점|시간|가지)$/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (!s) return null;
+  // --- Answer helpers (no correctness judging on this page; answers are only collected) ---
+  function optBlocks(q) {
+    return q.blocks.filter(function (b) { return b.kind === 'opt' && !b.marker.startsWith('('); });
+  }
 
-    // Mixed: "1 1/2"
-    let m = s.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
-    if (m) {
-      const w = Number(m[1]), n = Number(m[2]), d = Number(m[3]);
-      if (d === 0) return null;
-      return { n: w * d + n, d: d };
+  function withUnit(text, unit) {
+    if (!unit || !text) return text;
+    if (text.slice(-unit.length) === unit) return text;
+    return text + (/^[A-Za-z]+$/.test(unit) ? ' ' : '') + unit;
+  }
+
+  // Human-readable text of what the child wrote for a question ('' when not answered yet)
+  function getAnswerText(d, q) {
+    const raw = getSavedAns(d.n, q.no);
+    if (raw == null || !String(raw).trim()) return '';
+    const kind = q.inputKind;
+    if (kind === 'opt') {
+      const opts = optBlocks(q);
+      const o = opts[Number(raw) - 1];
+      return o ? o.marker : String(raw);
     }
-    // Simple fraction: "3/2"
-    m = s.match(/^(\d+)\s*\/\s*(\d+)$/);
-    if (m) {
-      const n = Number(m[1]), d = Number(m[2]);
-      if (d === 0) return null;
-      return { n: n, d: d };
+    if (kind === 'multi') {
+      let arr = [];
+      try { arr = JSON.parse(raw); } catch (e) { arr = []; }
+      if (!Array.isArray(arr)) arr = [];
+      const meta = q.multiMeta || [];
+      const parts = [];
+      meta.forEach(function (m, i) {
+        const v = String(arr[i] || '').trim();
+        if (!v) return;
+        parts.push((m.label ? m.label + ' ' : '') + withUnit(v, m.unit || ''));
+      });
+      return parts.join(', ');
     }
-    // Integer or decimal
-    if (/^\d+(\.\d+)?$/.test(s)) {
-      const parts = s.split('.');
-      if (parts.length === 1) return { n: Number(parts[0]), d: 1 };
-      const d = Math.pow(10, parts[1].length);
-      return { n: Number(parts[0]) * d + Number(parts[1]), d: d };
-    }
-    return null;
+    return withUnit(String(raw).trim(), q.unit || '');
   }
 
-  function parseDecimal(raw) {
-    if (raw == null) return null;
-    const s = String(raw).trim()
-      .replace(/(m|kg|L|l|cm|개|대|쌍|분|점|시간|가지)$/g, '')
-      .trim();
-    if (!/^\d+(\.\d+)?$/.test(s)) return null;
-    return Number(s);
-  }
-
-  function getMultiMeta(d, q) {
-    if (d === 3 && q === 7) return [
-      { label: '(1) 올림', unit: '' },
-      { label: '(2) 버림', unit: '' },
-      { label: '(3) 반올림', unit: '' },
-    ];
-    if (d === 4 && (q === 1 || q === 2)) return [
-      { label: '면', unit: '개' },
-      { label: '모서리', unit: '개' },
-      { label: '꼭짓점', unit: '개' },
-    ];
-    if (d === 5 && q === 6) return [
-      { label: '가장 큰 색', unit: '' },
-      { label: '가장 작은 색', unit: '' },
-    ];
-    return [];
-  }
-
-  function getUnit(qObj) {
-    const m = qObj.ans.match(/(m|kg|L|cm|개|대|쌍|분|점|시간|가지)$/);
-    return m ? m[1] : '';
-  }
+  function isAnswered(d, q) { return getAnswerText(d, q) !== ''; }
 
   function currentDayObj() { return DAYS[curDay - 1]; }
   function currentQObj() { return currentDayObj().qs[curQ - 1]; }
@@ -1116,29 +1041,28 @@ body {
   }
 
   function renderHeaderProgress() {
-    let totalOk = 0;
-    DAYS.forEach(d => {
-      d.qs.forEach(q => {
-        if (getSavedRes(d.n, q.no) === 'ok') totalOk++;
-      });
+    let totalDone = 0;
+    const total = DAYS.reduce(function (n, d) { return n + d.qs.length; }, 0);
+    DAYS.forEach(function (d) {
+      d.qs.forEach(function (q) { if (isAnswered(d, q)) totalDone++; });
     });
-    overallTextEl.textContent = `${totalOk} / 50 정답`;
-    overallBarEl.style.width = `${(totalOk / 50) * 100}%`;
+    overallTextEl.textContent = `${totalDone} / ${total} 작성`;
+    overallBarEl.style.width = `${total ? (totalDone / total) * 100 : 0}%`;
   }
 
   function renderDayTabs() {
     dayTabsEl.innerHTML = '';
-    DAYS.forEach(d => {
-      let ok = 0;
-      d.qs.forEach(q => { if (getSavedRes(d.n, q.no) === 'ok') ok++; });
+    DAYS.forEach(function (d) {
+      let done = 0;
+      d.qs.forEach(function (q) { if (isAnswered(d, q)) done++; });
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'day-tab' + (d.n === curDay ? ' active' : '');
       btn.style.setProperty('--tab-color', d.color);
       btn.innerHTML = `
-        <div class="dt-top"><span>DAY ${d.n}</span><span class="dt-count">${ok === 10 ? '완료!' : ok + '/10'}</span></div>
+        <div class="dt-top"><span>DAY ${d.n}</span><span class="dt-count">${done === d.qs.length ? '완료!' : done + '/' + d.qs.length}</span></div>
         <div class="dt-title">${escapeHtml(d.title)}</div>`;
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', function () {
         curDay = d.n;
         curQ = 1;
         sessionStorage.setItem('curDay', curDay);
@@ -1154,14 +1078,14 @@ body {
     dayTitleEl.textContent = `DAY ${d.n} · ${d.title}`;
     dayTipEl.textContent = `${d.unit_tag} — ${d.tip}`;
     qDotsEl.innerHTML = '';
-    d.qs.forEach(q => {
-      const r = getSavedRes(d.n, q.no);
+    d.qs.forEach(function (q) {
+      const done = isAnswered(d, q);
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'q-dot' + (r === 'ok' ? ' ok' : r === 'no' ? ' no' : '') + (q.no === curQ ? ' current' : '');
+      b.className = 'q-dot' + (done ? ' done' : '') + (q.no === curQ ? ' current' : '');
       b.textContent = String(q.no);
-      b.setAttribute('aria-label', `${q.no}번 문제`);
-      b.addEventListener('click', () => {
+      b.setAttribute('aria-label', `${q.no}번 문제` + (done ? ' (입력됨)' : ' (미작성)'));
+      b.addEventListener('click', function () {
         curQ = q.no;
         sessionStorage.setItem('curQ', curQ);
         renderQuestion();
@@ -1172,20 +1096,43 @@ body {
     });
   }
 
+  function updateStatusBadge() {
+    const d = currentDayObj();
+    const q = currentQObj();
+    const done = isAnswered(d, q);
+    qStatusEl.className = 'q-status' + (done ? ' done' : '');
+    qStatusEl.textContent = done ? '입력됨' : '미작성';
+  }
+
+  function refreshProgress() {
+    updateStatusBadge();
+    renderDots();
+    renderDayTabs();
+    renderHeaderProgress();
+  }
+
+  let saveNoteTimer = null;
+  function showSaveNote(text) {
+    saveNote.textContent = text;
+    saveNote.className = 'save-note show';
+    clearTimeout(saveNoteTimer);
+    saveNoteTimer = setTimeout(function () {
+      saveNote.className = 'save-note';
+      saveNote.textContent = '';
+    }, 4000);
+  }
+
   function renderQuestion() {
     const d = currentDayObj();
     const q = currentQObj();
     qBadgeEl.textContent = `DAY ${d.n} · ${q.no}번`;
-
-    const res = getSavedRes(d.n, q.no);
-    qStatusEl.className = 'q-status' + (res === 'ok' ? ' ok' : res === 'no' ? ' no' : '');
-    qStatusEl.textContent = res === 'ok' ? '정답!' : res === 'no' ? '다시 도전' : '아직 안 풂';
+    updateStatusBadge();
 
     // Body
     let html = '';
     const opts = [];
     const subs = [];
-    q.blocks.forEach(b => {
+    q.blocks.forEach(function (b) {
       if (b.kind === 'p') {
         if (b.align === 'center') html += `<p class="expr">${formatMath(b.text)}</p>`;
         else html += `<p class="${b.color === 'muted' ? 'muted' : ''}">${formatMath(b.text)}</p>`;
@@ -1197,59 +1144,62 @@ body {
       }
     });
     if (subs.length) {
-      html += `<div class="sub-list">` + subs.map(s => `<div><strong>${escapeHtml(s.marker)}</strong> ${formatMath(s.text)}</div>`).join('') + `</div>`;
+      html += `<div class="sub-list">` + subs.map(function (s) { return `<div><strong>${escapeHtml(s.marker)}</strong> ${formatMath(s.text)}</div>`; }).join('') + `</div>`;
     }
     qBodyEl.innerHTML = html;
 
     // Answer input area
     ansAreaEl.innerHTML = '';
+    saveNote.className = 'save-note';
+    saveNote.textContent = '';
     const savedRaw = getSavedAns(d.n, q.no);
+    const kind = q.inputKind;
 
-    if (q.vkind === 'opt') {
+    if (kind === 'opt') {
       const grid = document.createElement('div');
       grid.className = 'opt-grid';
-      opts.forEach((o, idx) => {
+      opts.forEach(function (o, idx) {
         const num = String(idx + 1);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'opt-btn' + (savedRaw === num ? ' selected' : '');
-        if (res === 'ok' && num === String(q.val)) btn.classList.add('correct');
-        if (res === 'no' && savedRaw === num) btn.classList.add('wrong');
         btn.innerHTML = `<span class="mk">${escapeHtml(o.marker)}</span><span>${formatMath(o.text)}</span>`;
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', function () {
           setSavedAns(d.n, q.no, num);
-          grid.querySelectorAll('.opt-btn').forEach(el => el.classList.remove('selected', 'wrong'));
+          grid.querySelectorAll('.opt-btn').forEach(function (el) { el.classList.remove('selected'); });
           btn.classList.add('selected');
+          refreshProgress();
         });
         grid.appendChild(btn);
       });
       ansAreaEl.appendChild(grid);
-    } else if (q.vkind === 'text' && q.val === '㉥') {
+    } else if (kind === 'chip') {
       const row = document.createElement('div');
       row.className = 'chip-row';
-      ['㉠','㉡','㉢','㉣','㉤','㉥'].forEach(ch => {
+      ['㉠','㉡','㉢','㉣','㉤','㉥'].forEach(function (ch) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'chip-btn' + (savedRaw === ch ? ' selected' : '');
         btn.textContent = ch;
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', function () {
           setSavedAns(d.n, q.no, ch);
-          row.querySelectorAll('.chip-btn').forEach(el => el.classList.remove('selected'));
+          row.querySelectorAll('.chip-btn').forEach(function (el) { el.classList.remove('selected'); });
           btn.classList.add('selected');
+          refreshProgress();
         });
         row.appendChild(btn);
       });
       ansAreaEl.appendChild(row);
-    } else if (q.vkind === 'multi') {
-      const meta = getMultiMeta(d.n, q.no);
-      let vals = meta.map(() => '');
+    } else if (kind === 'multi') {
+      const meta = q.multiMeta || [];
+      let vals = meta.map(function () { return ''; });
       try {
         const parsed = JSON.parse(savedRaw || '[]');
-        if (Array.isArray(parsed)) vals = meta.map((_, i) => parsed[i] || '');
+        if (Array.isArray(parsed)) vals = meta.map(function (_, i) { return parsed[i] || ''; });
       } catch (e) {}
       const wrap = document.createElement('div');
       wrap.className = 'multi-grid';
-      meta.forEach((m, i) => {
+      meta.forEach(function (m, i) {
         const r = document.createElement('div');
         r.className = 'multi-row';
         const lbl = document.createElement('span');
@@ -1258,11 +1208,12 @@ body {
         const inp = document.createElement('input');
         inp.type = 'text';
         inp.className = 'ans-input';
-        inp.placeholder = d.n === 5 && q.no === 6 ? '예: 노란 공' : '정답 입력';
+        inp.placeholder = m.placeholder || '답 입력';
         inp.value = vals[i];
-        inp.addEventListener('input', () => {
+        inp.addEventListener('input', function () {
           vals[i] = inp.value;
           setSavedAns(d.n, q.no, JSON.stringify(vals));
+          refreshProgress();
         });
         r.appendChild(lbl);
         r.appendChild(inp);
@@ -1282,112 +1233,43 @@ body {
       inp.type = 'text';
       inp.className = 'ans-input';
       inp.id = 'singleAnsInput';
-      inp.placeholder = q.vkind === 'num' ? '예: 1 1/2 또는 3/2' : '정답 입력';
+      inp.placeholder = kind === 'fraction' ? '예: 1 1/2 또는 3/2' : '답 입력';
       inp.value = savedRaw || '';
-      inp.addEventListener('input', () => setSavedAns(d.n, q.no, inp.value));
-      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkAnswer(); });
+      inp.addEventListener('input', function () {
+        setSavedAns(d.n, q.no, inp.value);
+        refreshProgress();
+      });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') inp.blur(); });
       box.appendChild(inp);
-      const unit = getUnit(q);
-      if (unit) {
+      if (q.unit) {
         const u = document.createElement('span');
         u.className = 'ans-unit';
-        u.textContent = unit;
+        u.textContent = q.unit;
         box.appendChild(u);
       }
       ansAreaEl.appendChild(box);
-      if (q.vkind === 'num') {
+      if (kind === 'fraction') {
         const h = document.createElement('div');
         h.className = 'input-hint';
-        h.textContent = '대분수는 "1 1/2"처럼 띄어 쓰고, 가분수 "3/2"로 써도 맞아요.';
+        h.textContent = '대분수는 "1 1/2"처럼 띄어 쓰고, 가분수 "3/2"로 써도 돼요.';
         ansAreaEl.appendChild(h);
       }
-    }
-
-    // Feedback area reset/restore
-    if (res === 'ok') {
-      showFeedback('ok', '정답이에요!', q, true);
-    } else if (res === 'no') {
-      showFeedback('no', '아쉬워요, 다시 한 번 풀어 보세요!', q, false);
-    } else {
-      feedbackEl.className = 'feedback';
-      feedbackEl.innerHTML = '';
     }
 
     prevBtn.disabled = curQ <= 1 && curDay <= 1;
     nextBtn.disabled = curQ >= 10 && curDay >= DAYS.length;
   }
 
-  function showFeedback(type, title, q, includeSol) {
-    feedbackEl.className = `feedback show ${type}`;
-    let html = `<div class="fb-title">${escapeHtml(title)}</div>`;
-    if (includeSol) {
-      html += `<div><strong>정답:</strong> ${formatMath(q.ans)}</div>`;
-      html += `<div class="sol-lines">` + q.sol.map(line => `<p>${formatMath(line)}</p>`).join('') + `</div>`;
-    }
-    feedbackEl.innerHTML = html;
-  }
-
-  function checkAnswer() {
+  saveBtn.addEventListener('click', function () {
     const d = currentDayObj();
     const q = currentQObj();
-    const raw = getSavedAns(d.n, q.no);
-    let ok = false;
-
-    if (q.vkind === 'opt') {
-      if (!raw) { showFeedback('info', '보기를 먼저 하나 골라 주세요.', q, false); return; }
-      ok = String(raw).trim() === String(q.val);
-    } else if (q.vkind === 'text') {
-      if (!raw) { showFeedback('info', '답을 먼저 선택해 주세요.', q, false); return; }
-      ok = String(raw).trim() === String(q.val).trim();
-    } else if (q.vkind === 'num') {
-      const userF = parseFraction(raw);
-      if (!userF) { showFeedback('info', '분수나 숫자로 입력해 주세요. (예: 1 1/2)', q, false); return; }
-      const [tn, td] = String(q.val).split('/').map(Number);
-      ok = userF.n * td === tn * userF.d;
-    } else if (q.vkind === 'dec') {
-      const u = parseDecimal(raw);
-      if (u === null) { showFeedback('info', '소수나 숫자로 입력해 주세요.', q, false); return; }
-      ok = Math.abs(u - Number(q.val)) < 1e-9;
-    } else if (q.vkind === 'count') {
-      const u = parseDecimal(raw);
-      if (u === null) { showFeedback('info', '숫자로 입력해 주세요.', q, false); return; }
-      ok = Math.abs(u - Number(q.val)) < 1e-9;
-    } else if (q.vkind === 'multi') {
-      let arr = [];
-      try { arr = JSON.parse(raw || '[]'); } catch (e) {}
-      if (!arr.length || arr.some(v => !String(v || '').trim())) {
-        showFeedback('info', '빈칸을 모두 채운 뒤 채점해 주세요.', q, false);
-        return;
-      }
-      ok = q.val.every((target, i) => {
-        const u = String(arr[i] || '').trim().replace(/\s+/g, '');
-        const t = String(target).trim().replace(/\s+/g, '');
-        if (/^\d+(\.\d+)?$/.test(t)) {
-          const uv = parseDecimal(u);
-          return uv !== null && Math.abs(uv - Number(t)) < 1e-9;
-        }
-        return u === t || (t.endsWith('공') && u === t.replace('공', ''));
-      });
-    }
-
-    setSavedRes(d.n, q.no, ok ? 'ok' : 'no');
-    if (ok) showFeedback('ok', '정답이에요! 잘했어요', q, true);
-    else showFeedback('no', '조금 달라요! 연습장에서 다시 확인해 볼까요?', q, false);
-    renderDots();
-    renderDayTabs();
-    renderHeaderProgress();
-    const res = ok ? 'ok' : 'no';
-    qStatusEl.className = 'q-status ' + res;
-    qStatusEl.textContent = ok ? '정답!' : '다시 도전';
-  }
-
-  checkBtn.addEventListener('click', checkAnswer);
-  solBtn.addEventListener('click', () => {
-    const q = currentQObj();
-    showFeedback('info', '풀이 확인', q, true);
+    const addr = `DAY ${d.n} · ${q.no}번`;
+    if (isAnswered(d, q)) showSaveNote(`${addr} 답안을 저장했어요. 다음 문제로 넘어가도 그대로 남아 있어요.`);
+    else showSaveNote(`${addr}에 아직 쓴 답이 없어요. 답을 입력하는 대로 자동 저장돼요.`);
+    refreshProgress();
   });
 
-  prevBtn.addEventListener('click', () => {
+  prevBtn.addEventListener('click', function () {
     if (curQ > 1) curQ--;
     else if (curDay > 1) { curDay--; curQ = 10; }
     sessionStorage.setItem('curDay', curDay);
@@ -1395,7 +1277,7 @@ body {
     renderAll();
   });
 
-  nextBtn.addEventListener('click', () => {
+  nextBtn.addEventListener('click', function () {
     if (curQ < 10) curQ++;
     else if (curDay < DAYS.length) { curDay++; curQ = 1; }
     sessionStorage.setItem('curDay', curDay);
@@ -1437,7 +1319,7 @@ body {
     ctx.clearRect(0, 0, rect.width, rect.height);
     const list = getStrokes(padKey(curDay, curQ));
     padHint.classList.toggle('hidden', list.length > 0);
-    list.forEach(st => {
+    list.forEach(function (st) {
       if (!st.pts.length) return;
       ctx.save();
       ctx.lineCap = 'round';
@@ -1472,7 +1354,7 @@ body {
     return [Math.round((e.clientX - rect.left) * 10) / 10, Math.round((e.clientY - rect.top) * 10) / 10];
   }
 
-  padCanvas.addEventListener('pointerdown', (e) => {
+  padCanvas.addEventListener('pointerdown', function (e) {
     padCanvas.setPointerCapture(e.pointerId);
     drawing = true;
     const pt = canvasPoint(e);
@@ -1483,7 +1365,7 @@ body {
     redrawPad();
   });
 
-  padCanvas.addEventListener('pointermove', (e) => {
+  padCanvas.addEventListener('pointermove', function (e) {
     if (!drawing || !curStroke) return;
     curStroke.pts.push(canvasPoint(e));
     redrawPad();
@@ -1498,23 +1380,23 @@ body {
   padCanvas.addEventListener('pointerup', endDraw);
   padCanvas.addEventListener('pointercancel', endDraw);
 
-  document.querySelectorAll('.tool-btn[data-color]').forEach(btn => {
-    btn.addEventListener('click', () => {
+  document.querySelectorAll('.tool-btn[data-color]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
       isEraser = false;
       penColor = btn.dataset.color;
       eraserBtn.classList.remove('active');
-      document.querySelectorAll('.tool-btn[data-color]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tool-btn[data-color]').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
     });
   });
 
-  eraserBtn.addEventListener('click', () => {
+  eraserBtn.addEventListener('click', function () {
     isEraser = !isEraser;
     eraserBtn.classList.toggle('active', isEraser);
-    if (isEraser) document.querySelectorAll('.tool-btn[data-color]').forEach(b => b.classList.remove('active'));
+    if (isEraser) document.querySelectorAll('.tool-btn[data-color]').forEach(function (b) { b.classList.remove('active'); });
   });
 
-  undoBtn.addEventListener('click', () => {
+  undoBtn.addEventListener('click', function () {
     const key = padKey(curDay, curQ);
     const list = getStrokes(key);
     list.pop();
@@ -1522,7 +1404,7 @@ body {
     redrawPad();
   });
 
-  clearBtn.addEventListener('click', () => {
+  clearBtn.addEventListener('click', function () {
     const key = padKey(curDay, curQ);
     strokesByKey[key] = [];
     saveStrokes(key);
@@ -1534,12 +1416,12 @@ body {
     padToggle.textContent = padCollapsed ? '모눈 연습장 열기' : '모눈 연습장 접기';
     setTimeout(resizeCanvas, 30);
   }
-  padToggle.addEventListener('click', () => {
+  padToggle.addEventListener('click', function () {
     padCollapsed = !padCollapsed;
     syncPadToggle();
   });
 
-  window.addEventListener('resize', () => {
+  window.addEventListener('resize', function () {
     syncPadToggle();
     resizeCanvas();
   });
@@ -1553,26 +1435,17 @@ body {
     loadPadForCurrent();
   }
 
-  // --- Result summary for sharing with a parent (text / KakaoTalk) ---
-  function dayStats(dayObj) {
-    const ok = [], no = [], todo = [];
-    dayObj.qs.forEach(q => {
-      const r = getSavedRes(dayObj.n, q.no);
-      if (r === 'ok') ok.push(q.no);
-      else if (r === 'no') no.push(q.no);
-      else todo.push(q.no);
-    });
-    return { ok: ok, no: no, todo: todo, total: dayObj.qs.length };
-  }
-
+  // --- Copy the child's answers for the current DAY (text / KakaoTalk) ---
+  // Only what the child wrote is copied. No correctness marks exist on this page.
   function buildDaySummary(dayObj) {
-    const s = dayStats(dayObj);
-    const lines = [
-      `[초5 매일 수학 · 1주차] DAY ${dayObj.n} ${dayObj.title}`,
-      `맞힌 개수: ${s.ok.length}/${s.total}` + (s.ok.length ? ` (맞은 번호: ${s.ok.join(', ')})` : ''),
-      s.no.length ? `오답 번호: ${s.no.join(', ')}` : '오답 번호: 없음',
-    ];
-    if (s.todo.length) lines.push(`아직 안 푼 번호: ${s.todo.join(', ')}`);
+    const lines = [`[초5 매일 수학 · 1주차] DAY ${dayObj.n} ${dayObj.title}`, '내 답안:'];
+    let done = 0;
+    dayObj.qs.forEach(function (q) {
+      const text = getAnswerText(dayObj, q);
+      if (text) done++;
+      lines.push(`${q.no}번: ${text || '(아직 안 씀)'}`);
+    });
+    lines.push(`(${done}/${dayObj.qs.length} 작성)`);
     return lines.join('\n');
   }
 
@@ -1580,7 +1453,7 @@ body {
     copyStatus.textContent = text;
     copyStatus.className = 'copy-status show' + (isError ? ' err' : '');
     clearTimeout(showCopyStatus._t);
-    showCopyStatus._t = setTimeout(() => {
+    showCopyStatus._t = setTimeout(function () {
       copyStatus.className = 'copy-status';
       copyStatus.textContent = '';
     }, isError ? 12000 : 5000);
@@ -1615,7 +1488,7 @@ body {
     } catch (e) { ok = false; }
     if (!ok) ok = copyTextFallback(text);
     if (ok) {
-      showCopyStatus(`DAY ${dayObj.n} 결과 요약을 복사했어요. 문자나 카톡에 붙여넣어 보내세요.`, false);
+      showCopyStatus(`DAY ${dayObj.n} 답안 목록을 복사했어요. 문자나 카톡에 붙여넣어 부모님께 보내 주세요.`, false);
     } else {
       showCopyStatus(`복사가 안 돼요. 아래 내용을 길게 눌러 직접 복사해 주세요.\n${text}`, true);
     }
@@ -1623,31 +1496,32 @@ body {
 
   copySummaryBtn.addEventListener('click', copySummary);
 
-  // --- Submission hook (Google Sheets grading record via Google Apps Script) ---
+  // --- Optional send hook (parent-side sheet via Google Apps Script) ---
   // With WORKBOOK_CONFIG.submitUrl empty (default) this page makes NO network requests.
-  // Once the deployed Apps Script URL is entered above, [제출하기] appears and
-  // submitPayload() POSTs the JSON below as text/plain (no CORS preflight needed):
-  //   { workbook, week, submittedAt, days: [{ day, dayTitle, okCount, total,
-  //     okNos, wrongNos, todoNos, answers: [{ no, status, answer }] }] }
+  // Once a web app URL is entered above, [보내기] appears and sendPayload() POSTs the
+  // JSON below as text/plain (no CORS preflight needed) — answers only, no grading:
+  //   { workbook, week, submittedAt, days: [{ day, dayTitle, answeredCount, total,
+  //     todoNos, answers: [{ no, answer }] }] }
   // Extra handlers can also be attached with MathWorkbook.onSubmit(fn); the window event
-  // 'math-workbook:submit' fires with detail.payload at the same time.
+  // 'math-workbook:send' fires with detail.payload at the same time.
   const WEEK_LABEL = '1주차';
   const submitHandlers = [];
 
   function collectResults() {
     return {
       workbook: '초5 매일 수학 · 1주차',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
-      days: DAYS.map(d => ({
-        day: d.n,
-        title: d.title,
-        questions: d.qs.map(q => ({
-          no: q.no,
-          status: getSavedRes(d.n, q.no) || 'todo',
-          answer: getSavedAns(d.n, q.no) || ''
-        }))
-      }))
+      days: DAYS.map(function (d) {
+        return {
+          day: d.n,
+          title: d.title,
+          questions: d.qs.map(function (q) {
+            const answer = getAnswerText(d, q);
+            return { no: q.no, answer: answer, answered: answer !== '' };
+          })
+        };
+      })
     };
   }
 
@@ -1657,21 +1531,20 @@ body {
       workbook: '초5 매일 수학 · 1주차',
       week: WEEK_LABEL,
       submittedAt: now.toISOString(),
-      days: DAYS.map(d => {
-        const s = dayStats(d);
+      days: DAYS.map(function (d) {
+        const todoNos = [];
+        const answers = d.qs.map(function (q) {
+          const answer = getAnswerText(d, q);
+          if (!answer) todoNos.push(q.no);
+          return { no: q.no, answer: answer };
+        });
         return {
           day: d.n,
           dayTitle: d.title,
-          okCount: s.ok.length,
-          total: s.total,
-          okNos: s.ok,
-          wrongNos: s.no,
-          todoNos: s.todo,
-          answers: d.qs.map(q => ({
-            no: q.no,
-            status: getSavedRes(d.n, q.no) || 'todo',
-            answer: getSavedAns(d.n, q.no) || ''
-          }))
+          answeredCount: d.qs.length - todoNos.length,
+          total: d.qs.length,
+          todoNos: todoNos,
+          answers: answers
         };
       })
     };
@@ -1680,7 +1553,7 @@ body {
   async function submitPayload() {
     const payload = collectSubmissionPayload();
     try {
-      window.dispatchEvent(new CustomEvent('math-workbook:submit', { detail: { payload: payload } }));
+      window.dispatchEvent(new CustomEvent('math-workbook:send', { detail: { payload: payload } }));
     } catch (e) {}
     submitHandlers.forEach(function (fn) {
       try { fn(payload); } catch (e) {}
@@ -1700,7 +1573,7 @@ body {
   }
 
   window.MathWorkbook = {
-    version: 1,
+    version: 2,
     getResults: collectResults,
     onSubmit: function (fn) {
       if (typeof fn !== 'function') return function () {};
@@ -1719,8 +1592,8 @@ body {
       submitBtn.disabled = true;
       const result = await submitPayload();
       submitBtn.disabled = false;
-      if (result.sent) showCopyStatus('제출했어요! 부모님 채점 기록 시트에 저장됐어요.', false);
-      else showCopyStatus('제출이 안 됐어요. 잠시 후 다시 눌러 주세요.', true);
+      if (result.sent) showCopyStatus('보냈어요! 부모님이 내 답안을 받았어요.', false);
+      else showCopyStatus('보내기가 안 됐어요. 잠시 후 다시 눌러 주세요.', true);
     });
   }
 
