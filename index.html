@@ -1060,6 +1060,75 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
   font-size: 12.5px;
   color: var(--muted);
 }
+
+/* ── 채점 결과 (부모님이 '채점 완료'를 누른 제출만 — graded_at 이 있을 때만 표시) ── */
+.graded-panel {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.graded-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+.graded-title {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+.graded-score {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ok);
+}
+.graded-when {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.graded-list { display: flex; flex-direction: column; gap: 10px; }
+.graded-item {
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.graded-item.ok { border-color: var(--ok); }
+.graded-item.no { border-color: var(--no); }
+.gi-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gi-no { font-size: 15px; font-weight: 800; }
+.gi-mark { font-size: 13px; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+.graded-item.ok .gi-mark { background: var(--ok-bg); color: var(--ok); }
+.graded-item.no .gi-mark { background: var(--no-bg); color: var(--no); }
+.graded-item.todo .gi-mark { background: var(--surface); color: var(--muted); }
+.gi-row { display: flex; gap: 8px; align-items: baseline; font-size: 15px; line-height: 1.5; }
+.gi-lbl { flex: none; min-width: 46px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.gi-val { min-width: 0; overflow-wrap: anywhere; }
+.gi-mine { font-weight: 700; }
+.gi-correct { font-weight: 800; color: var(--ok); }
+.gi-sol {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.gi-sol-lines {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.gi-sol-lines p { margin: 0; }
 </style>
 </head>
 <body>
@@ -1161,6 +1230,15 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
         <button type="button" class="btn pad-toggle" id="padToggle" style="border-radius:0;border:0;border-top:1px solid var(--line);">연습장 접기/열기</button>
       </section>
     </main>
+
+    <section class="panel graded-panel" id="gradedPanel" hidden aria-label="채점 결과">
+      <div class="graded-head">
+        <span class="graded-title">📝 채점 결과</span>
+        <span class="graded-score" id="gradedScore"></span>
+        <span class="graded-when" id="gradedWhen"></span>
+      </div>
+      <div class="graded-list" id="gradedList"></div>
+    </section>
 
     <footer class="footer-cta" id="footerCta">
       <div class="footer-main">
@@ -1358,6 +1436,10 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
   const loginMsgEl = document.getElementById('loginMsg');
   const logoutBtnEl = document.getElementById('logoutBtn');
   const syncBadgeEl = document.getElementById('syncBadge');
+  const gradedPanelEl = document.getElementById('gradedPanel');
+  const gradedScoreEl = document.getElementById('gradedScore');
+  const gradedWhenEl = document.getElementById('gradedWhen');
+  const gradedListEl = document.getElementById('gradedList');
 
   // Page configuration — Supabase Auth + Postgres(RLS). 공개 저장소에 올라가는 값은 URL과 publishable key 뿐.
   const WORKBOOK_CONFIG = {
@@ -1637,6 +1719,179 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
   }
 
   // ── 로그인 게이트 (Supabase Auth · 이메일/비밀번호) ────────────────────
+  // ── 채점 결과 (부모님이 '채점 완료'를 누른 제출만 — graded_at 이 있을 때만 표시) ──
+  // submissions.graded_at / graded_result: 부모님 채점실이 공개한 결과.
+  //   graded_result = { version, okCount, total, items: [{ no, mark: 'ok'|'no'|'todo', answer, correct, sol[] }] }
+  // 채점 전에는 아무것도 그리지 않는다. 부모님이 채점을 취소하거나 아이가 다시 제출하면 사라진다.
+  let gradedByDay = {};      // { [dayNo]: { gradedAt, result } }
+  let gradedScopeKey = '';   // gradedByDay 가 속한 'subject/week'
+  let gradedFetchSeq = 0;
+  let lastGradedFetchAt = 0;
+
+  function parseGradedResult(raw) {
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) return raw;
+    if (typeof raw === 'string' && raw.trim()) {
+      try {
+        const o = JSON.parse(raw);
+        return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null;
+      } catch (e) { return null; }
+    }
+    return null;
+  }
+
+  function clearGraded() {
+    gradedByDay = {};
+    gradedScopeKey = '';
+    renderGradedPanel();
+  }
+
+  function clearGradedForDays(dayNos) {
+    if (!Array.isArray(dayNos) || !dayNos.length) return;
+    let changed = false;
+    dayNos.forEach(function (n) {
+      const dayNo = Number(n);
+      if (dayNo && gradedByDay[dayNo]) { delete gradedByDay[dayNo]; changed = true; }
+    });
+    if (changed) renderGradedPanel();
+  }
+
+  // 내 제출 중 graded_at 이 채워진 DAY만 조용히 읽어온다 (오프라인·컬럼 준비 전이면 그냥 넘어감).
+  function fetchGradedResults(subject, week) {
+    if (!sb || !authUser || !subject || !week) return Promise.resolve(false);
+    const scope = scopeKeyOf(subject, week);
+    if (gradedScopeKey !== scope) { gradedByDay = {}; gradedScopeKey = scope; renderGradedPanel(); }
+    lastGradedFetchAt = Date.now();
+    const seq = ++gradedFetchSeq;
+    let req;
+    try {
+      req = sb.from(WORKBOOK_CONFIG.submissionsTable)
+        .select('day,graded_at,graded_result')
+        .eq('user_id', authUser.id)
+        .eq('subject', subject)
+        .eq('week', week)
+        .not('graded_at', 'is', null);
+    } catch (e) { return Promise.resolve(false); }
+    return Promise.resolve(req).then(function (res) {
+      if (seq !== gradedFetchSeq) return false;
+      if (subject !== curSubject || week !== curWeek) return false;
+      if (!res || res.error) return false;
+      const rows = Array.isArray(res.data) ? res.data : [];
+      const next = {};
+      rows.forEach(function (r) {
+        if (!r || !r.graded_at) return;
+        const dayNo = Number(r.day);
+        const result = parseGradedResult(r.graded_result);
+        if (!dayNo || !result) return;
+        next[dayNo] = { gradedAt: String(r.graded_at), result: result };
+      });
+      gradedByDay = next;
+      gradedScopeKey = scope;
+      renderGradedPanel();
+      return true;
+    }).catch(function () { return false; });
+  }
+
+  function formatGradedWhen(iso) {
+    const s = String(iso || '').trim();
+    if (!s) return '';
+    const d = new Date(s);
+    if (isNaN(d.getTime())) return s;
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function gradedMarkLabel(mark) {
+    if (mark === 'ok') return '⭕ 맞음';
+    if (mark === 'no') return '❌ 틀림';
+    return '— 안 씀';
+  }
+
+  function renderGradedPanel() {
+    if (!gradedPanelEl) return;
+    const day = (DAYS.length && curDay >= 1 && curDay <= DAYS.length) ? DAYS[curDay - 1] : null;
+    const entry = day ? gradedByDay[day.n] : null;
+    const result = entry ? parseGradedResult(entry.result) : null;
+    const items = (result && Array.isArray(result.items)) ? result.items : [];
+    if (!day || !entry || !items.length) {
+      gradedPanelEl.hidden = true;
+      gradedScoreEl.textContent = '';
+      gradedWhenEl.textContent = '';
+      gradedListEl.innerHTML = '';
+      return;
+    }
+    gradedPanelEl.hidden = false;
+    const total = Number(result.total) || items.length;
+    let okCount = (result.okCount != null) ? Number(result.okCount) : 0;
+    if (result.okCount == null) {
+      items.forEach(function (it) { if (it && it.mark === 'ok') okCount++; });
+    }
+    gradedScoreEl.textContent = okCount + ' / ' + total + ' 맞음';
+    gradedWhenEl.textContent = '부모님이 채점했어요' + (entry.gradedAt ? ' · ' + formatGradedWhen(entry.gradedAt) : '');
+    gradedListEl.innerHTML = '';
+    items.forEach(function (it) {
+      if (!it) return;
+      const mark = it.mark === 'ok' ? 'ok' : (it.mark === 'no' ? 'no' : 'todo');
+      const card = document.createElement('div');
+      card.className = 'graded-item ' + mark;
+
+      const top = document.createElement('div');
+      top.className = 'gi-top';
+      const noEl = document.createElement('span');
+      noEl.className = 'gi-no';
+      noEl.textContent = String(it.no) + '번';
+      const markEl = document.createElement('span');
+      markEl.className = 'gi-mark';
+      markEl.textContent = gradedMarkLabel(mark);
+      top.appendChild(noEl);
+      top.appendChild(markEl);
+      card.appendChild(top);
+
+      const mineRow = document.createElement('div');
+      mineRow.className = 'gi-row';
+      const mineLbl = document.createElement('span');
+      mineLbl.className = 'gi-lbl';
+      mineLbl.textContent = '내 답';
+      const mineVal = document.createElement('span');
+      mineVal.className = 'gi-val gi-mine';
+      const mineText = String(it.answer == null ? '' : it.answer).trim();
+      mineVal.textContent = mineText || '—';
+      mineRow.appendChild(mineLbl);
+      mineRow.appendChild(mineVal);
+      card.appendChild(mineRow);
+
+      const correctRow = document.createElement('div');
+      correctRow.className = 'gi-row';
+      const correctLbl = document.createElement('span');
+      correctLbl.className = 'gi-lbl';
+      correctLbl.textContent = '정답';
+      const correctVal = document.createElement('span');
+      correctVal.className = 'gi-val gi-correct';
+      const correctText = String(it.correct == null ? '' : it.correct).trim();
+      correctVal.innerHTML = formatMath(correctText || '—');
+      correctRow.appendChild(correctLbl);
+      correctRow.appendChild(correctVal);
+      card.appendChild(correctRow);
+
+      const solLines = Array.isArray(it.sol)
+        ? it.sol.filter(function (l) { return String(l == null ? '' : l).trim() !== ''; })
+        : [];
+      if (solLines.length) {
+        const solBox = document.createElement('div');
+        solBox.className = 'gi-sol';
+        const solLbl = document.createElement('span');
+        solLbl.className = 'gi-lbl';
+        solLbl.textContent = '설명';
+        const solBody = document.createElement('div');
+        solBody.className = 'gi-sol-lines';
+        solBody.innerHTML = solLines.map(function (l) { return '<p>' + formatMath(String(l)) + '</p>'; }).join('');
+        solBox.appendChild(solLbl);
+        solBox.appendChild(solBody);
+        card.appendChild(solBox);
+      }
+      gradedListEl.appendChild(card);
+    });
+  }
+
   function setLoginMsg(text, kind) {
     loginMsgEl.textContent = text || '';
     loginMsgEl.className = 'login-msg' + (kind ? ' ' + kind : '');
@@ -1659,7 +1914,10 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     setLoginMsg('');
     if (!studyAreaEl.hidden) overallPillEl.hidden = false;
     setSyncBadge('saved');
-    if (DAYS.length && curWeek) syncScope(curSubject, curWeek);
+    if (DAYS.length && curWeek) {
+      syncScope(curSubject, curWeek);
+      fetchGradedResults(curSubject, curWeek);
+    }
   }
 
   function applySignedOut() {
@@ -1667,6 +1925,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     loginScreenEl.hidden = false;
     logoutBtnEl.hidden = true;
     syncBadgeEl.hidden = true;
+    clearGraded();
     loginPasswordEl.value = '';
     if (!sb) setLoginMsg('로그인 서버에 연결하지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.');
   }
@@ -2038,6 +2297,8 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
         curQ = 1;
         saveLastPos();
         renderAll();
+        // 부모님이 방금 채점을 공개했을 수 있으니 DAY 를 옷길 때도 가볍게 다시 읽는다.
+        if (authUser && curWeek && Date.now() - lastGradedFetchAt > 10000) fetchGradedResults(curSubject, curWeek);
         scheduleAnswerSync();
       });
       dayTabsEl.appendChild(btn);
@@ -2460,6 +2721,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     renderDots();
     renderQuestion();
     loadPadForCurrent();
+    renderGradedPanel();
   }
 
   // --- Copy the child's answers for the current DAY (text / KakaoTalk) ---
@@ -2586,10 +2848,10 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     };
   }
 
-  function buildSubmissionRows(payload) {
+  function buildSubmissionRows(payload, includeGradeReset) {
     const user = authUser || {};
     return payload.days.map(function (d) {
-      return {
+      const row = {
         user_id: user.id,
         student_email: user.email || '',
         subject: payload.subject,
@@ -2602,7 +2864,20 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
         answers: d.answers,
         submitted_at: payload.submittedAt
       };
+      if (includeGradeReset !== false) {
+        // 다시 제출하면 이전 채점 공개는 초기화된다 — 부모님이 다시 채점해야 결과가 보인다.
+        row.graded_at = null;
+        row.graded_result = null;
+      }
+      return row;
     });
+  }
+
+  function isMissingGradedColumnError(err) {
+    const text = String((err && (err.message || err.error || err.details || err.hint)) || err || '');
+    const code = String((err && (err.code || '')) || '');
+    if (code === '42703' || code === 'PGRST204') return true;
+    return text.indexOf('graded_at') >= 0 || text.indexOf('graded_result') >= 0;
   }
 
   async function submitPayload() {
@@ -2618,14 +2893,24 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
       try { fn(payload); } catch (e) {}
     });
     if (!sb || !authUser) return { sent: false, needsLogin: true, payload: payload };
-    const rows = buildSubmissionRows(payload);
+    const rows = buildSubmissionRows(payload, true);
     try {
-      const res = await Promise.resolve(
+      let res = await Promise.resolve(
         sb.from(WORKBOOK_CONFIG.submissionsTable).upsert(rows, { onConflict: 'user_id,subject,week,day' })
       );
+      if (res && res.error && isMissingGradedColumnError(res.error)) {
+        // 채점 공개 컬럼(graded_at·graded_result)이 DB에 아직 없으면 그 컬럼 없이 다시 올린다.
+        const plainRows = buildSubmissionRows(payload, false);
+        res = await Promise.resolve(
+          sb.from(WORKBOOK_CONFIG.submissionsTable).upsert(plainRows, { onConflict: 'user_id,subject,week,day' })
+        );
+      }
       if (res && res.error) {
         return { sent: false, error: String(res.error.message || res.error), payload: payload };
       }
+      // 다시 제출한 DAY는 이전 채점 결과를 바로 숨기고, 서버 상태도 조용히 다시 읽는다.
+      clearGradedForDays(payload.days.map(function (d) { return d.day; }));
+      fetchGradedResults(curSubject, curWeek);
       return { sent: true, payload: payload, rows: rows };
     } catch (e) {
       return { sent: false, error: String(e), payload: payload };
@@ -2773,6 +3058,9 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
 
     DAYS = days;
     curPack = pack;
+    // 다른 과목·주차로 옷기면 예전 과목의 채점 결과를 잠시도 보여주지 않는다.
+    const nextScopeKey = scopeKeyOf(subject.id, weekId);
+    if (gradedScopeKey !== nextScopeKey) { gradedByDay = {}; gradedScopeKey = nextScopeKey; }
     if (subject.id === 'math' && weekId === 'sample') {
       migrateLegacyMathSample(days);
       resetMirrorCache();
@@ -2789,7 +3077,12 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     applyLayoutClass(subject);
     renderAll();
     if (!opts.initial) saveLastPos();
-    if (authUser) syncScope(subject.id, weekId);
+    if (authUser) {
+      syncScope(subject.id, weekId);
+      fetchGradedResults(subject.id, weekId);
+    } else {
+      clearGraded();
+    }
   }
 
   async function selectSubject(subjectId, opts) {
@@ -2864,6 +3157,7 @@ body.layout-english .passage-box { font-family: Georgia, "Times New Roman", seri
     if (!authUser || !curWeek || !DAYS.length) return;
     if (Date.now() - lastScopeSyncAt < 15000) return;
     syncScope(curSubject, curWeek);
+    fetchGradedResults(curSubject, curWeek);
   });
 
   renderSubjectTabs();
